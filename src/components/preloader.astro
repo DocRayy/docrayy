@@ -1,0 +1,141 @@
+---
+interface Props {
+  text?: string
+  duration?: number
+}
+
+const { text = 'DOCRAYY', duration = 4 } = Astro.props
+
+const letters = text.split('')
+---
+
+<div
+  id="preloader"
+  data-duration={duration}
+  aria-hidden="true"
+  class="preloader fixed inset-0 z-9999 flex items-center justify-center overflow-hidden bg-heading"
+  style="position:fixed;inset:0;z-index:9999;background-color:var(--color-heading,#4a2e2a)"
+>
+  <div class="preloader-stage flex items-center justify-center px-6">
+    <h1
+      class="preloader-text flex items-center justify-center gap-[0.04em] font-display font-bold text-3xl sm:text-4xl lg:text-5xl"
+      style="line-height:0.85"
+    >
+      {
+        letters.map((letter) => (
+          <span class="preloader-char">{letter === ' ' ? '\u00A0' : letter}</span>
+        ))
+      }
+    </h1>
+  </div>
+</div>
+
+<style>
+  .preloader-char {
+    display: inline-block;
+    color: var(--color-heading, #4a2e2a);
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: var(--color-body, #6b4f49);
+    paint-order: stroke fill;
+    will-change: transform, opacity, color;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preloader-char {
+      color: var(--color-background-secondary, #fff3ec);
+      -webkit-text-stroke-color: transparent;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap'
+
+  ;(() => {
+    const root = document.getElementById('preloader')
+
+    if (!root) return
+
+    const chars = gsap.utils.toArray<HTMLElement>('.preloader-char')
+    if (!chars.length) return
+
+    const styles = getComputedStyle(root)
+    const fill =
+      styles.getPropertyValue('--color-background-secondary').trim() ||
+      '#fff3ec'
+    const blank =
+      styles.getPropertyValue('--color-heading').trim() || '#4a2e2a'
+
+    const duration = parseFloat(root.dataset.duration ?? '') || 4
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    const exitAt = duration - 0.8
+    const textExitAt = exitAt - 0.35
+    const fillAt = Math.max(0.8, textExitAt - 1.4)
+
+    const body = document.body
+    const prevOverflow = body.style.overflow
+    body.style.overflow = 'hidden'
+
+    const finish = () => {
+      root.remove()
+      body.style.overflow = prevOverflow
+      document.documentElement.dataset.preloader = 'done'
+      window.dispatchEvent(new Event('preloader:done'))
+    }
+
+    if (reduced) {
+      finish()
+      return
+    }
+
+    const tl = gsap.timeline({ onComplete: finish })
+
+    tl.fromTo(
+      chars,
+      { scale: 0.25, opacity: 0, yPercent: 60 },
+      {
+        scale: 1,
+        opacity: 1,
+        yPercent: 0,
+        duration: 1.5,
+        ease: 'expo.out',
+        stagger: { each: 0.05, from: 'start' },
+        transformOrigin: '50% 50%',
+      },
+      0.1,
+    )
+
+    tl.fromTo(
+      chars,
+      { color: blank },
+      {
+        color: fill,
+        duration: 0.85,
+        ease: 'power2.inOut',
+        stagger: { each: 0.06, from: 'start' },
+      },
+      fillAt,
+    )
+
+    tl.to(
+      chars,
+      {
+        yPercent: -140,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.inOut',
+        stagger: { each: 0.02, from: 'end' },
+      },
+      textExitAt,
+    )
+
+    tl.to(
+      root,
+      { yPercent: -100, duration: 0.8, ease: 'expo.inOut' },
+      exitAt,
+    )
+  })()
+</script>

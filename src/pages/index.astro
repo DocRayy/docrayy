@@ -5,6 +5,7 @@ import heroImage from '../../public/images/hero1.png'
 import siluet from '../../public/images/siluet.jpg'
 import { Icon } from 'astro-icon/components'
 import ProjectCard from '../components/ProjectCard.astro'
+import Preloader from '../components/preloader.astro'
 import projectsData from '../data/project.json'
 
 const featuredProjects = projectsData.slice(0, 6)
@@ -50,6 +51,7 @@ const experiences = [
 ---
 
 <Layout>
+  <Preloader text="DOCRAYY" duration={4} />
   <div class="bg-background-secondary overflow-hidden">
     <!-- ===== HERO ===== -->
     <section id="hero" class="relative min-h-screen">
@@ -576,7 +578,15 @@ const experiences = [
         { threshold: 0.15 },
       )
 
-      animatedElements.forEach((el) => observer.observe(el))
+      const startReveal = () => {
+        animatedElements.forEach((el) => observer.observe(el))
+      }
+
+      if (document.getElementById('preloader')) {
+        window.addEventListener('preloader:done', startReveal, { once: true })
+      } else {
+        startReveal()
+      }
     </script>
   </div>
 </Layout>
