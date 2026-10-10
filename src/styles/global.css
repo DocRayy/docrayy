@@ -9,6 +9,7 @@ html[data-theme='light'] {
 }
 
 @theme {
+  --font-northwell: 'Northwell', cursive;
   --color-background: #fff9f5;
   --color-background-secondary: #fff3ec;
   --color-background-card: #ffffff;
@@ -26,7 +27,9 @@ html[data-theme='light'] {
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/Montserrat-Regular.ttf') format('truetype');
+  src:
+    url('/fonts/Montserrat-Regular.woff2') format('woff2'),
+    url('/fonts/Montserrat-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -34,7 +37,9 @@ html[data-theme='light'] {
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/Montserrat-Italic.ttf') format('truetype');
+  src:
+    url('/fonts/Montserrat-Italic.woff2') format('woff2'),
+    url('/fonts/Montserrat-Italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -42,10 +47,22 @@ html[data-theme='light'] {
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/Montserrat-Bold.ttf') format('truetype');
+  src:
+    url('/fonts/Montserrat-Bold.woff2') format('woff2'),
+    url('/fonts/Montserrat-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Northwell';
+  src:
+    url('/fonts/Northwell.woff2') format('woff2'),
+    url('/fonts/Northwell.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
 }
 
 body {
@@ -61,5 +78,80 @@ body {
 @media (max-width: 768px) {
   main {
     padding-bottom: 5rem;
+  }
+}
+
+@keyframes ks-letter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ks-name {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.ks-layer {
+  display: inline-block;
+  white-space: pre;
+}
+
+.ks-layer--outline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #dd0606;
+  z-index: 1;
+}
+
+.ks-layer--fill {
+  position: relative;
+  color: #5a3e37;
+  z-index: 2;
+}
+
+.ks-letter {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  animation: ks-letter-fade 0.5s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  animation-delay: calc(var(--i) * 0.06s);
+}
+
+.ks-layer--fill .ks-letter {
+  animation-delay: calc(var(--i) * 0.04s + 0.5s);
+}
+
+/* Hold hero animations while the preloader is on screen so they play after it */
+html:has(#preloader) #hero .ks-letter,
+html:has(#preloader) #hero [class*='animate-'] {
+  animation-play-state: paused;
+}
+
+.ray-outline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  color: #5a3e37;
+  -webkit-text-stroke: clamp(2px, 0.22vw, 4px) #dbd2d0;
+}
+
+.ray-fill {
+  position: relative;
+  display: block;
+  color: var(--color-background-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-letter {
+    animation: none;
+    opacity: 1;
   }
 }
