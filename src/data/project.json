@@ -7,9 +7,29 @@
     "framework": ["Angular", "Nest.js"],
     "tools": ["MySQL", "Socket.io", "Electron", "Tailwind CSS", "Figma", "Git"],
     "cover": "/images/projects/ondary.png",
-    "description": "Ondary is an enterprise-grade project management and team collaboration desktop application designed specifically for the operational scope of Folxcode. Developed as a final year project using Electron, Angular 20, NestJS, and Socket.IO, Ondary unifies workspace administration, streamlines team communication, and provides real-time task management via an interactive Kanban board to optimize software development workflows.",
     "gallery": ["/images/projects/ondary1.png", "/images/projects/ondary2.png"],
-    "color": ["#1A2026", "#475569", "#E2E8F0"]
+    "color": ["#1A2026", "#475569", "#E2E8F0"],
+    "linkDemo": "",
+    "role": "Fullstack Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "4 Months",
+    "overview": "Ondary is a project management and team collaboration desktop application designed for the operational needs of Folxcode. Built for internal teams, it unifies workspace administration and task tracking in one platform to help streamline software development workflows.",
+    "problem": "Managing tasks and collaboration across a team can become fragmented when using separate tools, making it difficult to track progress and coordinate work effectively.",
+    "solution": "Ondary brings workspace administration, real-time communication, and an interactive Kanban board into a single desktop application, providing a centralized space for teams to manage tasks and collaborate more efficiently.",
+    "keyFeatures": [
+      "Task management with Kanban board",
+      "Real-time collaboration with Socket.IO",
+      "Workspace and team management",
+      "Timelog tracking and recap",
+      "Sticky notes and real-time updates"
+    ],
+    "challenges": "Building a desktop application with Electron while integrating real-time features with Socket.IO required coordinating both frontend and backend logic to keep data synchronized across clients."
   },
   {
     "id": "ltv",
@@ -19,14 +39,34 @@
     "framework": ["Angular"],
     "tools": ["Tailwind CSS", "Figma", "Git"],
     "cover": "/images/projects/ltv.png",
-    "description": "Liszthoven Web is the official web profile and digital platform for Liszthoven, a premier music school based in Batam. Built to streamline student enrollment and community engagement, the platform allows prospective students to explore available music courses, register online, manage student profiles, and access the latest news and educational insights from the music industry.\n\nDeveloped by the Folxcode engineering team, the website features a modern, intuitive user interface designed to deliver an exceptional user experience across all devices. As the Lead Frontend Developer on this project, I was responsible for translating Liszthoven’s brand identity into clean, responsive, and high-performance web interfaces—ensuring a seamless registration flow and an interactive experience for students, parents, and music enthusiasts alike.",
     "gallery": [
       "/images/projects/ltv1.png",
       "/images/projects/ltv2.png",
       "/images/projects/ltv3.png",
       "/images/projects/ltv4.png"
     ],
-    "color": ["#333333", "#AEA391", "#945E34"]
+    "color": ["#333333", "#AEA391", "#945E34"],
+    "linkDemo": "",
+    "role": "Frontend Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "6 Months",
+    "overview": "Liszthoven Web is the official website for Liszthoven, a music school based in Batam. It is designed for prospective students and parents to explore music courses, register online, and stay informed about the school's offerings.",
+    "problem": "Prospective students and parents lacked a centralized digital platform to learn about available courses and register for classes at the music school.",
+    "solution": "The website provides a modern, responsive platform that showcases course information, streamlines online registration, and improves accessibility for students, parents, and music enthusiasts.",
+    "keyFeatures": [
+      "Course information display",
+      "Online class registration",
+      "Music store",
+      "Teacher portal",
+      "Responsive design across devices"
+    ],
+    "challenges": "Using Angular v20 for the first time required adapting to a new version of the framework while building a clean and responsive user interface."
   },
   {
     "id": "leazone",
@@ -36,12 +76,83 @@
     "framework": ["Next.js", "Strapi"],
     "tools": ["MySQL", "Tailwind CSS", "Figma", "Git", "Midtrans", "PWA"],
     "cover": "/images/projects/leazone.png",
-    "description": "LEAZONE is a modern web-based platform developed using Next.js and Strapi, designed to facilitate the seamless rental and listing of everyday items in Batam, empowering users not only to find and rent essential goods for daily use with ease and convenience, but also to become providers themselves by offering their own items for rent, all through an intuitive, responsive, and user-friendly digital experience tailored to the growing demand for accessible and community-driven sharing services.",
     "gallery": [
       "/images/projects/leazone1.png",
       "/images/projects/leazone2.png"
     ],
-    "color": ["#F9DDDD", "#B33133", "#FFFFFF"]
+    "color": ["#F9DDDD", "#B33133", "#FFFFFF"],
+    "linkDemo": "",
+    "role": "Team Leader & Frontend Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      },
+      {
+        "name": "Naufal",
+        "image": "naufal.jpg"
+      },
+      {
+        "name": "Hifdza",
+        "image": "hifdza.jpg"
+      },
+      {
+        "name": "Disa",
+        "image": "disa.jpg"
+      },
+      {
+        "name": "Cella",
+        "image": "cella.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "8 Months",
+    "overview": "Leazone is a web-based rental platform designed for people in Batam who need to rent everyday items or offer their own items for rent. It creates a community-driven sharing experience through a simple and intuitive interface.",
+    "problem": "Access to affordable everyday items on short notice was limited, and there was no easy way for individuals to rent out unused items within their community.",
+    "solution": "Leazone connects renters and item owners in one platform, supporting item listings, scheduling, payments, and order tracking to make peer-to-peer rentals more accessible and convenient.",
+    "keyFeatures": [
+      "Item rental and listing",
+      "Role-based access for renters and owners",
+      "Rental scheduling and returns",
+      "Payment integration with Midtrans",
+      "Order tracking and notifications with PWA support"
+    ],
+    "challenges": "-"
+  },
+  {
+    "id": "hr-data-cleaning",
+    "title": "HR Data Cleaning & Validation",
+    "subtitle": "Cleaning 1,200 messy employee records with SQL",
+    "category": "Data Entry & SQL",
+    "framework": ["SQL"],
+    "tools": ["PostgreSQL", "DBeaver", "Microsoft Excel", "Git"],
+    "cover": "/images/projects/hrcleaning.png",
+    "gallery": [
+      "/images/projects/hrcleaning1.png",
+      "/images/projects/hrcleaning.png",
+      "/images/projects/hrcleaning2.png",
+      "/images/projects/hrcleaning3.png"
+    ],
+    "linkDemo": "",
+    "role": "SQL Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "1 Month",
+    "overview": "This project focuses on cleaning and validating a deliberately messy HR dataset of 1,200 employee records using SQL. It is designed to standardize inconsistent data and enforce data quality rules before loading into a structured database.",
+    "problem": "Raw employee data contained inconsistent formatting, duplicates, invalid entries, and missing values, making it unreliable for reporting and analysis.",
+    "solution": "Using PostgreSQL, the data was staged, standardized, deduplicated, and validated through SQL transformations and constraints to produce a clean, structured dataset.",
+    "keyFeatures": [
+      "Data standardization and formatting",
+      "Duplicate detection and removal",
+      "Data validation with constraints",
+      "Quality logging for rejected rows",
+      "Structured final table loading"
+    ]
   },
   {
     "id": "cv-kilat",
@@ -51,12 +162,32 @@
     "framework": ["Next.js", "Strapi"],
     "tools": ["MySQL", "Tailwind CSS", "Figma", "Git", "Midtrans"],
     "cover": "/images/projects/cvkilat.png",
-    "description": "CVKilat is a modern and user-friendly web application built with Next.js for the frontend and Strapi as the backend, designed to help users easily create professional and visually appealing CVs. By simply entering their personal information, education, work experience, and skills into a guided form, users can instantly generate a complete, well-structured CV without worrying about formatting or design. The platform streamlines the entire process, making CV creation fast, accessible, and hassle-free for everyone.",
     "gallery": [
       "/images/projects/cvkilat1.png",
       "/images/projects/cvkilat2.png"
     ],
-    "color": ["#5B4B8A", "#9F8FD1", "#F0EDFA"]
+    "color": ["#5B4B8A", "#9F8FD1", "#F0EDFA"],
+    "linkDemo": "",
+    "role": "Frontend Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "6 Months",
+    "overview": "CV Kilat is a SaaS web application that helps users create professional CVs quickly by filling out a guided form. It is designed for job seekers who need clean, well-formatted CVs without spending time on design work.",
+    "problem": "Creating a polished CV can be time-consuming and difficult for job seekers who lack design skills or formatting knowledge.",
+    "solution": "CV Kilat provides a guided form with ready-to-use CV templates, allowing users to generate a professional CV in minutes with integrated payment support for premium features.",
+    "keyFeatures": [
+      "Guided CV creation form",
+      "Multiple CV templates",
+      "CV generation from user input",
+      "Payment method integration",
+      "SaaS-based workflow"
+    ],
+    "challenges": "Working with Next.js and Strapi for the first time required learning both technologies to integrate the frontend and headless CMS effectively."
   },
   {
     "id": "sitkdn",
@@ -66,9 +197,27 @@
     "framework": ["Laravel"],
     "tools": ["MySQL", "Figma", "Git"],
     "cover": "/images/projects/sitkdn.png",
-    "description": "SiTKDN (Domestic Component Level Information System) is an information system designed to manage and provide data related to the Domestic Component Level (TKDN) of products or services. This system assists government agencies and private parties in verifying, documenting, and analyzing the TKDN value of a product/service to support the policy of using domestic products and increasing the competitiveness of the national industry.",
     "gallery": ["/images/projects/sitkdn1.png", "/images/projects/sitkdn2.png"],
-    "color": ["#2C5F8A", "#8FC1E9", "#EAF4FB"]
+    "color": ["#2C5F8A", "#8FC1E9", "#EAF4FB"],
+    "linkDemo": "",
+    "role": "Frontend Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "3 Months",
+    "overview": "SITKDN is an information system for managing and verifying Domestic Component Level (TKDN) data for products and services. It is designed for government agencies and related parties to support domestic product policies.",
+    "problem": "TKDN verification and documentation processes needed a more structured and centralized system to track and manage product data efficiently.",
+    "solution": "SITKDN provides a web-based system to document, manage, and analyze TKDN values, helping support the use of domestic products and strengthen national industry competitiveness.",
+    "keyFeatures": [
+      "TKDN data management",
+      "Product and service registration",
+      "TKDN verification tracking"
+    ],
+    "challenges": "It was my first experience as a developer during an internship, and I gained a lot of new knowledge and practical skills throughout the project."
   },
   {
     "id": "amal-share",
@@ -78,14 +227,42 @@
     "framework": ["-"],
     "tools": ["Figma"],
     "cover": "/images/projects/amalshare.png",
-    "description": "The product we designed is a user experience application that connects donors with aid organizations and beneficiaries throughout Indonesia. This application is titled, Amal Share: An Integrated Digital Solution for Donation and Humanity Across Indonesia.",
     "gallery": [
       "/images/projects/amalshare1.png",
       "/images/projects/amalshare2.png",
       "/images/projects/amalshare3.png",
       "/images/projects/amalshare4.png"
     ],
-    "color": ["#F5E6CC", "#F9D4A1", "#8D7A61"]
+    "color": ["#F5E6CC", "#F9D4A1", "#8D7A61"],
+    "linkDemo": "",
+    "role": "UI/UX Designer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      },
+      {
+        "name": "Disa",
+        "image": "disa.jpg"
+      },
+      {
+        "name": "Cella",
+        "image": "cella.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "2 Months",
+    "overview": "AmalShare is a UI/UX design project that connects donors with aid organizations and beneficiaries across Indonesia. Designed for a competition, it aims to make donating more accessible through a simple digital experience.",
+    "problem": "Finding trustworthy donation channels and tracking donations across different organizations can be difficult for people who want to help.",
+    "solution": "AmalShare provides an integrated donation platform with clear roles for donors and programs, making it easier to discover and support causes across Indonesia.",
+    "keyFeatures": [
+      "Donor and program roles",
+      "Donation flow",
+      "Donation statistics and charts",
+      "Program discovery",
+      "Clean and accessible UI design"
+    ],
+    "challenges": "The project had to be completed for the Gemastik competition with tight deadlines, requiring quick preparation of both the design and competition documentation."
   },
   {
     "id": "cari-celah",
@@ -95,9 +272,45 @@
     "framework": ["Arduino", "C++", "React"],
     "tools": ["Arduino IDE", "ESP32", "Buzzer"],
     "cover": "/images/projects/carcel.png",
-    "description": "CariCelah is an IoT-based lost item tracking tool developed as a 4th-semester university project. Built using the ESP32 microcontroller, CariCelah is designed to help users locate misplaced or lost belongings efficiently by leveraging smart hardware integration and wireless tracking capabilities.",
     "gallery": ["/images/projects/carcel1.png", "/images/projects/carcel2.png"],
-    "color": ["#88D8C0", "#4DAA8A", "#3D6B5A"]
+    "color": ["#88D8C0", "#4DAA8A", "#3D6B5A"],
+    "linkDemo": "",
+    "role": "Team Leader",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      },
+      {
+        "name": "Disa",
+        "image": "disa.jpg"
+      },
+      {
+        "name": "Marsandra",
+        "image": "marsandra.jpg"
+      },
+      {
+        "name": "Bryan",
+        "image": "bryan.jpg"
+      },
+      {
+        "name": "Irvan",
+        "image": "irvan.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "6 Months",
+    "overview": "CariCelah is an IoT-based lost item tracking system developed as a university project. It is designed to help users locate misplaced belongings using a combination of hardware and a web application.",
+    "problem": "Misplaced items are hard to locate quickly, especially in shared spaces where there's no simple way to track them.",
+    "solution": "CariCelah uses an ESP32-based device with a buzzer that can be triggered through a web app, paired with item tracking via maps to help users locate their belongings more efficiently.",
+    "keyFeatures": [
+      "Buzzer triggered via web app",
+      "Item tracking with maps",
+      "ESP32 hardware integration",
+      "Web-based control interface",
+      "Real-time device interaction"
+    ],
+    "challenges": "It was my first time working with IoT and following an Agile approach. Finalizing the project revealed bugs that had to be addressed under time pressure."
   },
   {
     "id": "sportscamp",
@@ -107,14 +320,50 @@
     "framework": ["-"],
     "tools": ["Figma", "Pixellab"],
     "cover": "/images/projects/sportscamp.png",
-    "description": "SportsCamp is a comprehensive sports field booking platform developed as a 3rd-semester university project. Serving as the UI/UX Designer and Logo Designer, I crafted the visual identity and user experience from the ground up, utilizing Figma to design intuitive user interface flows and prototyping, alongside PixelLab and Adobe Photoshop for brand identity and logo creation.",
     "gallery": [
       "/images/projects/sportscamp1.png",
       "/images/projects/sportscamp2.png",
       "/images/projects/sportscamp3.png",
       "/images/projects/sportscamp4.png"
     ],
-    "color": ["#E0F2E9", "#98D7B8", "#416C5A"]
+    "color": ["#E0F2E9", "#98D7B8", "#416C5A"],
+    "linkDemo": "",
+    "role": "UI/UX Designer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      },
+      {
+        "name": "Iqbal",
+        "image": "iqbal.jpg"
+      },
+      {
+        "name": "Raffi",
+        "image": "raffi.jpg"
+      },
+      {
+        "name": "Hadian",
+        "image": "hadian.jpg"
+      },
+      {
+        "name": "Marsandra",
+        "image": "marsandra.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "8 Months",
+    "overview": "Sportscamp is a sports field booking platform designed for users in Batam to find and book sports fields easily. Developed as a university project, it focuses on a simple booking experience for different field types.",
+    "problem": "Booking sports fields in Batam was often done manually through messages or calls, making availability unclear and scheduling difficult.",
+    "solution": "Sportscamp provides a digital booking platform where users can browse fields, check availability, select time slots, and make payments through an intuitive UI/UX design.",
+    "keyFeatures": [
+      "Sports field booking in Batam",
+      "Payment method integration",
+      "Field-specific scheduling",
+      "Booking management flow",
+      "User-friendly booking interface"
+    ],
+    "challenges": "It was my first time working as a UI/UX designer, so I had to learn design principles and user flows from scratch while building the project."
   },
   {
     "id": "sentra-hki",
@@ -124,9 +373,48 @@
     "framework": ["Laravel"],
     "tools": ["Bootstrap", "MySQL"],
     "cover": "/images/projects/HKI.png",
-    "description": "Sentra HKI Polibatam is a specialized management system designed to streamline and handle intellectual property (HKI) submissions and tracking for academic and research projects at Polibatam. Developed as a 2nd-semester university project, I served as the Backend Developer, responsible for architecting the server-side logic, managing databases, and building robust API endpoints to support secure data handling and application functionality.",
     "gallery": ["/images/projects/hki1.png", "/images/projects/hki2.png"],
-    "color": ["#11314F", "#2A5B80", "#E1EEF6"]
+    "color": ["#11314F", "#2A5B80", "#E1EEF6"],
+    "linkDemo": "",
+    "role": "Backend Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      },
+      {
+        "name": "Iqbal",
+        "image": "iqbal.jpg"
+      },
+      {
+        "name": "Khairyan",
+        "image": "khairyan.jpg"
+      },
+      {
+        "name": "Hammam",
+        "image": "hammam.jpg"
+      },
+      {
+        "name": "Hadian",
+        "image": "hadian.jpg"
+      },
+      {
+        "name": "Marsandra",
+        "image": "marsandra.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "6 Months",
+    "overview": "Sentra HKI Polibatam is a management system for handling intellectual property (HKI) submissions at Polibatam. It is designed to streamline the submission and tracking process for academic and research projects.",
+    "problem": "Intellectual property submissions at the campus were handled manually, making tracking and management of submissions inefficient and prone to errors.",
+    "solution": "The system digitizes HKI submissions and tracking with structured backend logic, providing a more organized and reliable process for managing intellectual property requests.",
+    "keyFeatures": [
+      "HKI submission registration",
+      "Submission tracking and status",
+      "Document management",
+      "User and role management",
+      "Admin dashboard for HKI data"
+    ]
   },
   {
     "id": "siperu",
@@ -136,8 +424,44 @@
     "framework": ["HTML", "CSS"],
     "tools": ["Bootstrap", "MySQL"],
     "cover": "/images/projects/siperu.png",
-    "description": "This project aims to develop an efficient web-based room lending system, prevent double bookings, provide real-time transparency of room availability, and reduce administrative burden through user authentication features, notifications, and room usage analytics.",
     "gallery": ["/images/projects/siperu1.png", "/images/projects/siperu2.png"],
-    "color": ["#182B49", "#3E6191", "#D9E6F2"]
+    "color": ["#182B49", "#3E6191", "#D9E6F2"],
+    "linkDemo": "",
+    "role": "Backend Developer",
+    "team": [
+      {
+        "name": "Rayyan",
+        "image": "rayyan.jpg"
+      },
+      {
+        "name": "Iqbal",
+        "image": "iqbal.jpg"
+      },
+      {
+        "name": "Khairyan",
+        "image": "khairyan.jpg"
+      },
+      {
+        "name": "Aglen",
+        "image": "aglen.jpg"
+      },
+      {
+        "name": "Rizka",
+        "image": "rizka.jpg"
+      }
+    ],
+    "status": "Completed",
+    "duration": "6 Months",
+    "overview": "SIPERU is a web-based room lending system designed to manage campus room reservations. It helps prevent double bookings and provides clear visibility into room availability for users and administrators.",
+    "problem": "Manual room booking led to scheduling conflicts, unclear availability, and increased administrative workload for managing room reservations.",
+    "solution": "SIPERU provides a centralized booking system with user authentication, notifications, and room usage tracking to make reservations more organized and transparent.",
+    "keyFeatures": [
+      "Room booking and reservation",
+      "Date and time scheduling",
+      "User authentication",
+      "Availability tracking",
+      "Notifications and usage tracking"
+    ],
+    "challenges": "It was my first time working on a project with a team using the Waterfall approach, which required adapting to structured planning and documentation from the start."
   }
 ]
