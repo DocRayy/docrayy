@@ -159,6 +159,7 @@ const schema = {
 
 <Layout>
   <Preloader text="DOCRAYY" duration={4} />
+  <noscript><style>.hero-gate{opacity:1!important}</style></noscript>
   <div class="bg-background-secondary overflow-x-clip">
     <!-- ===== HERO ===== -->
     <section id="hero" class="relative min-h-[88svh] sm:min-h-screen">
@@ -242,9 +243,10 @@ const schema = {
 
         <div
           data-hero-image
+          data-src={heroImage.src}
           role="img"
           aria-label="Rayyan Hero"
-          class="absolute left-1/2 -translate-x-1/2 bottom-0 z-2 w-auto select-none object-contain object-bottom will-change-transform
+          class="hero-gate absolute left-1/2 -translate-x-1/2 bottom-0 z-2 w-auto select-none object-contain object-bottom will-change-transform
                  h-[70%]
                  sm:h-[82%]
                  md:h-[92%]
@@ -785,6 +787,35 @@ const schema = {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab!))
       }
 
+      // ---- Hero image gate: tampilkan setelah preloader selesai & gambar siap ----
+      const heroGate = document.querySelector<HTMLElement>('[data-hero-image]')
+      if (heroGate) {
+        const revealHero = () => heroGate.classList.add('is-ready')
+
+        const imageReady = new Promise<void>((resolve) => {
+          const img = new Image()
+          img.src = heroGate.dataset.src || ''
+          if (!img.src) return resolve()
+          img.decode().then(() => resolve(), () => resolve())
+        })
+
+        const preloaderDone = new Promise<void>((resolve) => {
+          if (document.documentElement.dataset.smoothReady === 'true') {
+            resolve()
+          } else {
+            window.addEventListener('smooth-scroll:ready', () => resolve(), {
+              once: true,
+            })
+          }
+        })
+
+        Promise.all([imageReady, preloaderDone]).then(() =>
+          requestAnimationFrame(revealHero),
+        )
+        // Pengaman: jangan pernah menyembunyikan hero selamanya
+        window.setTimeout(revealHero, 8000)
+      }
+
       // ---- Scroll-triggered animations (no-JS handled via CSS fallback) ----
       let gsapInstance:
         | typeof import('gsap').default
@@ -976,6 +1007,16 @@ const schema = {
 </Layout>
 
 <style>
+  /* Hero image tetap tersembunyi sampai preloader selesai DAN gambar sudah
+     ter-decode, supaya state awal HalftoneReveal (blok solid) tidak terlihat. */
+  .hero-gate {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .hero-gate.is-ready {
+    opacity: 1;
+  }
+
   div[data-hero-image] {
     width: calc(88svh * 0.7 * var(--hero-ratio));
   }
