@@ -5,7 +5,10 @@ import heroImage from '../../public/images/hero1.png'
 import siluet from '../../public/images/siluet.jpg'
 import { Icon } from 'astro-icon/components'
 import ProjectCard from '../components/ProjectCard.astro'
+import AccordionItem from '../components/AccordionItem.astro'
+import { Badge } from '../components/ui/badge'
 import Preloader from '../components/preloader.astro'
+import HalftoneReveal from '../components/HalftoneReveal.jsx'
 import projectsData from '../data/project.json'
 
 const featuredProjects = projectsData.slice(0, 6)
@@ -13,100 +16,170 @@ const featuredProjects = projectsData.slice(0, 6)
 const heroName = 'Kheisar Syaifullah'
 const heroLetters = [...heroName].map((ch) => (ch === ' ' ? '\u00A0' : ch))
 
+const education = [
+  {
+    degree: 'Diploma IV — Software Engineering',
+    institution: 'Politeknik Negeri Batam (Polibatam)',
+    period: '2022 – 2026',
+    detail: 'GPA 3.89',
+  },
+  {
+    degree: 'Software Engineering',
+    institution: 'SMKN 4 Tanjungpinang',
+    period: '2018 – 2022',
+    detail: '',
+  },
+]
+
 const experiences = [
   {
     company: 'PT. Sat Nusapersada Tbk.',
-    role: 'Frontend Developer',
+    role: 'Frontend Developer Intern',
     start: 'Feb 2026',
     end: 'Aug 2026',
     image: '/images/experience/satnusa.jpg',
     description:
-      'Saya mengembangkan, memelihara, dan mengoptimalkan aplikasi manufaktur internal menggunakan React, Tailwind CSS, serta integrasi API backend melalui kolaborasi tim untuk mendukung proses bisnis dan produksi secara efisien.',
+      'I develop, maintain, and optimize in-house manufacturing applications using React, Tailwind CSS, and backend API integrations through team collaboration to efficiently support business and production processes.',
   },
   {
     company: 'Folxcode',
-    role: 'Frontend Developer',
+    role: 'Frontend Developer Intern',
     start: 'Aug 2025',
     end: 'Jan 2026',
     image: '/images/experience/folxcode.png',
     description:
-      'Saya mengembangkan, memelihara, dan mengoptimalkan antarmuka pengguna yang responsif untuk proyek klien maupun internal menggunakan Angular 20 dan Tailwind CSS, serta mengintegrasikannya dengan API backend guna mendukung alur kerja pengelolaan data.',
+      'I develop, maintain, and optimize responsive user interfaces for both client and internal projects using Angular 20 and Tailwind CSS, and integrate them with backend APIs to support data management workflows.',
   },
   {
     company: 'IFATIVE',
-    role: 'Web Programmer',
+    role: 'Web Programmer Intern',
     start: 'Sep 2024',
     end: 'Apr 2025',
     image: '/images/experience/ifative.webp',
     description:
-      'Saya mengembangkan dan memelihara aplikasi web responsif untuk proyek klien maupun internal menggunakan Laravel, Next.js, Strapi, Tailwind CSS, dan MySQL melalui kolaborasi tim di seluruh tahapan pengembangan.',
+      'I develop and maintain responsive web applications for both client and internal projects using Laravel, Next.js, Strapi, Tailwind CSS, and MySQL through team collaboration at every stage of development.',
   },
   {
     company: 'Radio Republik Indonesia Tanjungpinang',
-    role: 'Office Engineer',
-    start: 'Okt 2021',
-    end: 'Des 2021',
+    role: 'Office Engineer Intern',
+    start: 'Oct 2021',
+    end: 'Dec 2021',
     image: '/images/experience/rri.webp',
     description:
-      'Saya mendukung produksi siaran radio dengan merekam dan menyunting konten audio menggunakan Adobe Audition, sekaligus mengembangkan serta memelihara aplikasi web absensi karyawan untuk efisiensi administrasi internal.',
+      'I support radio production by recording and editing audio content using Adobe Audition, while also developing and maintaining a web-based employee attendance application to improve internal administrative efficiency.',
   },
 ]
+
+const WHATSAPP_NUMBER = '6289654337569'
+const EMAIL = 'rayyan.syaifullah11@gmail.com'
+
+const waText = encodeURIComponent(
+  "Hi, I found your portfolio and I'd like to discuss a project.",
+)
+const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`
+const mailHref = `mailto:${EMAIL}?subject=${encodeURIComponent('Project brief')}`
+
+const services = [
+  {
+    icon: 'lucide:layout-dashboard',
+    kind: 'Web apps',
+    title: 'Systems built around your workflow',
+    description:
+      'Admin dashboards, point of sale, reports, and booking systems. A good fit when your business data is still scattered across Excel sheets and WhatsApp groups.',
+    examples: [] as string[],
+    tone: 'light',
+  },
+  {
+    icon: 'lucide:bot',
+    kind: 'Automation & AI',
+    title: 'Let the system do the work',
+    description:
+      "WhatsApp bots, auto-replies, chatbots, and AI that processes documents. Focused on the repetitive tasks that eat your team's time every week.",
+    examples: [] as string[],
+    tone: 'mid',
+  },
+  {
+    icon: 'lucide:globe',
+    kind: 'Websites',
+    title: 'Websites that make your business look serious',
+    description:
+      'Company profiles and landing pages that load fast on any phone, rank well on Google, support one or two languages, and come with an admin panel you can update yourself.',
+    examples: [] as string[],
+    tone: 'dark',
+  },
+]
+
+const steps = [
+  {
+    title: 'Tell me what you need',
+    description: 'A short chat or call so I understand your goal and constraints.',
+  },
+  {
+    title: 'Get a clear quote and timeline',
+    description: 'Price and schedule are agreed upfront, before any work starts.',
+  },
+  {
+    title: 'I build, you follow along',
+    description: 'You get a progress update every week, with something to look at.',
+  },
+  {
+    title: 'Launch and 30 days of support',
+    description: 'Handover, a walkthrough, and bug fixes for 30 days after go-live.',
+  },
+]
+
+const toneClass: Record<string, string> = {
+  light: 'bg-background text-body border border-heading/15',
+  mid: 'bg-[#5B3030] text-background',
+  dark: 'bg-heading text-primary-text',
+}
+
+// Structured data untuk SEO
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Freelance Web Developer',
+  description:
+    'Freelance web development for small businesses, startups, and international teams: web apps, automation and AI, and company websites.',
+  areaServed: ['Indonesia', 'Worldwide'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.kind,
+        description: s.description,
+      },
+    })),
+  },
+}
 ---
 
 <Layout>
   <Preloader text="DOCRAYY" duration={4} />
-  <div class="bg-background-secondary overflow-hidden">
+  <div class="bg-background-secondary overflow-x-clip">
     <!-- ===== HERO ===== -->
     <section id="hero" class="relative min-h-[88svh] sm:min-h-screen">
       <div class="relative mx-auto h-[88svh] sm:h-screen">
-        <!-- Heading + tagline + badges -->
-        <!-- <div
-          class="absolute z-30
-                 left-[4%] top-[6%] w-[60%]
-                 sm:left-[4%] sm:top-[20%] sm:max-w-[38%]
-                 md:left-[4%] md:top-[20%] md:max-w-[38%]"
-        >
-          <h1
-            class="font-display font-extrabold text-heading leading-tight animate-fade-right animate-once animate-ease-out
-                   text-xl
-                   sm:text-2xl
-                   md:text-4xl
-                   lg:text-4xl"
-          >
-            I build fast, reliable web apps end to end — from database to pixel.
-          </h1>
-          <p
-            class="mt-3 text-heading animate-fade-right animate-once animate-delay-500 animate-ease-out
-                   text-sm
-                   sm:text-base sm:mt-5
-                   md:text-xl md:mt-5
-                   lg:text-xl"
-          >
-            React · Next.js · Laravel · Angular · Node.js · MySQL
-          </p>
-          <p
-            class="mt-1 text-heading animate-fade-right animate-once animate-delay-1000 animate-ease-out
-                   text-sm
-                   sm:text-base sm:mt-2
-                   md:text-xl md:mt-2
-                   lg:text-xl"
-          >
-            Indonesia · Open to work
-          </p>
-          <div
-            class="flex flex-row flex-wrap gap-2 mt-4
-                   sm:absolute sm:flex-col sm:gap-3
-                   sm:right-[calc(-100%-3rem)] sm:top-0"
-          >
-            <div class="badge badge-neutral badge-sm sm:badge-xl text-white">
-              2+ years experience
-            </div>
-            <div class="badge badge-neutral badge-sm sm:badge-xl text-white">
-              10+ projects shipped
-            </div>
+        <div data-ray-shift class="absolute inset-0 z-0 will-change-transform">
+          <div class="absolute inset-0 overflow-hidden">
+            <!-- Big outlined background text -->
+            <span
+              aria-hidden="true"
+              class="pointer-events-none select-none absolute z-0 whitespace-nowrap
+                     font-display font-extrabold uppercase leading-none tracking-tight
+                     left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+                     text-[80vw]
+                     sm:left-auto sm:right-0 sm:translate-x-0
+                     sm:text-[26vw]"
+            >
+              <span class="ray-outline" aria-hidden="true">RAY</span>
+              <span class="ray-fill" aria-hidden="true">RAY</span>
+            </span>
           </div>
-        </div> -->
-
+        </div>
         <!-- Name -->
         <div
           class="absolute left-0 bottom-0 z-10 w-full
@@ -114,11 +187,8 @@ const experiences = [
                  sm:px-[4%] sm:pb-6"
         >
           <div
-            class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-background via-background-secondary/80 to-transparent"
-          >
-          </div>
-          <div
-            class="flex flex-col items-start gap-2 sm:gap-3"
+            data-hero-parallax
+            class="pointer-events-auto flex flex-col items-start gap-2 will-change-transform sm:gap-3"
           >
             <div
               class="inline-flex items-center gap-1 rounded-full bg-[#5B3030] px-2 py-0.5 text-[10px] font-medium text-background animate-fade-up animate-once animate-ease-out sm:px-2.5 sm:py-1 sm:text-xs"
@@ -131,7 +201,8 @@ const experiences = [
                    text-[clamp(1.4rem,7vw,6rem)]"
           >
             <span
-              class="font-northwell inline-block capitalize font-normal text-[#5A3E37] animate-fade-up animate-once animate-ease-out"
+              data-signature
+              class="font-northwell relative z-10 inline-block capitalize font-normal text-[#5A3E37] opacity-0"
               >Rayyan</span
             ><br />
             <span class="ks-name" aria-label={heroName}>
@@ -169,31 +240,19 @@ const experiences = [
           Web Developer
         </span>
 
-        <!-- Big outlined background text -->
-        <span
-          aria-hidden="true"
-          class="pointer-events-none select-none absolute z-0 whitespace-nowrap
-                 font-display font-extrabold uppercase leading-none tracking-tight
-                 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
-                 text-[80vw]
-                 sm:left-auto sm:right-0 sm:translate-x-0
-                 sm:text-[26vw]"
-        >
-          <span class="ray-outline" aria-hidden="true">RAY</span>
-          <span class="ray-fill" aria-hidden="true">RAY</span>
-        </span>
-
-        <Image
-          src={heroImage}
-          alt="Rayyan Hero"
-          class="absolute left-1/2 -translate-x-1/2 bottom-0 w-auto select-none object-contain object-bottom
+        <div
+          data-hero-image
+          role="img"
+          aria-label="Rayyan Hero"
+          class="absolute left-1/2 -translate-x-1/2 bottom-0 z-2 w-auto select-none object-contain object-bottom will-change-transform
                  h-[70%]
                  sm:h-[82%]
                  md:h-[92%]
                  lg:h-[98%]"
-          fetchpriority="high"
-          loading="eager"
-        />
+          style={`--hero-ratio: ${Number((heroImage.width / heroImage.height).toFixed(4))}`}
+        >
+          <HalftoneReveal client:load src={heroImage.src} paperColor="#fff3ec"  />
+        </div>
       </div>
     </section>
 
@@ -233,283 +292,56 @@ const experiences = [
           </p>
         </div>
       </div>
-      <div
-        class="bg-body text-background-secondary flex flex-col items-center justify-center py-10 sm:py-12 gap-7"
-      >
-        <div
-          class="gap-7 sm:gap-10 flex flex-col items-center justify-center px-6"
-        >
-          <h2
-            class="uppercase text-2xl sm:text-4xl font-bold text-center opacity-0"
-            data-animate="fade-up"
-          >
-            My Approach
-          </h2>
-          <p
-            class="text-base sm:text-lg md:text-xl w-full text-center opacity-0"
-            data-animate="fade-up"
-            data-delay="300"
-          >
-            Just a Software Engineer who loves turning ideas into working
-            products. Enjoys exploring Web Development and UI/UX Design.
-          </p>
-        </div>
-        <div
-          class="card bg-white text-body w-[90%] md:w-[60%] shadow-sm mx-6 sm:mx-0 opacity-0"
-          data-animate="fade-up"
-          data-delay="500"
-        >
-          <div class="card-body grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <span class="flex items-center gap-2">
-              <Icon name="lucide:check" class="size-5 text-heading shrink-0" />
-              Clean & maintainable code
-            </span>
-            <span class="flex items-center gap-2">
-              <Icon name="lucide:check" class="size-5 text-heading shrink-0" />
-              User-centered design approach
-            </span>
-            <span class="flex items-center gap-2">
-              <Icon name="lucide:check" class="size-5 text-heading shrink-0" />
-              Agile development workflow
-            </span>
-            <span class="flex items-center gap-2">
-              <Icon name="lucide:check" class="size-5 text-heading shrink-0" />
-              Continuous learning mindset
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== EDUCATION / SKILLS / EXPERIENCE ===== -->
-    <section id="education">
-      <div
-        class="flex flex-col py-16 sm:py-30 items-center justify-center text-body"
-      >
-        <div
-          class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 px-6 w-full max-w-xl opacity-0"
-          data-animate="fade-up"
-          data-tabs
-        >
-          <button
-            data-tab="education"
-            class="btn btn-accent btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl w-full"
-            >Education</button
-          >
-          <button
-            data-tab="skills"
-            class="btn btn-outline btn-accent btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl w-full"
-            >Skills</button
-          >
-          <button
-            data-tab="experience"
-            class="btn btn-outline btn-accent btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl w-full"
-            >Experience</button
-          >
-        </div>
-
-        <div
-          class="relative overflow-hidden w-full sm:w-[80%] md:w-[60%] mt-10 sm:mt-15 px-6 sm:px-0"
-        >
-          <!-- Education -->
-          <div
-            data-panel="education"
-            class="text-body shadow-sm flex flex-col gap-2"
-          >
-            <div class="card bg-background-card">
-              <div class="card-body gap-5">
-                <div class="flex items-start gap-3">
-                  <div>
-                    <p class="font-bold text-lg sm:text-xl text-heading">
-                      Diploma IV — Software Engineering
-                    </p>
-                    <p class="text-muted text-sm sm:text-base">
-                      Politeknik Negeri Batam (Polibatam)
-                    </p>
-                    <p class="text-muted text-sm sm:text-base">
-                      2022 – 2026 · GPA 3.89
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="card bg-background-card">
-              <div class="card-body gap-5">
-                <div class="flex items-start gap-3">
-                  <div>
-                    <p class="font-bold text-lg sm:text-xl text-heading">
-                      SMKN 4 Tanjungpinang — Software Engineering
-                    </p>
-                    <p class="text-muted text-sm sm:text-base">2018 – 2022</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Skills -->
-          <div data-panel="skills" class="text-body shadow-sm hidden">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="card bg-white">
-                <div class="card-body flex flex-col gap-3 items-center">
-                  <h2
-                    class="uppercase font-bold mb-2 sm:mb-6 text-lg sm:text-xl"
-                  >
-                    Frontend
-                  </h2>
-                  {
-                    [
-                      'HTML',
-                      'CSS',
-                      'Tailwind',
-                      'Javascript',
-                      'React',
-                      'Next.js',
-                      'Laravel',
-                      'Angular',
-                    ].map((skill) => (
-                      <span class="badge badge-outline border-border text-body justify-center w-full">
-                        {skill}
-                      </span>
-                    ))
-                  }
-                </div>
-              </div>
-              <div class="card bg-white">
-                <div class="card-body flex flex-col gap-3 items-center">
-                  <h2
-                    class="uppercase font-bold mb-2 sm:mb-6 text-lg sm:text-xl"
-                  >
-                    Backend
-                  </h2>
-                  {
-                    ['SQL', 'REST API', 'PHP', 'Node.js'].map((skill) => (
-                      <span class="badge badge-outline border-border text-body justify-center w-full">
-                        {skill}
-                      </span>
-                    ))
-                  }
-                </div>
-              </div>
-              <div class="card bg-white">
-                <div class="card-body flex flex-col gap-3 items-center">
-                  <h2
-                    class="uppercase font-bold mb-2 sm:mb-6 text-lg sm:text-xl"
-                  >
-                    Tools
-                  </h2>
-                  {
-                    [
-                      'Visual Studio Code',
-                      'Git',
-                      'GitHub',
-                      'Figma',
-                      'Postman',
-                    ].map((skill) => (
-                      <span class="badge badge-outline border-border text-body justify-center w-full">
-                        {skill}
-                      </span>
-                    ))
-                  }
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Experience -->
-          <div data-panel="experience" class="text-body hidden">
-            <div
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
-            >
-              {
-                experiences.map((exp) => (
-                  <div class="group relative h-72 sm:h-80 lg:h-95 w-full overflow-hidden rounded-xl shadow-sm cursor-pointer">
-                    <div
-                      class="absolute inset-0 bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-105"
-                      style={`background-image:url(${exp.image})`}
-                    />
-
-                    <div class="absolute inset-0 bg-black/35 transition-colors duration-500 ease-out group-hover:bg-black/70" />
-
-                    <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 px-4 sm:px-6 text-center transition-all duration-500 ease-out group-hover:opacity-0 group-hover:-translate-y-3">
-                      <p class="font-display text-lg sm:text-xl font-bold text-white">
-                        {exp.company}
-                      </p>
-                      <p class="text-xs sm:text-sm text-white/90">{exp.role}</p>
-                      <p class="text-xs sm:text-sm text-white/80">
-                        {exp.start} - {exp.end}
-                      </p>
-                    </div>
-
-                    <div class="absolute inset-0 flex items-center justify-center px-5 sm:px-7 text-center opacity-0 translate-y-3 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0">
-                      <p class="text-xs sm:text-sm leading-relaxed text-white">
-                        {exp.description}
-                      </p>
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-
+      
         <!-- Stats bar -->
         <div
-          class="mt-10 sm:mt-15 flex flex-col sm:flex-row w-full items-stretch opacity-0"
+          class="flex flex-col sm:flex-row w-full items-stretch opacity-0"
           data-animate="fade-up"
+          data-stat
           data-delay="300"
         >
-          <div class="self-stretch hidden sm:block">
-            <Image
-              src={siluet}
-              alt="Rayyan Siluet"
-              class="h-60 w-auto object-contain select-none"
-              aria-label="Rayyan-siluet"
-            />
-          </div>
           <div
-            class="grid flex-1 grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 bg-heading text-background px-6 py-6 sm:py-0"
+            class="grid flex-1 grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 bg-heading text-background px-6 py-10"
           >
             <div
               class="flex flex-col items-center justify-center gap-2 sm:gap-4 text-center"
             >
               <p class="font-display text-4xl sm:text-6xl font-extrabold">
-                10+
+                <span data-count="10">10</span>+
               </p>
               <p class="text-base sm:text-xl uppercase">Completed Projects</p>
             </div>
             <div
               class="flex flex-col items-center justify-center gap-2 sm:gap-4 text-center"
             >
-              <p class="font-display text-4xl sm:text-6xl font-extrabold">4+</p>
+              <p class="font-display text-4xl sm:text-6xl font-extrabold"><span data-count="4">4</span>+</p>
               <p class="text-base sm:text-xl uppercase">Work Experience</p>
             </div>
             <div
               class="flex flex-col items-center justify-center gap-2 sm:gap-4 text-center"
             >
-              <p class="font-display text-4xl sm:text-6xl font-extrabold">2+</p>
+              <p class="font-display text-4xl sm:text-6xl font-extrabold"><span data-count="2">2</span>+</p>
               <p class="text-base sm:text-xl uppercase">Certifications</p>
             </div>
           </div>
         </div>
-      </div>
     </section>
 
     <!-- ===== PORTFOLIO ===== -->
     <section id="portofolio">
       <div class="flex flex-col py-10 px-6 sm:px-10 md:px-15 text-body">
         <div
-          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 opacity-0"
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 opacity-0 py-4 sm:py-16"
           data-animate="fade-up"
         >
-          <h2 class="uppercase text-2xl sm:text-4xl font-bold">
-            Our Portofolio
+          <h2 class="uppercase text-2xl sm:text-4xl font-bold sm:w-150">
+            Where I've grown and what I've built.
           </h2>
           <a
             href="/projects"
-            class="group flex gap-2 items-center uppercase text-heading transition-colors hover:text-primary-hover"
+            class="group flex gap-2 items-center underline text-heading transition-colors hover:text-primary-hover"
           >
-            See all
+            Browse All Projets
             <Icon
               name="lucide:move-right"
               class="size-5 text-heading transition-transform duration-300 group-hover:translate-x-1"
@@ -519,12 +351,357 @@ const experiences = [
         <div
           class="mt-6 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 opacity-0"
           data-animate="fade-up"
+          data-stagger
           data-delay="300"
         >
           {featuredProjects.map((project) => <ProjectCard project={project} />)}
         </div>
       </div>
     </section>
+
+    <!-- ===== MY JOURNEY (EXPERIENCE) ===== -->
+    <section id="experience" class="relative">
+      <div data-journey-pin class="flex flex-col md:sticky md:top-0 md:h-screen md:flex-row md:overflow-hidden">
+        <!-- Silhouette (kiri, tanpa padding) -->
+        <div
+          class="w-full shrink-0 md:h-full md:w-120 md:flex md:justify-center md:overflow-hidden"
+        >
+          <Image
+            src={siluet}
+            alt="Rayyan Kheisar Syaifullah"
+            class="h-32 w-full object-contain md:h-full md:w-full md:object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Konten (kanan) -->
+        <div class="flex-1 bg-heading md:h-full md:overflow-hidden">
+          <div data-journey-content class="px-4 py-8 md:py-30 md:px-28 will-change-transform">
+          <h2 class="uppercase text-2xl sm:text-4xl font-bold text-primary-text">
+            My Journey So Far
+          </h2>
+
+          <!-- Education -->
+          <div class="mt-14">
+            <h3
+              class="uppercase text-sm sm:text-lg text-primary-text"
+            >
+              Education
+            </h3>
+            <div class="mt-4 flex flex-col gap-3">
+              {
+                education.map((edu) => (
+                  <article>
+                    <p class="mt-1 text-sm text-[#A38A83]">{edu.period}</p>
+                    <p class="font-display text-lg font-bold text-background-secondary">
+                      {edu.institution}
+                    </p>
+                    <p class="mt-1 text-sm tracking-widest text-[#A38A83]">
+                      {edu.degree} 
+                      {edu.detail ? ` · ${edu.detail}` : ''}
+                    </p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="mt-10">
+            <h3
+              class="uppercase text-sm sm:text-lg text-primary-text"
+            >
+              Experience
+            </h3>
+            <div class="mt-4 flex flex-col">
+              {
+                experiences.map((exp, i) => (
+                  <AccordionItem open={i === 0}>
+                    <Fragment slot="header">
+                      <p class="mt-1 text-sm text-[#A38A83]">
+                        {exp.start} — {exp.end}
+                      </p>
+                      <p class="font-display text-lg font-bold text-background-secondary">
+                        {exp.company}
+                      </p>
+                      <p class="mt-1 text-sm text-[#A38A83]">{exp.role}</p>
+                    </Fragment>
+                    <p class="text-sm leading-relaxed text-background-secondary">
+                      {exp.description}
+                    </p>
+                  </AccordionItem>
+                ))
+              }
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HIRE ME ===== -->
+<section
+  id="hire-me"
+  aria-labelledby="hire-me-title"
+  class="relative text-body"
+>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(schema)}
+  />
+
+  <div class="mx-auto flex max-w-7xl flex-col px-6 py-16 sm:px-10 sm:py-24 md:px-15">
+    <!-- Intro -->
+    <div class="opacity-0" data-animate="fade-up">
+      <h2
+        id="hire-me-title"
+        class="max-w-3xl text-2xl font-bold uppercase sm:text-4xl"
+      >
+        Have an idea worth building?
+      </h2>
+      <p class="mt-5 max-w-2xl text-base sm:text-lg md:text-xl">
+        I take on freelance projects from small businesses, startups, and teams
+        abroad. You talk to me directly, no middlemen, from the first
+        discussion to the final handover.
+      </p>
+    </div>
+
+    <!-- Services -->
+    <ul
+      class="mt-10 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-3 opacity-0"
+      data-animate="fade-up"
+      data-stagger
+      data-delay="200"
+      aria-label="Services"
+    >
+      {
+        services.map((s) => (
+          <li
+            data-shine
+            class:list={[
+              'hm-card group relative flex flex-col overflow-hidden rounded-3xl p-6 sm:p-8',
+              toneClass[s.tone],
+            ]}
+          >
+            <span class="hm-shine" aria-hidden="true" />
+            <div class="relative z-10 flex h-full flex-col">
+              <span
+                class="hm-icon inline-flex size-11 items-center justify-center rounded-full border border-current/25"
+                aria-hidden="true"
+              >
+                <Icon name={s.icon} class="size-5" />
+              </span>
+              <p class="mt-6 text-sm font-medium opacity-70">{s.kind}</p>
+              <h3 class="mt-1 font-display text-2xl font-bold leading-tight sm:text-3xl">
+                {s.title}
+              </h3>
+              <p class="mt-4 text-base leading-relaxed opacity-80">
+                {s.description}
+              </p>
+              {s.examples.length > 0 && (
+                <p class="mt-auto border-t border-current/20 pt-4 text-sm opacity-80">
+                  <span class="opacity-70">Like </span>
+                  <span class="font-medium">{s.examples.join(', ')}</span>
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Process -->
+    <div class="mt-20 sm:mt-28">
+      <div class="opacity-0" data-animate="fade-up">
+        <h3 class="max-w-3xl text-2xl font-bold uppercase sm:text-4xl">
+          From first chat to go-live.
+        </h3>
+      </div>
+
+      <ol
+        data-steps
+        class="hm-steps relative mt-12 grid grid-cols-1 gap-10 pl-12 lg:mt-16 lg:grid-cols-4 lg:gap-8 lg:pl-0 lg:pt-12"
+      >
+        <!-- Progress line -->
+        <span class="hm-line" aria-hidden="true">
+          <span class="hm-fill"></span>
+        </span>
+
+        {
+          steps.map((step, i) => (
+            <li class="hm-step relative" style={`--i:${i}`}>
+              <span class="hm-dot" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h4 class="font-display text-xl font-bold leading-snug">
+                {step.title}
+              </h4>
+              <p class="mt-2 max-w-xs text-base leading-relaxed opacity-80">
+                {step.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <!-- CTA -->
+    <div
+      class="mt-16 flex flex-col items-start gap-4 border-t border-heading/20 pt-8 sm:mt-24 sm:flex-row sm:items-center sm:justify-between opacity-0"
+      data-animate="fade-up"
+    >
+      <p class="max-w-md text-lg font-bold sm:text-xl">
+        Got a project in mind? Send me a message and I'll reply within a day.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hm-btn inline-flex items-center gap-2 rounded-full bg-heading px-6 py-3 text-base font-medium text-background"
+        >
+          <Icon name="lucide:message-circle" class="size-5" />
+          Chat on WhatsApp
+        </a>
+        <a
+          href={mailHref}
+          class="hm-btn inline-flex items-center gap-2 rounded-full border border-heading px-6 py-3 text-base font-medium text-heading hover:bg-heading hover:text-background"
+        >
+          <Icon name="lucide:mail" class="size-5" />
+          Send a brief
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Shine yang mengikuti kursor (hanya perangkat dengan mouse)
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  if (canHover) {
+    document.querySelectorAll<HTMLElement>('[data-shine]').forEach((card) => {
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          const r = card.getBoundingClientRect()
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+          card.style.setProperty('--my', `${e.clientY - r.top}px`)
+        },
+        { passive: true },
+      )
+    })
+  }
+
+  // Timeline terisi saat masuk viewport (IntersectionObserver, aman dengan Lenis
+  // dan tidak ikut ter-kill oleh ScrollTrigger.getAll().kill() di index.astro)
+  const steps = document.querySelector<HTMLElement>('[data-steps]')
+  if (steps) {
+    if (!('IntersectionObserver' in window)) {
+      steps.classList.add('is-in')
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            steps.classList.add('is-in')
+            io.disconnect()
+          }
+        },
+        { threshold: 0.35 },
+      )
+      io.observe(steps)
+    }
+  }
+</script>
+
+    <script>
+      import type Lenis from 'lenis'
+
+      declare global {
+        interface Window {
+          __lenis?: Lenis
+        }
+      }
+
+      const journey = document.querySelector<HTMLElement>('#experience')
+      const pin = journey?.querySelector<HTMLElement>('[data-journey-pin]')
+      const content = journey?.querySelector<HTMLElement>(
+        '[data-journey-content]',
+      )
+
+      if (journey && pin && content) {
+        const DESKTOP = window.matchMedia('(min-width: 768px)')
+
+        let extra = 0 // jarak konten kanan yang harus di-scroll
+        let ticking = false
+
+        const measure = () => {
+          if (!DESKTOP.matches) {
+            extra = 0
+            journey.style.height = ''
+            content.style.transform = ''
+            return
+          }
+          const viewport = pin.clientHeight || window.innerHeight
+          extra = Math.max(0, content.scrollHeight - viewport)
+          journey.style.height = `${viewport + extra}px`
+        }
+
+        const render = () => {
+          ticking = false
+          if (!DESKTOP.matches || extra === 0) {
+            content.style.transform = ''
+            return
+          }
+          const top = journey.getBoundingClientRect().top
+          const progress = Math.min(Math.max(-top, 0), extra)
+          content.style.transform = `translate3d(0, ${-progress}px, 0)`
+        }
+
+        const onScroll = () => {
+          if (ticking) return
+          ticking = true
+          requestAnimationFrame(render)
+        }
+
+        // Ringan: dipakai tiap frame saat accordion beranimasi
+        const remeasure = () => {
+          measure()
+          render()
+        }
+
+        // Berat: Lenis + ScrollTrigger, di-debounce
+        let refreshTimer: number | undefined
+        const heavyRefresh = () => {
+          window.clearTimeout(refreshTimer)
+          refreshTimer = window.setTimeout(() => {
+            window.__lenis?.resize()
+            window.dispatchEvent(new CustomEvent('layout:refresh'))
+          }, 150)
+        }
+
+        const refresh = () => {
+          remeasure()
+          heavyRefresh()
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', refresh)
+        window.addEventListener('load', refresh)
+        new ResizeObserver(() => {
+          if (!DESKTOP.matches) return
+          const next = Math.max(
+            0,
+            content.scrollHeight - (pin.clientHeight || 0),
+          )
+          if (Math.abs(next - extra) > 1) refresh()
+        }).observe(content)
+
+        measure()
+        render()
+      }
+    </script>
 
     <script>
       const ORDER = ['education', 'skills', 'experience']
@@ -536,6 +713,10 @@ const experiences = [
         if (el.dataset.panel) panels[el.dataset.panel] = el
       }
 
+      const prefersReduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches
+
       let current = 'education'
       let animating = false
 
@@ -546,6 +727,12 @@ const experiences = [
           btn.classList.toggle('btn-outline', !isActive)
           btn.classList.toggle('btn-neutral', !isActive)
         }
+      }
+
+      function refreshLayout() {
+        const lenis = window.__lenis
+        if (lenis) lenis.resize()
+        window.dispatchEvent(new CustomEvent('layout:refresh'))
       }
 
       function switchTab(target: string) {
@@ -587,6 +774,7 @@ const experiences = [
                 newPanel.style.opacity = ''
                 newPanel.style.transition = ''
                 animating = false
+                refreshLayout()
               }, 350)
             })
           })
@@ -597,42 +785,404 @@ const experiences = [
         btn.addEventListener('click', () => switchTab(btn.dataset.tab!))
       }
 
-      // Scroll-triggered animations
-      const animatedElements =
-        document.querySelectorAll<HTMLElement>('[data-animate]')
+      // ---- Scroll-triggered animations (no-JS handled via CSS fallback) ----
+      let gsapInstance:
+        | typeof import('gsap').default
+        | null = null
+      let scrollTriggerInstance: any = null
+      let started = false
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const el = entry.target as HTMLElement
-              const animation = el.dataset.animate
-              const delay = el.dataset.delay || '0'
-
-              el.style.animationDelay = `${delay}ms`
-              el.classList.add(
-                'animate-once',
-                'animate-ease-out',
-                `animate-${animation}`,
-              )
-              el.classList.remove('opacity-0')
-
-              observer.unobserve(el)
-            }
-          })
-        },
-        { threshold: 0.15 },
+      const revealElements = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-animate]'),
       )
 
-      const startReveal = () => {
-        animatedElements.forEach((el) => observer.observe(el))
+      function initAnimations() {
+        const gsap = gsapInstance
+        const ScrollTrigger = scrollTriggerInstance
+        if (!gsap || !ScrollTrigger) return false
+
+        ScrollTrigger.getAll().forEach((t: any) => t.kill())
+
+        // Hero parallax (skipped when user prefers reduced motion)
+        const hero = document.querySelector<HTMLElement>('#hero')
+        const heroImage = document.querySelector<HTMLElement>('[data-hero-image]')
+        if (hero && heroImage) {
+          gsap.fromTo(
+            heroImage,
+            { yPercent: 0 },
+            {
+              yPercent: 10,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: hero,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            },
+          )
+        }
+
+        const ray = document.querySelector<HTMLElement>('[data-ray-shift]')
+        if (hero && ray) {
+          gsap.fromTo(
+            ray,
+            { yPercent: 0 },
+            {
+              yPercent: -16,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: hero,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            },
+          )
+        }
+
+        // Signature "handwriting" reveal for the hero name
+        const signature = document.querySelector<HTMLElement>('[data-signature]')
+        if (signature) {
+          signature.classList.remove('opacity-0')
+          gsap.set(signature, {
+            opacity: 1,
+            clipPath: 'inset(-100% 100% -100% 0)',
+            webkitClipPath: 'inset(-100% 100% -100% 0)',
+          })
+          gsap.to(signature, {
+            clipPath: 'inset(-100% -10% -100% 0)',
+            webkitClipPath: 'inset(-100% -10% -100% 0)',
+            duration: 1.6,
+            ease: 'power2.inOut',
+            delay: 0.2,
+            clearProps: 'clipPath,webkitClipPath',
+          })
+        }
+
+        // Reveal on scroll, preserving data-animate / data-delay
+        for (const el of revealElements) {
+          const delay = (parseFloat(el.dataset.delay || '0') || 0) / 1000
+          const targets = el.hasAttribute('data-stagger')
+            ? Array.from(el.children)
+            : [el]
+
+          // Drop the pre-JS opacity-0 guard so GSAP fully controls visibility
+          // and no class-based opacity can re-hide the element on clearProps.
+          el.classList.remove('opacity-0')
+          gsap.set(el, { opacity: 1 })
+
+          gsap.fromTo(
+            targets,
+            { autoAlpha: 0, y: 40 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power3.out',
+              delay,
+              stagger: targets.length > 1 ? 0.12 : 0,
+              clearProps: 'transform,visibility,willChange',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        // Stats count-up: final value stays in the HTML
+        for (const stat of document.querySelectorAll<HTMLElement>('[data-stat]')) {
+          const counters =
+            stat.querySelectorAll<HTMLElement>('[data-count]')
+          if (!counters.length) continue
+          ScrollTrigger.create({
+            trigger: stat,
+            start: 'top 85%',
+            once: true,
+            onEnter: () => {
+              counters.forEach((counter) => {
+                const end = parseFloat(counter.dataset.count || '0') || 0
+                const proxy = { value: 0 }
+                gsap.to(proxy, {
+                  value: end,
+                  duration: 1.6,
+                  ease: 'power2.out',
+                  onUpdate: () => {
+                    counter.textContent = String(Math.round(proxy.value))
+                  },
+                  onComplete: () => {
+                    counter.textContent = String(end)
+                  },
+                })
+              })
+            },
+          })
+        }
+
+        ScrollTrigger.refresh()
+        return true
       }
 
-      if (document.getElementById('preloader')) {
-        window.addEventListener('preloader:done', startReveal, { once: true })
-      } else {
-        startReveal()
+      async function setup() {
+        const [gsapModule, stModule] = await Promise.all([
+          import('gsap'),
+          import('gsap/ScrollTrigger'),
+        ])
+        gsapInstance = gsapModule.default
+        scrollTriggerInstance = stModule.ScrollTrigger
+        gsapInstance.registerPlugin(scrollTriggerInstance)
+        initAnimations()
       }
+
+      function startAnimations() {
+        if (started) return
+        started = true
+
+        if (prefersReduced) {
+          // Reduced motion: reveal everything in its final state, no GSAP.
+          document.documentElement.dataset.smoothReady = 'true'
+          revealElements.forEach((el) => {
+            el.classList.remove('opacity-0')
+            el.style.opacity = '1'
+          })
+          document
+            .querySelectorAll<HTMLElement>('[data-signature]')
+            .forEach((el) => {
+              el.classList.remove('opacity-0')
+              el.style.opacity = '1'
+            })
+          return
+        }
+
+        setup()
+      }
+
+      window.addEventListener('smooth-scroll:ready', startAnimations, {
+        once: true,
+      })
+      if (document.documentElement.dataset.smoothReady === 'true') {
+        startAnimations()
+      }
+
+      window.addEventListener('layout:refresh', () => {
+        if (scrollTriggerInstance && gsapInstance) {
+          scrollTriggerInstance.refresh()
+        }
+      })
     </script>
   </div>
 </Layout>
+
+<style>
+  div[data-hero-image] {
+    width: calc(88svh * 0.7 * var(--hero-ratio));
+  }
+
+  @media (min-width: 640px) {
+    div[data-hero-image] {
+      width: calc(100vh * 0.82 * var(--hero-ratio));
+    }
+  }
+
+  @media (min-width: 768px) {
+    div[data-hero-image] {
+      width: calc(100vh * 0.92 * var(--hero-ratio));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    div[data-hero-image] {
+      width: calc(100vh * 0.98 * var(--hero-ratio));
+    }
+  }
+
+  /* ===== Hire Me ===== */
+  /* ---------- Shining card ---------- */
+  .hm-card {
+    --mx: 50%;
+    --my: 0%;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease;
+  }
+
+  .hm-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      rgb(255 243 236 / 0.28),
+      transparent 60%
+    );
+    mix-blend-mode: soft-light;
+  }
+
+  /* kartu terang butuh highlight yang lebih gelap agar terlihat */
+  .hm-card:first-child .hm-shine {
+    background: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      rgb(91 48 48 / 0.18),
+      transparent 60%
+    );
+    mix-blend-mode: normal;
+  }
+
+  .hm-icon {
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hm-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 40px -24px rgb(58 32 32 / 0.45);
+    }
+    .hm-card:hover .hm-shine {
+      opacity: 1;
+    }
+    .hm-card:hover .hm-icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+
+  /* ---------- Process timeline ---------- */
+  .hm-line {
+    position: absolute;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    /* mobile: garis vertikal */
+    left: 15px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+  }
+  .hm-fill {
+    position: absolute;
+    inset: 0;
+    background: #5b3030;
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 1.6s linear;
+  }
+
+  .hm-dot {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    background: var(--color-background-secondary, #fff3ec);
+    color: inherit;
+    /* mobile: dot di kiri */
+    left: -48px;
+    top: -2px;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease,
+      border-color 0.4s ease,
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i) * 0.4s);
+  }
+
+  .hm-step h4 {
+    transition: transform 0.4s ease;
+  }
+
+  [data-steps].is-in .hm-fill {
+    transform: scaleY(1);
+  }
+  [data-steps].is-in .hm-dot {
+    background: #5b3030;
+    border-color: #5b3030;
+    color: #fff3ec;
+    transform: scale(1.05);
+  }
+
+  @media (min-width: 1024px) {
+    .hm-line {
+      left: 0;
+      /* berhenti di titik tengah dot ke-4: lebar 1 kolom (25% - 24px gap) dikurangi 16px */
+      right: calc(25% - 40px);
+      top: 15px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .hm-fill {
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    [data-steps].is-in .hm-fill {
+      transform: scaleX(1);
+    }
+    .hm-dot {
+      left: 0;
+      top: -48px;
+    }
+  }
+
+  /* ---------- Buttons ---------- */
+  .hm-btn {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .hm-btn:hover {
+    transform: translateY(-2px);
+  }
+  .hm-btn:focus-visible,
+  .hm-card:focus-within {
+    outline: 2px solid #5b3030;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .hm-card,
+    .hm-shine,
+    .hm-icon,
+    .hm-fill,
+    .hm-dot,
+    .hm-btn {
+      transition: none !important;
+    }
+    .hm-card:hover {
+      transform: none;
+    }
+    .hm-fill {
+      transform: none;
+    }
+    .hm-dot {
+      background: #5b3030;
+      border-color: #5b3030;
+      color: #fff3ec;
+    }
+  }
+</style>
+
+<style is:global>
+  html,
+  body {
+    -ms-overflow-style: none; /* IE & Edge lama */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+    width: 0;
+    height: 0;
+  }
+</style>

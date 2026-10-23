@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro'
 import { Icon } from 'astro-icon/components'
 import ProjectCard from '../../components/ProjectCard.astro'
+import { Badge } from '../../components/ui/badge'
 import projectsData from '../../data/project.json'
 
 export function getStaticPaths() {
@@ -32,7 +33,7 @@ const getInitials = (name: string) => {
   <article class="min-h-screen px-6 sm:px-10 md:px-15 pt-28 sm:pt-36 pb-24 text-body">
     <a
       href="/projects"
-      class="inline-flex items-center gap-2 text-sm uppercase text-muted transition-colors hover:text-heading"
+      class="inline-flex items-center gap-2 text-sm uppercase text-muted-foreground transition-colors hover:text-heading"
     >
       <Icon name="lucide:arrow-left" class="size-4" />
       Back to projects
@@ -53,13 +54,13 @@ const getInitials = (name: string) => {
 
     <div class="mt-10 flex flex-col gap-10 lg:flex-row">
       <div class="flex-1">
-        <span class="badge badge-outline border-border text-muted uppercase">
+        <Badge variant="outline" className="uppercase text-muted-foreground">
           {project.category}
-        </span>
+        </Badge>
         <h1 class="font-display mt-4 font-extrabold text-2xl sm:text-4xl text-heading">
           {project.title}
         </h1>
-        <p class="text-xl text-muted">{project.subtitle}</p>
+        <p class="text-xl text-muted-foreground">{project.subtitle}</p>
 
         {
           project.overview && (
@@ -184,7 +185,7 @@ const getInitials = (name: string) => {
               project.role && (
                 <div>
                   <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted"
+                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
                   >
                     Role
                   </h3>
@@ -197,7 +198,7 @@ const getInitials = (name: string) => {
               project.team && project.team.length > 0 && (
                 <div>
                   <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted"
+                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
                   >
                     Team
                   </h3>
@@ -235,14 +236,14 @@ const getInitials = (name: string) => {
               project.status && (
                 <div>
                   <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted"
+                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
                   >
                     Status
                   </h3>
                   <div class="mt-2">
-                    <span class="badge badge-sm border-border text-background capitalize">
+                    <Badge variant="secondary" className="capitalize">
                       {project.status}
-                    </span>
+                    </Badge>
                   </div>
                 </div>
               )
@@ -252,7 +253,7 @@ const getInitials = (name: string) => {
               project.duration && (
                 <div>
                   <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted"
+                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
                   >
                     Duration
                   </h3>
@@ -263,32 +264,32 @@ const getInitials = (name: string) => {
 
             <div>
               <h3
-                class="text-xs uppercase tracking-widest font-bold text-muted"
+                class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
               >
                 Framework
               </h3>
               <div class="mt-3 flex flex-wrap gap-2">
                 {
                   project.framework.map((item) => (
-                    <span class="badge bg-badge-bg text-badge-text border-none font-medium">
-                      {item}
-                    </span>
+                    <Badge variant="secondary" className="bg-badge-bg text-badge-text">
+                    {item}
+                  </Badge>
                   ))
                 }
               </div>
             </div>
             <div>
               <h3
-                class="text-xs uppercase tracking-widest font-bold text-muted"
+                class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
               >
                 Tools
               </h3>
               <div class="mt-3 flex flex-wrap gap-2">
                 {
                   project.tools.map((item) => (
-                    <span class="badge badge-outline border-border text-body">
-                      {item}
-                    </span>
+                    <Badge variant="outline" className="text-body">
+                    {item}
+                  </Badge>
                   ))
                 }
               </div>
@@ -296,7 +297,7 @@ const getInitials = (name: string) => {
             {
               project.color && project.color.length > 0 && (
                 <div>
-                  <h3 class="text-xs uppercase tracking-widest font-bold text-muted">
+                  <h3 class="text-xs uppercase tracking-widest font-bold text-muted-foreground">
                     Color Palette
                   </h3>
                   <div class="mt-3 flex gap-3">
@@ -306,7 +307,7 @@ const getInitials = (name: string) => {
                           class="size-10 rounded-xl ring-1 ring-border shadow-sm"
                           style={`background-color:${color};`}
                         />
-                        <span class="text-[10px] uppercase text-muted">
+                        <span class="text-[10px] uppercase text-muted-foreground">
                           {color}
                         </span>
                       </div>

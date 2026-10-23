@@ -1,0 +1,156 @@
+---
+interface Props {
+  open?: boolean
+  class?: string
+}
+
+const { open = false, class: className = '' } = Astro.props
+const panelId = `acc-${Math.random().toString(36).slice(2, 9)}`
+---
+
+<div
+  data-accordion-item
+  data-open={open ? 'true' : 'false'}
+  class:list={[
+    'border-b border-[#A38A83]/30 py-5 first:pt-0 last:border-b-0 last:pb-0',
+    className,
+  ]}
+>
+  <div
+    data-accordion-header
+    class="flex cursor-pointer items-start justify-between gap-4"
+  >
+    <div class="flex min-w-0 flex-1 flex-col gap-1">
+      <slot name="header" />
+    </div>
+
+    <button
+      type="button"
+      data-accordion-trigger
+      aria-expanded={open ? 'true' : 'false'}
+      aria-controls={panelId}
+      aria-label={open ? 'Tutup detail' : 'Buka detail'}
+      class="grid size-9 shrink-0 place-items-center rounded-full border border-[#A38A83]/60 text-background-secondary transition-colors hover:bg-[#A38A83]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A38A83]"
+    >
+      <!-- Ikon + / − : dua garis, garis vertikal berputar jadi horizontal -->
+      <span
+        aria-hidden="true"
+        class="col-start-1 row-start-1 h-0.5 w-3.5 rounded-full bg-current"
+      ></span>
+      <span
+        aria-hidden="true"
+        data-accordion-bar
+        class="col-start-1 row-start-1 h-3.5 w-0.5 rounded-full bg-current"
+      ></span>
+    </button>
+  </div>
+
+  <div
+    id={panelId}
+    data-accordion-panel
+    role="region"
+    class="overflow-hidden"
+    style={open ? undefined : 'height:0;visibility:hidden'}
+  >
+    <div data-accordion-inner class="pt-3">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  import gsap from 'gsap'
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches
+  const DURATION = reduceMotion ? 0 : 0.45
+
+  // Beri tahu Lenis bahwa tinggi halaman berubah
+  const resizeLenis = () => {
+    const lenis = (window as unknown as { __lenis?: { resize: () => void } })
+      .__lenis
+    lenis?.resize()
+  }
+
+  function init(item: HTMLElement) {
+    if (item.dataset.accordionReady) return
+    item.dataset.accordionReady = 'true'
+
+    const header = item.querySelector<HTMLElement>('[data-accordion-header]')
+    const trigger = item.querySelector<HTMLButtonElement>(
+      '[data-accordion-trigger]',
+    )
+    const panel = item.querySelector<HTMLElement>('[data-accordion-panel]')
+    const inner = item.querySelector<HTMLElement>('[data-accordion-inner]')
+    const bar = item.querySelector<HTMLElement>('[data-accordion-bar]')
+    if (!header || !trigger || !panel || !inner || !bar) return
+
+    let isOpen = item.dataset.open === 'true'
+
+    // State awal ikon (terbuka = tanda −)
+    gsap.set(bar, { rotation: isOpen ? 90 : 0 })
+    gsap.set(trigger, { rotation: isOpen ? 180 : 0 })
+
+    const setOpen = (next: boolean) => {
+      isOpen = next
+      item.dataset.open = String(next)
+      trigger.setAttribute('aria-expanded', String(next))
+      trigger.setAttribute('aria-label', next ? 'Tutup detail' : 'Buka detail')
+
+      gsap.killTweensOf([panel, inner, bar, trigger])
+
+      if (next) {
+        gsap.set(panel, { visibility: 'visible' })
+        gsap.to(panel, {
+          height: 'auto',
+          duration: DURATION,
+          ease: 'power3.out',
+          onComplete: resizeLenis,
+        })
+        gsap.to(inner, {
+          opacity: 1,
+          y: 0,
+          duration: DURATION,
+          delay: reduceMotion ? 0 : 0.05,
+          ease: 'power2.out',
+        })
+      } else {
+        gsap.to(panel, {
+          height: 0,
+          duration: DURATION,
+          ease: 'power3.inOut',
+          onComplete: () => {
+            gsap.set(panel, { visibility: 'hidden' })
+            resizeLenis()
+          },
+        })
+        gsap.to(inner, {
+          opacity: 0,
+          y: -6,
+          duration: DURATION * 0.6,
+          ease: 'power2.in',
+        })
+      }
+
+      // + → − : garis vertikal berputar 90°, tombol ikut berputar 180°
+      gsap.to(bar, {
+        rotation: next ? 90 : 0,
+        duration: reduceMotion ? 0 : 0.35,
+        ease: 'power2.inOut',
+      })
+      gsap.to(trigger, {
+        rotation: next ? 180 : 0,
+        duration: reduceMotion ? 0 : 0.4,
+        ease: 'power2.inOut',
+      })
+    }
+
+    // Klik tombol ikut ter-bubble ke header, jadi cukup satu listener
+    header.addEventListener('click', () => setOpen(!isOpen))
+  }
+
+  document
+    .querySelectorAll<HTMLElement>('[data-accordion-item]')
+    .forEach(init)
+</script>

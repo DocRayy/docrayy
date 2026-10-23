@@ -22,6 +22,12 @@ const socials = [
   },
   { name: 'GitHub', href: 'https://github.com/docrayy', icon: 'lucide:github' },
 ]
+
+
+const cv = {
+  href: '/cv/CV_RayyanKheisar_EN.pdf',
+  filename: 'Rayyan-Kheisar-CV.pdf',
+}
 ---
 
 <footer>
@@ -53,20 +59,31 @@ const socials = [
       </div>
 
       <div class="flex-col items-end justify-start gap-8 sm:gap-16">
-        <div class="flex gap-3">
-          {
-            socials.map((s) => (
-              <a
-                href={s.href}
-                aria-label={s.name}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-10 h-10 rounded-full bg-[#D9D9D9] text-heading flex items-center justify-center hover:bg-white transition-colors"
-              >
-                <Icon name={s.icon} class="w-5 h-5" />
-              </a>
-            ))
-          }
+        <div class="flex w-fit flex-col gap-3">
+          <div class="flex gap-3">
+            {
+              socials.map((s) => (
+                <a
+                  href={s.href}
+                  aria-label={s.name}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-10 h-10 rounded-full bg-[#D9D9D9] text-heading flex items-center justify-center hover:bg-white transition-colors"
+                >
+                  <Icon name={s.icon} class="w-5 h-5" />
+                </a>
+              ))
+            }
+          </div>
+
+          <a
+            href={cv.href}
+            download={cv.filename}
+            class="w-full h-10 rounded-full bg-[#D9D9D9] text-heading flex items-center justify-center gap-2 text-sm font-semibold hover:bg-white transition-colors"
+          >
+            <Icon name="lucide:download" class="w-4 h-4" />
+            Download CV
+          </a>
         </div>
 
         <p
@@ -79,7 +96,6 @@ const socials = [
 
     <hr class="border-t border-background-secondary/25 mt-10 sm:mt-14" />
 
-    <!-- Logo besar, mentok bawah -->
     <div class="absolute bottom-0">
       <Image
         src={docrayylogo}

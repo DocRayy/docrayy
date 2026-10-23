@@ -8,30 +8,224 @@ const links = [
   { href: '/projects', label: 'Projects' },
   { href: '/tools', label: 'Tools' },
 ]
+
+const isHome = pathname === '/'
+
+const sections = [
+  { id: 'hero', label: 'Intro' },
+  { id: 'about', label: 'About' },
+  { id: 'portofolio', label: 'Portofolio' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'hire-me', label: 'Hire me' },
+]
 ---
 
 <header
-  class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-background/60 backdrop-blur-md border border-border max-w-lg flex items-center justify-center rounded-4xl px-10 shadow-lg hidden md:flex"
+  id="site-header"
+  data-header
+  class:list={[
+    'fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-background/60 backdrop-blur-md border border-border rounded-4xl shadow-lg hidden md:block overflow-hidden transition-[width] duration-500 ease-out',
+    isHome ? 'header--stepper' : '',
+  ]}
+  data-section-count={isHome ? sections.length : 0}
+  data-sections={isHome ? JSON.stringify(sections) : undefined}
 >
-  <nav class="flex py-4">
-    <ul class="flex items-center gap-8 text-sm">
-      {
-        links.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class:list={[
-                'transition-colors hover:text-heading uppercase',
-                pathname === link.href
-                  ? 'text-heading font-bold'
-                  : 'text-heading/50',
-              ]}
+  <div class="header-track relative">
+    <nav
+      class="flex items-center justify-center px-10 transition-[transform,opacity] duration-500 ease-out"
+      data-header-panel="menu"
+    >
+      <ul class="flex items-center gap-8 text-sm py-4">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'transition-colors hover:text-heading uppercase whitespace-nowrap',
+                  pathname === link.href
+                    ? 'text-heading font-bold'
+                    : 'text-heading/50',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    {
+      isHome && (
+        <div
+          class="absolute inset-0 flex items-center justify-center px-8 opacity-0 transition-[transform,opacity] duration-500 ease-out"
+          data-header-panel="stepper"
+          aria-hidden="true"
+        >
+          <div
+            class="flex items-center gap-2 py-4 text-sm whitespace-nowrap"
+            data-stepper-content
+          >
+            <span class="text-heading font-bold" data-step-current>
+              1
+            </span>
+            <span class="text-heading/30">/</span>
+            <span class="text-heading/50" data-step-total>
+              {sections.length}
+            </span>
+            <span
+              class="ml-1 uppercase tracking-[0.2em] text-heading/70 text-xs"
+              data-step-label
             >
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+              Intro
+            </span>
+          </div>
+        </div>
+      )
+    }
+  </div>
 </header>
+
+{
+  isHome && (
+    <script>
+      ;(() => {
+        const header = document.getElementById('site-header')
+        if (!header) return
+
+        const track = header.querySelector<HTMLElement>('.header-track')
+        const currentEl = header.querySelector<HTMLElement>(
+          '[data-step-current]',
+        )
+        const labelEl = header.querySelector<HTMLElement>('[data-step-label]')
+        const menuPanel = header.querySelector<HTMLElement>(
+          '[data-header-panel="menu"]',
+        )
+        const stepPanel = header.querySelector<HTMLElement>(
+          '[data-header-panel="stepper"]',
+        )
+        const stepperContent = header.querySelector<HTMLElement>(
+          '[data-stepper-content]',
+        )
+        if (!track || !menuPanel || !stepPanel) return
+
+        const el = header!
+        const menu = menuPanel!
+        const stepper = stepPanel!
+        const stepperInner = stepperContent ?? stepPanel!
+        const menuInner = menu.querySelector<HTMLElement>('ul') ?? menu
+
+        let sections: { id: string; label: string }[] = []
+        try {
+          sections = JSON.parse(header.dataset.sections || '[]')
+        } catch {
+          sections = []
+        }
+
+        const sectionEls = sections
+          .map((s) => document.getElementById(s.id))
+          .filter((el): el is HTMLElement => Boolean(el))
+
+        const prefersReduced = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches
+
+        let lastY = window.scrollY
+        let collapsed = false
+        let activeIndex = 0
+
+        function panelWidth(target: HTMLElement, inner: HTMLElement) {
+          const styles = getComputedStyle(target)
+          const padX =
+            parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight)
+          return Math.ceil(inner.getBoundingClientRect().width + padX)
+        }
+
+        function setWidth() {
+          const target = collapsed ? stepper : menu
+          const inner = collapsed ? stepperInner : menuInner
+          const w = panelWidth(target, inner)
+          if (w > 0) el.style.width = `${w}px`
+        }
+
+        function applyPanelState() {
+          const h = Math.round(menu.getBoundingClientRect().height)
+          if (collapsed) {
+            menu.style.transform = `translateY(-${h}px)`
+            menu.style.opacity = '0'
+            menu.style.pointerEvents = 'none'
+            stepper.style.transform = 'translateY(0px)'
+            stepper.style.opacity = '1'
+            stepper.style.pointerEvents = 'auto'
+          } else {
+            menu.style.transform = 'translateY(0px)'
+            menu.style.opacity = '1'
+            menu.style.pointerEvents = 'auto'
+            stepper.style.transform = `translateY(${h}px)`
+            stepper.style.opacity = '0'
+            stepper.style.pointerEvents = 'none'
+          }
+        }
+
+        function setCollapsed(next: boolean) {
+          if (collapsed === next) return
+          collapsed = next
+          setWidth()
+          applyPanelState()
+        }
+
+        function updateActive() {
+          const probe = window.innerHeight * 0.4
+          let index = 0
+          for (let i = 0; i < sectionEls.length; i++) {
+            if (sectionEls[i].getBoundingClientRect().top <= probe) index = i
+          }
+          if (index === activeIndex) return
+          activeIndex = index
+          if (currentEl) currentEl.textContent = String(index + 1)
+          const section = sections[index]
+          if (labelEl && section) labelEl.textContent = section.label
+          // lebar header ikut panjang teks label yang baru
+          if (collapsed) setWidth()
+        }
+
+        function onScroll() {
+          const y = Math.max(window.scrollY, 0)
+          const delta = y - lastY
+          if (Math.abs(delta) > 2) {
+            if (delta > 0) setCollapsed(true)
+            else setCollapsed(false)
+            lastY = y
+          }
+          updateActive()
+        }
+
+        const onResize = () => {
+          applyPanelState()
+          setWidth()
+        }
+
+        // Default: menu visible, stepper hidden below
+        applyPanelState()
+        setWidth()
+        updateActive()
+
+        // Hitung ulang lebar tiap isi stepper berubah ukuran (ganti label, font selesai dimuat)
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(() => {
+            if (collapsed) setWidth()
+          }).observe(stepperInner)
+        }
+        document.fonts?.ready.then(setWidth)
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onResize)
+
+        if (prefersReduced) {
+          menu.style.transition = 'none'
+          stepper.style.transition = 'none'
+          el.style.transition = 'none'
+        }
+      })()
+    </script>
+  )
+}

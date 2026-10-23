@@ -1,0 +1,132 @@
+---
+---
+
+<div
+  class="scroll-progress pointer-events-none fixed top-0 left-0 z-9998 h-0.75 w-full origin-left scale-x-0 bg-accent will-change-transform"
+  aria-hidden="true"
+></div>
+
+<style>
+  :global(html.lenis body) {
+    scroll-behavior: auto;
+  }
+</style>
+
+<script>
+  import 'lenis/dist/lenis.css'
+  import type Lenis from 'lenis'
+
+  declare global {
+    interface Window {
+      __lenis?: Lenis
+    }
+  }
+
+  const markReady = () => {
+    document.documentElement.dataset.smoothReady = 'true'
+    window.dispatchEvent(new CustomEvent('smooth-scroll:ready'))
+  }
+
+  const init = async () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      markReady()
+      return
+    }
+
+    const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
+      import('lenis'),
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+    ])
+
+    gsap.registerPlugin(ScrollTrigger)
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      smoothWheel: true,
+      syncTouch: false,
+      // Scroll container di dalam halaman (mis. kolom konten #experience)
+      // boleh scroll native selama belum mentok; begitu mentok, Lenis
+      // mengambil alih dan scroll halaman tetap smooth.
+      allowNestedScroll: true,
+    })
+
+    lenis.on('scroll', ScrollTrigger.update)
+
+    const tick = (time: number) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+
+    window.__lenis = lenis
+
+    const bar = document.querySelector<HTMLElement>('.scroll-progress')
+    const updateProgress = () => {
+      if (!bar) return
+      const progress = lenis.limit > 0 ? lenis.scroll / lenis.limit : 0
+      bar.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`
+    }
+    lenis.on('scroll', updateProgress)
+    updateProgress()
+
+    document.addEventListener('click', (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return
+      }
+      const anchor = (event.target as Element | null)?.closest?.('a[href^="#"]')
+      if (!anchor) return
+      const hash = anchor.getAttribute('href')
+      if (!hash || hash === '#') return
+      let target: Element | null = null
+      try {
+        target = document.querySelector(hash)
+      } catch {
+        return
+      }
+      if (!target) return
+      event.preventDefault()
+      lenis.scrollTo(target, { offset: -96, duration: 1.4 })
+    })
+
+    const preloader = document.getElementById('preloader')
+    const start = () => {
+      lenis.start()
+      markReady()
+    }
+    if (preloader) {
+      lenis.stop()
+      window.addEventListener('preloader:done', start, { once: true })
+    } else {
+      start()
+    }
+
+    window.addEventListener(
+      'astro:before-swap',
+      () => {
+        ScrollTrigger.getAll().forEach((t) => t.kill())
+        gsap.ticker.remove(tick)
+        lenis.destroy()
+        window.__lenis = undefined
+      },
+      { once: true },
+    )
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        gsap.ticker.remove(tick)
+        lenis.destroy()
+        window.__lenis = undefined
+      },
+      { once: true },
+    )
+  }
+
+  init()
+</script>

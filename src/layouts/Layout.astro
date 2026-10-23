@@ -4,6 +4,7 @@ import Header from '../components/header.astro'
 import HeaderMobile from '../components/headerMobile.astro'
 import SocialFab from '../components/socialFab.astro'
 import Footer from '../components/footer.astro'
+import SmoothScroll from '../components/SmoothScroll.astro'
 
 interface Props {
   title?: string
@@ -113,8 +114,18 @@ const absoluteImage = image.startsWith('http') ? image : `${siteUrl}${image}`
         ],
       })}
     />
+    <noscript>
+      <style>
+        [data-animate],
+        [data-signature] {
+          animation: none !important;
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body class="min-h-screen bg-background-secondary">
+    <SmoothScroll />
     <Header />
     <HeaderMobile />
     <main class="mx-auto">

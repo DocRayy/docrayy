@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { Badge } from './ui/badge'
 
 interface TeamMember {
   name: string
@@ -58,9 +59,9 @@ const { project, large = false } = Astro.props
   </figure>
   <div class="card-body gap-4">
     <div class="flex items-center justify-between">
-      <span class="badge badge-outline text-muted text-xs uppercase">
+      <Badge variant="outline" className="text-xs uppercase">
         {project.category}
-      </span>
+      </Badge>
       {
         project.color && project.color.length > 0 && (
           <span class="flex gap-1.5" title="Color palette">
@@ -85,9 +86,7 @@ const { project, large = false } = Astro.props
     <div class="mt-auto flex flex-wrap gap-1.5">
       {
         project.framework.map((item) => (
-          <span class="badge badge-sm badge-accent text-white border-none font-medium">
-            {item}
-          </span>
+          <Badge variant="default">{item}</Badge>
         ))
       }
     </div>
