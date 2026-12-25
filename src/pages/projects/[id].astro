@@ -30,315 +30,356 @@ const getInitials = (name: string) => {
   description={(project as any).overview || (project as any).description || project.subtitle}
   image={project.cover}
 >
-  <article class="min-h-screen px-6 sm:px-10 md:px-15 pt-28 sm:pt-36 pb-24 text-body">
-    <a
-      href="/projects"
-      class="inline-flex items-center gap-2 text-sm uppercase text-muted-foreground transition-colors hover:text-heading"
-    >
-      <Icon name="lucide:arrow-left" class="size-4" />
-      Back to projects
-    </a>
-
-    <!-- Hero -->
-    <div
-      class="mt-8 aspect-video overflow-hidden rounded-3xl border border-border shadow-lg"
-    >
-      <img
-        src={project.cover}
-        alt={`Cover of ${project.title}`}
-        width="1200"
-        height="800"
-        class="h-full w-full object-cover"
-      />
+  <article class="relative min-h-screen bg-[#F4F4ED] text-[#282C20]">
+    {/* Background contour lines */}
+    <div class="absolute inset-0 pointer-events-none opacity-30" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,200 Q360,150 720,200 T1440,200" stroke="#282C20" stroke-width="0.5" fill="none"/>
+        <path d="M0,400 Q480,300 960,400 T1440,400" stroke="#282C20" stroke-width="0.5" fill="none"/>
+        <path d="M0,600 Q400,500 800,600 T1440,600" stroke="#282C20" stroke-width="0.5" fill="none"/>
+      </svg>
     </div>
 
-    <div class="mt-10 flex flex-col gap-10 lg:flex-row">
-      <div class="flex-1">
-        <Badge variant="outline" className="uppercase text-muted-foreground">
-          {project.category}
-        </Badge>
-        <h1 class="font-display mt-4 font-extrabold text-2xl sm:text-4xl text-heading">
-          {project.title}
-        </h1>
-        <p class="text-xl text-muted-foreground">{project.subtitle}</p>
+    <div class="relative z-10 container mx-auto px-6 sm:px-10 lg:px-20 pt-28 sm:pt-36 pb-24">
+      {/* Back link */}
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 text-sm uppercase tracking-wider text-[#282C20]/70 transition-colors hover:text-[#D2FF00]"
+      >
+        <Icon name="lucide:arrow-left" class="size-4" />
+        Back to projects
+      </a>
 
-        {
-          project.overview && (
-            <section class="mt-8">
-              <h2 class="uppercase font-bold text-xl sm:text-2xl text-heading">
-                Overview
-              </h2>
-              <p class="mt-4 leading-relaxed whitespace-pre-line">
-                {project.overview}
-              </p>
-            </section>
-          )
-        }
-
-        {
-          project.problem && (
-            <section class="mt-10">
-              <h2 class="uppercase font-bold text-xl sm:text-2xl text-heading">
-                Problem
-              </h2>
-              <p class="mt-4 leading-relaxed whitespace-pre-line">
-                {project.problem}
-              </p>
-            </section>
-          )
-        }
-
-        {
-          project.solution && (
-            <section class="mt-10">
-              <h2 class="uppercase font-bold text-xl sm:text-2xl text-heading">
-                Solution
-              </h2>
-              <p class="mt-4 leading-relaxed whitespace-pre-line">
-                {project.solution}
-              </p>
-            </section>
-          )
-        }
-
-        {
-          project.keyFeatures && project.keyFeatures.length > 0 && (
-            <section class="mt-10">
-              <h2 class="uppercase font-bold text-xl sm:text-2xl text-heading">
-                Key Features
-              </h2>
-              <ul class="mt-4 flex flex-col gap-3">
-                {project.keyFeatures.map((feature) => (
-                  <li class="flex items-start gap-3">
-                    <Icon
-                      name="lucide:check-circle"
-                      class="mt-0.5 size-5 shrink-0 text-primary-hover"
-                    />
-                    <span class="leading-relaxed">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-
-        {
-          project.gallery && project.gallery.length > 0 && (
-            <section id="gallery" class="mt-14">
-              <h2 class="uppercase font-bold text-xl sm:text-2xl text-heading">
-                Gallery
-              </h2>
-              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {
-                  project.gallery.map((image, index) => (
-                    <div class="aspect-video overflow-hidden rounded-2xl border border-border shadow-sm">
-                      <img
-                        src={image}
-                        alt={`${project.title} screenshot ${index + 1}`}
-                        width="1200"
-                        height="800"
-                        loading="lazy"
-                        class="h-full w-full object-cover"
-                      />
-                    </div>
-                  ))
-                }
-              </div>
-            </section>
-          )
-        }
-
-        {
-          project.challenges && project.challenges.trim() && project.challenges.trim() !== '-' && (
-            <section class="mt-14">
-              <h2 class="uppercase font-bold text-xl sm:text-2xl text-heading">
-                Challenges
-              </h2>
-              <p class="mt-4 leading-relaxed whitespace-pre-line">
-                {project.challenges}
-              </p>
-            </section>
-          )
-        }
-      </div>
-
-      <!-- Sidebar -->
-      <aside class="shrink-0 lg:w-80">
-        <div class="card bg-background-card border border-border shadow-sm lg:sticky">
-          <div class="card-body gap-6">
-            {
-              project.linkDemo && (
-                <div>
-                  <a
-                    href={project.linkDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-accent w-full text-white font-semibold normal-case"
-                  >
-                    Link Demo
-                  </a>
-                </div>
-              )
-            }
-
-            {
-              project.role && (
-                <div>
-                  <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
-                  >
-                    Role
-                  </h3>
-                  <p class="mt-2 text-body font-medium">{project.role}</p>
-                </div>
-              )
-            }
-
-            {
-              project.team && project.team.length > 0 && (
-                <div>
-                  <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
-                  >
-                    Team
-                  </h3>
-                  <div class="mt-3 flex flex-wrap gap-4">
-                    {project.team.map((member) => (
-                      <div class="flex w-16 flex-col items-center gap-2 text-center">
-                        <div class="size-14 overflow-hidden rounded-full border border-border bg-background-secondary">
-                          {member.image ? (
-                            <img
-                              src={`/images/team/${member.image}`}
-                              alt={member.name}
-                              width="56"
-                              height="56"
-                              class="h-full w-full object-cover"
-                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            />
-                          ) : null}
-                          <div
-                            class={`h-full w-full items-center justify-center bg-badge-bg text-badge-text text-xs font-semibold ${member.image ? 'hidden' : 'flex'}`}
-                          >
-                            {getInitials(member.name)}
-                          </div>
-                        </div>
-                        <span class="text-xs text-body leading-tight">
-                          {member.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )
-            }
-
-            {
-              project.status && (
-                <div>
-                  <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
-                  >
-                    Status
-                  </h3>
-                  <div class="mt-2">
-                    <Badge variant="secondary" className="capitalize">
-                      {project.status}
-                    </Badge>
-                  </div>
-                </div>
-              )
-            }
-
-            {
-              project.duration && (
-                <div>
-                  <h3
-                    class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
-                  >
-                    Duration
-                  </h3>
-                  <p class="mt-2 text-body">{project.duration}</p>
-                </div>
-              )
-            }
-
-            <div>
-              <h3
-                class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
-              >
-                Framework
-              </h3>
-              <div class="mt-3 flex flex-wrap gap-2">
-                {
-                  project.framework.map((item) => (
-                    <Badge variant="secondary" className="bg-badge-bg text-badge-text">
-                    {item}
-                  </Badge>
-                  ))
-                }
-              </div>
-            </div>
-            <div>
-              <h3
-                class="text-xs uppercase tracking-widest font-bold text-muted-foreground"
-              >
-                Tools
-              </h3>
-              <div class="mt-3 flex flex-wrap gap-2">
-                {
-                  project.tools.map((item) => (
-                    <Badge variant="outline" className="text-body">
-                    {item}
-                  </Badge>
-                  ))
-                }
-              </div>
-            </div>
-            {
-              project.color && project.color.length > 0 && (
-                <div>
-                  <h3 class="text-xs uppercase tracking-widest font-bold text-muted-foreground">
-                    Color Palette
-                  </h3>
-                  <div class="mt-3 flex gap-3">
-                    {project.color.map((color) => (
-                      <div class="flex flex-col items-center gap-1.5">
-                        <span
-                          class="size-10 rounded-xl ring-1 ring-border shadow-sm"
-                          style={`background-color:${color};`}
-                        />
-                        <span class="text-[10px] uppercase text-muted-foreground">
-                          {color}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )
-            }
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Related projects -->
-    <section class="mt-24">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <h2 class="uppercase font-bold text-2xl sm:text-4xl text-heading">Other Projects</h2>
-        <a
-          href="/projects"
-          class="group flex gap-2 items-center uppercase text-heading transition-colors hover:text-primary-hover"
-        >
-          View all
-          <Icon
-            name="lucide:move-right"
-            class="size-5 transition-transform duration-300 group-hover:translate-x-1"
+      {/* Big parallax cover */}
+      <div class="mt-8 sm:mt-12 mb-16 sm:mb-24 group relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden rounded-3xl bg-[#282C20]">
+        <div class="absolute inset-0 parallax-cover" data-speed="0.08">
+          <img
+            src={project.cover}
+            alt={`Cover of ${project.title}`}
+            width="1600"
+            height="720"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-        </a>
+        </div>
+        {/* Gradient overlay */}
+        <div class="absolute inset-0 bg-gradient-to-t from-[#282C20] via-[#282C20]/50 to-transparent"></div>
+        {/* Lime border on hover */}
+        <div class="absolute inset-0 border-4 border-[#D2FF00] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl pointer-events-none"></div>
       </div>
-      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {relatedProjects.map((item) => <ProjectCard project={item} />)}
+
+      <div class="flex flex-col lg:flex-row gap-12">
+        {/* Main content */}
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-3 mb-6">
+            <span class="px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-[#D2FF00] text-[#282C20]">
+              {project.category}
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold uppercase mb-4 leading-none">
+            {project.title}
+          </h1>
+          <p class="text-xl sm:text-2xl text-[#282C20]/70 mb-12 leading-relaxed">
+            {project.subtitle}
+          </p>
+
+          {/* Content sections */}
+          {
+            project.overview && (
+              <section class="mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mb-6">Overview</h2>
+                <p class="text-lg sm:text-xl leading-relaxed text-[#282C20]/80 whitespace-pre-line">
+                  {project.overview}
+                </p>
+              </section>
+            )
+          }
+
+          {
+            project.problem && (
+              <section class="mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mb-6">Problem</h2>
+                <p class="text-lg sm:text-xl leading-relaxed text-[#282C20]/80 whitespace-pre-line">
+                  {project.problem}
+                </p>
+              </section>
+            )
+          }
+
+          {
+            project.solution && (
+              <section class="mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mb-6">Solution</h2>
+                <p class="text-lg sm:text-xl leading-relaxed text-[#282C20]/80 whitespace-pre-line">
+                  {project.solution}
+                </p>
+              </section>
+            )
+          }
+
+          {
+            project.keyFeatures && project.keyFeatures.length > 0 && (
+              <section class="mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mb-8">Key Features</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {project.keyFeatures.map((feature) => (
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-white shadow-sm border border-[#282C20]/10">
+                      <Icon
+                        name="lucide:check-circle"
+                        class="mt-0.5 size-6 shrink-0 text-[#D2FF00]"
+                      />
+                      <span class="text-lg leading-relaxed text-[#282C20]/90">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          {
+            project.gallery && project.gallery.length > 0 && (
+              <section id="gallery" class="mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mb-8">Gallery</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {
+                    project.gallery.map((image, index) => (
+                      <div class="aspect-video overflow-hidden rounded-2xl border border-[#282C20]/20 shadow-lg group">
+                        <img
+                          src={image}
+                          alt={`${project.title} screenshot ${index + 1}`}
+                          width="1200"
+                          height="800"
+                          loading="lazy"
+                          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        {/* Hover border */}
+                        <div class="absolute inset-0 border-2 border-[#D2FF00] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none"></div>
+                      </div>
+                    ))
+                  }
+                </div>
+              </section>
+            )
+          }
+
+          {
+            project.challenges && project.challenges.trim() && project.challenges.trim() !== '-' && (
+              <section class="mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mb-6">Challenges</h2>
+                <p class="text-lg sm:text-xl leading-relaxed text-[#282C20]/80 whitespace-pre-line">
+                  {project.challenges}
+                </p>
+              </section>
+            )
+          }
+        </div>
+
+        {/* Sidebar - sticky */}
+        <aside class="shrink-0 lg:w-80">
+          <div class="card bg-[#0a0a0a] border border-[#282C20]/30 shadow-lg lg:sticky top-36">
+            <div class="card-body gap-6 p-8">
+              {
+                project.linkDemo && (
+                  <div>
+                    <a
+                      href={project.linkDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-accent w-full text-[#282C20] font-bold normal-case hover:bg-[#D2FF00] hover:text-[#0a0a0a]"
+                    >
+                      Link Demo
+                    </a>
+                  </div>
+                )
+              }
+
+              {
+                project.role && (
+                  <div>
+                    <h3
+                      class="text-xs uppercase tracking-widest font-bold text-[#D2FF00]"
+                    >
+                      Role
+                    </h3>
+                    <p class="mt-2 text-base font-medium text-white">{project.role}</p>
+                  </div>
+                )
+              }
+
+              {
+                project.team && project.team.length > 0 && (
+                  <div>
+                    <h3
+                      class="text-xs uppercase tracking-widest font-bold text-[#D2FF00]"
+                    >
+                      Team
+                    </h3>
+                    <div class="mt-3 flex flex-wrap gap-4">
+                      {project.team.map((member) => (
+                        <div class="flex w-16 flex-col items-center gap-2 text-center">
+                          <div class="size-14 overflow-hidden rounded-full border border-[#D2FF00]/30 bg-[#282C20]">
+                            {member.image ? (
+                              <img
+                                src={`/images/team/${member.image}`}
+                                alt={member.name}
+                                width="56"
+                                height="56"
+                                class="h-full w-full object-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                              />
+                            ) : null}
+                            <div
+                              class={`h-full w-full items-center justify-center bg-[#D2FF00] text-[#282C20] text-xs font-bold ${member.image ? 'hidden' : 'flex'}`}
+                            >
+                              {getInitials(member.name)}
+                            </div>
+                          </div>
+                          <span class="text-xs text-white leading-tight">
+                            {member.name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )
+              }
+
+              {
+                project.status && (
+                  <div>
+                    <h3
+                      class="text-xs uppercase tracking-widest font-bold text-[#D2FF00]"
+                    >
+                      Status
+                    </h3>
+                    <div class="mt-2">
+                      <Badge variant="secondary" className="bg-[#D2FF00] text-[#282C20] capitalize">
+                        {project.status}
+                      </Badge>
+                    </div>
+                  </div>
+                )
+              }
+
+              {
+                project.duration && (
+                  <div>
+                    <h3
+                      class="text-xs uppercase tracking-widest font-bold text-[#D2FF00]"
+                    >
+                      Duration
+                    </h3>
+                    <p class="mt-2 text-base text-white">{project.duration}</p>
+                  </div>
+                )
+              }
+
+              <div>
+                <h3 class="text-xs uppercase tracking-widest font-bold text-[#D2FF00]">
+                  Framework
+                </h3>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {
+                    project.framework.map((item) => (
+                      <Badge variant="secondary" className="bg-[#282C20] text-[#D2FF00]">
+                        {item}
+                      </Badge>
+                    ))
+                  }
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-widest font-bold text-[#D2FF00]">
+                  Tools
+                </h3>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {
+                    project.tools.map((item) => (
+                      <Badge variant="outline" className="border-[#D2FF00]/30 text-white hover:bg-[#D2FF00]/10">
+                        {item}
+                      </Badge>
+                    ))
+                  }
+                </div>
+              </div>
+              {
+                project.color && project.color.length > 0 && (
+                  <div>
+                    <h3 class="text-xs uppercase tracking-widest font-bold text-[#D2FF00]">
+                      Color Palette
+                    </h3>
+                    <div class="mt-3 flex gap-3">
+                      {project.color.map((color) => (
+                        <div class="flex flex-col items-center gap-1.5">
+                          <span
+                            class="size-10 rounded-xl ring-2 ring-[#D2FF00]/30 shadow-sm"
+                            style={`background-color:${color};`}
+                          />
+                          <span class="text-[10px] uppercase text-[#D2FF00]/70">
+                            {color}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )
+              }
+            </div>
+          </div>
+        </aside>
       </div>
-    </section>
+
+      <!-- Related projects -->
+      <section class="mt-24">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <h2 class="font-display text-4xl sm:text-6xl font-bold uppercase">Other Projects</h2>
+          <a
+            href="/projects"
+            class="group flex gap-2 items-center uppercase tracking-wider text-[#282C20]/70 hover:text-[#D2FF00] transition-colors"
+          >
+            View all
+            <Icon
+              name="lucide:move-right"
+              class="size-5 transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {relatedProjects.map((item) => <ProjectCard project={item} />)}
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Parallax effect for cover images
+      const covers = document.querySelectorAll<HTMLElement>('.parallax-cover')
+      
+      const parallaxObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target as HTMLElement
+              const speed = parseFloat(el.dataset.speed || '0.08')
+              
+              const updateParallax = () => {
+                const rect = el.getBoundingClientRect()
+                const windowHeight = window.innerHeight
+                const percentVisible = Math.max(0, Math.min(1, (windowHeight - rect.top) / (windowHeight + rect.height)))
+                const translateY = (percentVisible - 0.5) * speed * 100
+                el.style.transform = `translateY(${translateY}px)`
+              }
+              
+              window.addEventListener('scroll', updateParallax, { passive: true })
+              updateParallax()
+              
+              parallaxObserver.unobserve(el)
+            }
+          })
+        },
+        { threshold: 0 },
+      )
+      
+      covers.forEach((cover) => parallaxObserver.observe(cover))
+    </script>
   </article>
 </Layout>

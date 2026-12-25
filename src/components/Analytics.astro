@@ -1,0 +1,26 @@
+---
+// Google Analytics (GA4) — only active in production
+const MEASUREMENT_ID = 'G-N0ZVD6YN6R'
+---
+
+{import.meta.env.PROD && (
+  <>
+    {/* dataLayer for GA4 */}
+    <script is:inline>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { window.dataLayer.push(arguments) }
+      gtag('js', new Date())
+      gtag('config', 'G-N0ZVD6YN6R', { page_path: window.location.pathname })
+    </script>
+    
+    {/* Load gtag.js after window load to not block LCP */}
+    <script is:inline>
+      window.addEventListener('load', function() {
+        var script = document.createElement('script')
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-N0ZVD6YN6R'
+        script.async = true
+        document.head.appendChild(script)
+      })
+    </script>
+  </>
+)}

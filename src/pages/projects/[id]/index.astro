@@ -1,0 +1,343 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import projectsData from '../../../data/project.json'
+
+export function getStaticPaths() {
+  return projectsData.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }))
+}
+
+const { project } = Astro.props
+---
+
+<Layout
+  title={`${project.title} - Rayyan Kheisar Syaifullah`}
+  description={project.subtitle}
+>
+  <article class="min-h-screen bg-[#F4F4ED] text-[#282C20]">
+    <!-- Hero Cover with Parallax -->
+    <section class="relative h-[70vh] sm:h-[80vh] overflow-hidden">
+      <div class="parallax-cover absolute inset-0" data-speed="0.15">
+        <img
+          src={project.cover}
+          alt={project.title}
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent"></div>
+      
+      <!-- Title Overlay -->
+      <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 lg:p-20">
+        <span class="text-xs sm:text-sm uppercase tracking-widest text-[#D2FF00] mb-2 opacity-0" data-animate="fade-up">
+          {project.category}
+        </span>
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-none opacity-0" data-animate="fade-up" data-delay="100">
+          {project.title}
+        </h1>
+        <p class="mt-4 text-lg sm:text-xl text-white/80 max-w-2xl opacity-0" data-animate="fade-up" data-delay="200">
+          {project.subtitle}
+        </p>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container mx-auto px-6 sm:px-10 lg:px-20 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Main Content -->
+        <div class="lg:col-span-8 space-y-12">
+          <!-- Overview -->
+          <section class="opacity-0" data-animate="fade-up" data-delay="300">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Overview</h2>
+            <p class="text-base sm:text-lg leading-relaxed text-[#282C20]/80">
+              {project.overview}
+            </p>
+          </section>
+
+          <!-- Problem & Solution -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-8 opacity-0" data-animate="fade-up" data-delay="400">
+            <div>
+              <h3 class="font-display text-xl font-bold mb-3 text-[#282C20]/60 uppercase tracking-wide">Problem</h3>
+              <p class="text-[#282C20]/80">{project.problem}</p>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold mb-3 text-[#282C20]/60 uppercase tracking-wide">Solution</h3>
+              <p class="text-[#282C20]/80">{project.solution}</p>
+            </div>
+          </section>
+
+          <!-- Key Features -->
+          {project.keyFeatures && project.keyFeatures.length > 0 && (
+            <section class="opacity-0" data-animate="fade-up" data-delay="500">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Key Features</h2>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {project.keyFeatures.map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <span class="w-2 h-2 rounded-full bg-[#D2FF00] mt-2 flex-shrink-0"></span>
+                    <span class="text-[#282C20]/80">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <!-- Gallery -->
+          {project.gallery && project.gallery.length > 0 && (
+            <section class="opacity-0" data-animate="fade-up" data-delay="600">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Gallery</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {project.gallery.map((img) => (
+                  <div class="aspect-video rounded-xl overflow-hidden bg-[#282C20]/10">
+                    <img
+                      src={img}
+                      alt={`${project.title} screenshot`}
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                      class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- Challenges -->
+          {project.challenges && project.challenges !== '-' && (
+            <section class="opacity-0" data-animate="fade-up" data-delay="700">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Challenges</h2>
+              <p class="text-[#282C20]/80">{project.challenges}</p>
+            </section>
+          )}
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4">
+          <div class="sticky top-28 space-y-8 opacity-0" data-animate="fade-up" data-delay="350">
+            <!-- Project Info Card -->
+            <div class="p-6 rounded-2xl bg-[#282C20] text-white">
+              <h3 class="font-display text-lg font-bold mb-6 text-[#D2FF00] uppercase tracking-wide">Project Info</h3>
+              
+              <dl class="space-y-4">
+                <div>
+                  <dt class="text-xs uppercase tracking-widest text-white/50 mb-1">Role</dt>
+                  <dd class="font-medium">{project.role}</dd>
+                </div>
+                
+                <div>
+                  <dt class="text-xs uppercase tracking-widest text-white/50 mb-1">Duration</dt>
+                  <dd class="font-medium">{project.duration}</dd>
+                </div>
+                
+                <div>
+                  <dt class="text-xs uppercase tracking-widest text-white/50 mb-1">Status</dt>
+                  <dd class="font-medium">{project.status}</dd>
+                </div>
+
+                {project.linkDemo && (
+                  <div>
+                    <dt class="text-xs uppercase tracking-widest text-white/50 mb-1">Live Demo</dt>
+                    <dd>
+                      <a 
+                        href={project.linkDemo} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-[#D2FF00] hover:underline"
+                      >
+                        View Demo
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3v-6"></path>
+                        </svg>
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+
+            <!-- Framework & Tools -->
+            <div class="p-6 rounded-2xl border border-[#282C20]/20">
+              <h3 class="font-display text-lg font-bold mb-4 uppercase tracking-wide">Stack</h3>
+              
+              <div class="space-y-4">
+                <div>
+                  <dt class="text-xs uppercase tracking-widest text-[#282C20]/50 mb-2">Framework</dt>
+                  <dd class="flex flex-wrap gap-2">
+                    {project.framework.map((fw) => (
+                      <span class="px-3 py-1 text-sm bg-[#282C20] text-white rounded-full">
+                        {fw}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+                
+                <div>
+                  <dt class="text-xs uppercase tracking-widest text-[#282C20]/50 mb-2">Tools</dt>
+                  <dd class="flex flex-wrap gap-2">
+                    {project.tools.map((tool) => (
+                      <span class="px-3 py-1 text-sm bg-[#282C20]/10 text-[#282C20] rounded-full">
+                        {tool}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team -->
+            {project.team && project.team.length > 0 && (
+              <div class="p-6 rounded-2xl border border-[#282C20]/20">
+                <h3 class="font-display text-lg font-bold mb-4 uppercase tracking-wide">Team</h3>
+                <ul class="space-y-2">
+                  {project.team.map((member) => (
+                    <li class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-full bg-[#282C20]/20 flex items-center justify-center text-sm font-bold text-[#282C20]">
+                        {member.name.charAt(0)}
+                      </div>
+                      <span class="text-[#282C20]/80">{member.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <!-- Back Link -->
+            <a 
+              href="/projects" 
+              class="inline-flex items-center gap-2 text-[#282C20]/60 hover:text-[#D2FF00] transition-colors group"
+            >
+              <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+              <span class="uppercase text-sm tracking-widest">Back to Projects</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Related Projects -->
+    <section class="border-t border-[#282C20]/10 py-16 sm:py-24">
+      <div class="container mx-auto px-6 sm:px-10 lg:px-20">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mb-8 text-center opacity-0" data-animate="fade-up">
+          Other Projects
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projectsData
+            .filter((p) => p.id !== project.id)
+            .slice(0, 3)
+            .map((related) => (
+              <a
+                href={`/projects/${related.id}`}
+                class="group block aspect-[4/5] overflow-hidden rounded-2xl bg-[#0a0a0a] opacity-0"
+                data-animate="fade-up"
+              >
+                <img
+                  src={related.cover}
+                  alt={related.title}
+                  width="400"
+                  height="500"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent"></div>
+                <div class="absolute inset-0 p-6 flex flex-col justify-end">
+                  <span class="text-xs uppercase tracking-widest text-[#D2FF00] mb-1">{related.category}</span>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-[#D2FF00] transition-colors">
+                    {related.title}
+                  </h3>
+                </div>
+                <div class="absolute inset-0 border-2 border-[#D2FF00] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none"></div>
+              </a>
+            ))}
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    import gsap from 'gsap'
+    import { ScrollTrigger } from 'gsap/ScrollTrigger'
+    
+    gsap.registerPlugin(ScrollTrigger)
+    
+    // IntersectionObserver for reveal animations
+    const animatedElements = document.querySelectorAll<HTMLElement>('[data-animate]')
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement
+            const animation = el.dataset.animate
+            const delay = el.dataset.delay || '0'
+            
+            el.style.animationDelay = `${delay}ms`
+            el.classList.add(
+              'animate-once',
+              'animate-ease-out',
+              `animate-${animation}`,
+            )
+            el.classList.remove('opacity-0')
+            
+            observer.unobserve(el)
+          }
+        })
+      },
+      { threshold: 0.1 },
+    )
+    
+    animatedElements.forEach((el) => observer.observe(el))
+    
+    // Parallax with GSAP matchMedia
+    const mm = gsap.matchMedia()
+    
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const heroCover = document.querySelector<HTMLElement>('.parallax-cover')
+      
+      if (heroCover) {
+        const speed = parseFloat(heroCover.dataset.speed || '0.15')
+        
+        gsap.to(heroCover, {
+          yPercent: speed * 100,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: true,
+          },
+        })
+      }
+    })
+  </script>
+
+  <style is:global>
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-up {
+      animation: fade-up 0.7s ease-out forwards;
+    }
+    
+    .animate-once {
+      animation-fill-mode: both;
+    }
+    
+    .animate-ease-out {
+      animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+  </style>
+</Layout>

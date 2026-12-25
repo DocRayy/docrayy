@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { Icon } from 'astro-icon/components'
 import ProjectCard from '../components/ProjectCard.astro'
 import projectsData from '../data/project.json'
 ---
@@ -9,72 +10,180 @@ import projectsData from '../data/project.json'
   description="Browse all projects by Rayyan Kheisar Syaifullah — web applications built with React, Next.js, Laravel, Angular, and more."
 >
   <section
-    class="min-h-screen px-6 sm:px-10 md:px-15 pt-28 sm:pt-36 pb-24 text-body"
+    id="projects"
+    class="relative min-h-screen bg-[#F4F4ED] text-[#282C20] overflow-hidden"
   >
-    <div class="flex flex-col items-center gap-5 text-center">
-      <h1
-        class="font-display font-extrabold uppercase text-3xl sm:text-5xl text-heading opacity-0"
-        data-animate="fade-up"
-      >
-        Projects
-      </h1>
-      <div
-        class="h-0.5 w-full max-w-200 bg-heading opacity-0"
-        data-animate="fade-up"
-        data-delay="200"
-      ></div>
-      <p
-        class="text-base sm:text-xl max-w-xl px-4 opacity-0"
-        data-animate="fade-up"
-        data-delay="400"
-      >
-        A collection of things I have designed and built — from full-stack web
-        apps to small experiments.
-      </p>
+    <!-- Background contour lines -->
+    <div class="absolute inset-0 pointer-events-none opacity-30" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,200 Q360,150 720,200 T1440,200" stroke="#282C20" stroke-width="0.5" fill="none"/>
+        <path d="M0,400 Q480,300 960,400 T1440,400" stroke="#282C20" stroke-width="0.5" fill="none"/>
+        <path d="M0,600 Q400,500 800,600 T1440,600" stroke="#282C20" stroke-width="0.5" fill="none"/>
+      </svg>
     </div>
 
-    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {
-        projectsData.map((project, i) => (
-          <div
-            class="opacity-0"
-            data-animate="fade-up"
-            data-delay={String(200 + i * 100)}
-          >
-            <ProjectCard project={project} />
-          </div>
-        ))
-      }
+    <div class="relative z-10 container mx-auto px-6 sm:px-10 lg:px-20 pt-28 sm:pt-36 pb-24">
+      <!-- Header -->
+      <div class="text-center mb-16 sm:mb-24">
+        <h1
+          class="font-display uppercase text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-none mb-6 opacity-0"
+          data-animate="fade-up"
+        >
+          Projects
+        </h1>
+        <div
+          class="h-0.5 w-32 sm:w-48 bg-[#282C20] mx-auto opacity-0"
+          data-animate="fade-up"
+          data-delay="200"
+        ></div>
+        <p
+          class="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-[#282C20]/70 opacity-0"
+          data-animate="fade-up"
+          data-delay="400"
+        >
+          A collection of things I have designed and built — from full-stack web apps to small experiments.
+        </p>
+      </div>
+
+      <!-- Editorial Grid -->
+      <div class="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {
+          projectsData.map((project, i) => (
+            <a
+              href={`/projects/${project.id}`}
+              class="project-card group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-[#0a0a0a] opacity-0"
+              data-animate="fade-up"
+              data-delay={String(200 + i * 100)}
+            >
+              <!-- Cover Image with Parallax -->
+              <div 
+                class="absolute inset-0 parallax-cover"
+                data-speed="0.1"
+              >
+                <img
+                  src={project.cover}
+                  alt={project.title}
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              
+              <!-- Gradient overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent"></div>
+              
+              <!-- Content -->
+              <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end">
+                <span class="text-xs sm:text-sm uppercase tracking-widest text-[#D2FF00] mb-2">
+                  {project.category}
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2 group-hover:text-[#D2FF00] transition-colors">
+                  {project.title}
+                </h2>
+                <p class="text-sm sm:text-base text-white/70 line-clamp-2">
+                  {project.subtitle}
+                </p>
+                
+                <!-- Framework tags -->
+                <div class="flex flex-wrap gap-2 mt-4">
+                  {project.framework.slice(0, 2).map((fw) => (
+                    <span class="px-3 py-1 text-xs bg-white/10 rounded-full text-white/80">
+                      {fw}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <!-- Lime border on hover -->
+              <div class="absolute inset-0 border-2 border-[#D2FF00] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none"></div>
+            </a>
+          ))
+        }
+      </div>
     </div>
-
-    <script>
-      const animatedElements =
-        document.querySelectorAll<HTMLElement>('[data-animate]')
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const el = entry.target as HTMLElement
-              const animation = el.dataset.animate
-              const delay = el.dataset.delay || '0'
-
-              el.style.animationDelay = `${delay}ms`
-              el.classList.add(
-                'animate-once',
-                'animate-ease-out',
-                `animate-${animation}`,
-              )
-              el.classList.remove('opacity-0')
-
-              observer.unobserve(el)
-            }
-          })
-        },
-        { threshold: 0.15 },
-      )
-
-      animatedElements.forEach((el) => observer.observe(el))
-    </script>
   </section>
+
+  <script>
+    import gsap from 'gsap'
+    import { ScrollTrigger } from 'gsap/ScrollTrigger'
+    
+    gsap.registerPlugin(ScrollTrigger)
+    
+    // IntersectionObserver for reveal animations
+    const animatedElements = document.querySelectorAll<HTMLElement>('[data-animate]')
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement
+            const animation = el.dataset.animate
+            const delay = el.dataset.delay || '0'
+            
+            el.style.animationDelay = `${delay}ms`
+            el.classList.add(
+              'animate-once',
+              'animate-ease-out',
+              `animate-${animation}`,
+            )
+            el.classList.remove('opacity-0')
+            
+            observer.unobserve(el)
+          }
+        })
+      },
+      { threshold: 0.1 },
+    )
+    
+    animatedElements.forEach((el) => observer.observe(el))
+    
+    // Parallax with GSAP matchMedia
+    const mm = gsap.matchMedia()
+    
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const covers = gsap.utils.toArray<HTMLElement>('.parallax-cover')
+      
+      covers.forEach((cover) => {
+        const speed = parseFloat(cover.dataset.speed || '0.1')
+        const card = cover.closest('.project-card')
+        
+        gsap.to(cover, {
+          yPercent: speed * 100,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+      })
+    })
+  </script>
+
+  <style is:global>
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-up {
+      animation: fade-up 0.8s ease-out forwards;
+    }
+    
+    .animate-once {
+      animation-fill-mode: both;
+    }
+    
+    .animate-ease-out {
+      animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+  </style>
 </Layout>

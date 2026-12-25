@@ -2,9 +2,10 @@
 import '../styles/global.css'
 import Header from '../components/header.astro'
 import HeaderMobile from '../components/headerMobile.astro'
-import SocialFab from '../components/socialFab.astro'
 import Footer from '../components/footer.astro'
-import SmoothScroll from '../components/SmoothScroll.astro'
+import Analytics from '../components/Analytics.astro'
+import NavLogoTheme from '../components/NavLogoTheme.astro'
+import MenuOverlay from '../components/MenuOverlay.astro'
 
 interface Props {
   title?: string
@@ -125,13 +126,25 @@ const absoluteImage = image.startsWith('http') ? image : `${siteUrl}${image}`
     </noscript>
   </head>
   <body class="min-h-screen bg-background-secondary">
-    <SmoothScroll />
+    <div
+      class="scroll-progress pointer-events-none fixed top-0 left-0 z-9998 h-0.75 w-full origin-left scale-x-0 bg-accent will-change-transform"
+      aria-hidden="true"
+    ></div>
+    <NavLogoTheme />
+    <MenuOverlay />
     <Header />
     <HeaderMobile />
     <main class="mx-auto">
       <slot />
     </main>
     <Footer />
-    <SocialFab />
+    <Analytics />
+    <script>
+      import { initMotion } from '../scripts/motion'
+      
+      document.addEventListener('astro:page-load', () => {
+        initMotion()
+      })
+    </script>
   </body>
 </html>

@@ -1,0 +1,206 @@
+---
+// Ganti placeholder: dua PNG transparan 800x1000 dengan posisi kepala yang sama.
+// Placeholder tertanam, jadi tidak butuh file. Nanti isi dengan '/hero/base.png' dan '/hero/reveal.png'.
+const {
+  base = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%201000%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Cpath%20d%3D%22M90%201000C110%20790%20230%20730%20320%20690V600H480V690C570%20730%20690%20790%20710%201000Z%22%20fill%3D%22%238d9083%22/%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22420%22%20rx%3D%22185%22%20ry%3D%22240%22%20fill%3D%22%23b9bbae%22/%3E%3Ctext%20x%3D%22400%22%20y%3D%22880%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3EFOTO%3C/text%3E%3C/svg%3E",
+  reveal = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%201000%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Cpath%20d%3D%22M90%201000C110%20790%20230%20730%20320%20690V600H480V690C570%20730%20690%20790%20710%201000Z%22%20fill%3D%22%238d9083%22/%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22420%22%20rx%3D%22185%22%20ry%3D%22240%22%20fill%3D%22%23282c20%22/%3E%3Cpath%20d%3D%22M190%20400C180%20120%20620%20120%20610%20400L590%20470C470%20420%20330%20420%20210%20470Z%22%20fill%3D%22%23d2ff00%22/%3E%3Cpath%20d%3D%22M215%20360C330%20320%20470%20320%20585%20360L575%20430C460%20395%20340%20395%20225%20430Z%22%20fill%3D%22%23111%22/%3E%3C/svg%3E",
+} = Astro.props
+---
+<section id="hero" class="hx">
+  <canvas class="hx-lines" aria-hidden="true"></canvas>
+  <h2 class="hx-name"><em>Rayyan</em> <strong>Kheisar Syaifullah</strong></h2>
+  <p class="hx-role">Web Developer · Batam, Indonesia</p>
+  <div class="hx-figure">
+    <img src={base} alt="Rayyan Kheisar Syaifullah" width="800" height="1000" fetchpriority="high" />
+    <canvas class="hx-reveal" data-src={reveal} aria-hidden="true"></canvas>
+  </div>
+  <p class="hx-card">Status<b>Open for freelance</b></p>
+  <button type="button" class="hx-lock" aria-pressed="false">Tap to lock</button>
+</section>
+
+<style>
+  .hx { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; background: #f4f4ed; color: #282c20; }
+  .hx-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hx-name { position: absolute; z-index: 2; top: 1rem; left: 1rem; margin: 0; line-height: .86; text-transform: uppercase; font-size: clamp(1.8rem, 3.4vw, 3.6rem); }
+  .hx-name em { display: block; margin-bottom: -.18em; font: 400 1em 'Instrument Serif', Georgia, serif; }
+  .hx-name strong { display: block; max-width: 8.5em; font: 700 .72em/.95 'Space Grotesk', Arial, sans-serif; }
+  .hx-role, .hx-card { font: 700 .7rem/1.4 'Space Grotesk', Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  .hx-role { position: absolute; z-index: 2; right: 1rem; bottom: 1rem; margin: 0; }
+  .hx-figure { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 92%; aspect-ratio: 4 / 5; }
+  .hx-figure img, .hx-reveal { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hx-card { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; margin: 0; padding: 3rem 1rem 1rem; border: 1px solid #282c2055; border-radius: .6rem; }
+  .hx-card b { display: block; max-width: 8em; font-size: .85rem; }
+  .hx-lock { display: none; position: absolute; z-index: 2; right: 1rem; bottom: 1rem; padding: .8rem 1rem; border: 0; border-radius: .5rem; background: #d2ff00; color: #282c20; font: 700 .7rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  @media (max-width: 767px), (hover: none) {
+    .hx-lock { display: block; }
+    .hx-role { right: auto; left: 1rem; max-width: 12em; }
+    .hx-card { display: none; }
+  }
+  @media (max-width: 767px) {
+    .hx-name { top: 5rem; left: 0; right: 0; text-align: center; font-size: 2.2rem; }
+    .hx-name em, .hx-name strong { display: inline; font-size: .8em; }
+    .hx-figure { height: 76%; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  function initHero() {
+    const hero = document.querySelector<HTMLElement>('.hx')
+    if (!hero || hero.dataset.ready) return
+    hero.dataset.ready = '1'
+    const lines = hero.querySelector<HTMLCanvasElement>('.hx-lines')!
+    const top = hero.querySelector<HTMLCanvasElement>('.hx-reveal')!
+    const lock = hero.querySelector<HTMLButtonElement>('.hx-lock')!
+    const l = lines.getContext('2d')!, t = top.getContext('2d')!
+    const img = new Image()
+    img.src = top.dataset.src!
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let trail: { x: number; y: number; life: number }[] = []
+    const mouse = { x: -999, y: -999 }
+    let lastUser = -9999
+    let locked = false, visible = true, frame = 0, id = 0
+
+    // garis kontur: marching squares di atas medan yang bergerak pelan
+    const field = (x: number, y: number, s: number) =>
+      Math.sin(x * 0.006 + s) + Math.sin(y * 0.008 - s * 0.7) + Math.sin((x + y) * 0.004 + s * 0.5) +
+      Math.sin(Math.hypot(x - 500, y - 300) * 0.01 - s) +
+      2.2 * Math.exp(-((x - mouse.x) ** 2 + (y - mouse.y) ** 2) / 20000) // kontur terdorong kursor
+
+    function contours(s: number) {
+      const w = lines.width, h = lines.height, g = 18
+      l.clearRect(0, 0, w, h)
+      l.strokeStyle = 'rgba(40,44,32,.14)'
+      l.beginPath()
+      for (let x = 0; x < w; x += g)
+        for (let y = 0; y < h; y += g) {
+          const p = [[x, y], [x + g, y], [x + g, y + g], [x, y + g]]
+          const v = p.map(([a, b]) => field(a, b, s))
+          for (const level of [-2, -1, 0, 1, 2]) {
+            const cut: number[][] = []
+            for (let i = 0; i < 4; i++) {
+              const j = (i + 1) % 4
+              if (v[i] > level !== v[j] > level) {
+                const k = (level - v[i]) / (v[j] - v[i])
+                cut.push([p[i][0] + (p[j][0] - p[i][0]) * k, p[i][1] + (p[j][1] - p[i][1]) * k])
+              }
+            }
+            for (let i = 0; i + 1 < cut.length; i += 2) {
+              l.moveTo(cut[i][0], cut[i][1])
+              l.lineTo(cut[i + 1][0], cut[i + 1][1])
+            }
+          }
+        }
+      l.stroke()
+    }
+
+    // gumpalan pointer, dipakai di latar (seluruh section) dan sebagai mask di potret
+    function blobs(c: CanvasRenderingContext2D, time: number, size: number, ox = 0, oy = 0) {
+      c.beginPath()
+      for (const p of trail) {
+        for (let a = 0; a < 6.3; a += 0.3) {
+          const r = size * p.life * (1 + 0.22 * Math.sin(a * 3 + time / 260 + p.x / 90))
+          const x = p.x - ox + Math.cos(a) * r, y = p.y - oy + Math.sin(a) * r
+          if (a === 0) c.moveTo(x, y)
+          else c.lineTo(x, y)
+        }
+        c.closePath()
+      }
+      c.fill()
+    }
+
+    // reveal: gumpalan mengikuti pointer, lalu foto kedua hanya digambar di dalamnya
+    function paint(time: number) {
+      const w = top.width, h = top.height
+      t.globalCompositeOperation = 'source-over'
+      t.clearRect(0, 0, w, h)
+      trail = trail.filter((p) => (p.life -= 0.016) > 0)
+      if (locked) t.fillRect(0, 0, w, h)
+      blobs(t, time, w * 0.17, top.getBoundingClientRect().left - hero!.getBoundingClientRect().left,
+        top.getBoundingClientRect().top - hero!.getBoundingClientRect().top)
+      t.globalCompositeOperation = 'source-in'
+      if (img.naturalWidth) t.drawImage(img, 0, 0, w, h)
+    }
+
+    function loop(time: number) {
+      if (!hero!.isConnected) return
+      id = requestAnimationFrame(loop)
+      if (!visible) return
+      if (!still && time - lastUser > 1800) autoSlide(time)
+      paint(time)
+      if (!still && frame++ % 2 === 0) {
+        contours(time / 6000)
+        l.fillStyle = 'rgba(40,44,32,.07)'
+        blobs(l, time, Math.max(50, lines.width * 0.08))
+      }
+    }
+
+    function resize() {
+      lines.width = hero!.clientWidth
+      lines.height = hero!.clientHeight
+      top.width = top.clientWidth
+      top.height = top.clientHeight
+      contours(0)
+    }
+
+    // tambah titik, isi celahnya supaya jejak tetap menyambung saat bergerak cepat
+    function push(x: number, y: number) {
+      const last = trail[trail.length - 1]
+      const steps = last ? Math.min(6, Math.ceil(Math.hypot(x - last.x, y - last.y) / 25)) : 1
+      for (let i = 1; i <= steps; i++) {
+        const k = i / steps
+        trail.push(last ? { x: last.x + (x - last.x) * k, y: last.y + (y - last.y) * k, life: 1 } : { x, y, life: 1 })
+      }
+      if (trail.length > 90) trail.splice(0, trail.length - 90)
+      mouse.x = x
+      mouse.y = y
+    }
+
+    // sapuan otomatis saat kursor diam: bergantian kiri/kanan, lalu jeda
+    function autoSlide(time: number) {
+      const n = Math.floor(time / 3600)
+      const u = (time % 3600) / 2300
+      if (u > 1) {
+        mouse.x = mouse.y = -999
+        return
+      }
+      const w = lines.width, h = lines.height
+      const ease = u * u * (3 - 2 * u)
+      const x = w * (0.5 + (n % 2 ? -1 : 1) * (ease - 0.5) * 0.9)
+      const y = h * (0.38 + 0.28 * ((n * 0.37) % 1)) + Math.sin(u * 7 + n) * h * 0.1
+      push(x, y)
+    }
+
+    function move(e: PointerEvent) {
+      lastUser = performance.now()
+      const r = hero!.getBoundingClientRect()
+      push(e.clientX - r.left, e.clientY - r.top)
+    }
+
+    hero.addEventListener('pointermove', move)
+    hero.addEventListener('pointerdown', move)
+    hero.addEventListener('pointerleave', () => (mouse.x = mouse.y = -999))
+    lock.addEventListener('click', () => {
+      locked = !locked
+      lock.setAttribute('aria-pressed', String(locked))
+      lock.textContent = locked ? 'Tap to unlock' : 'Tap to lock'
+    })
+    new ResizeObserver(resize).observe(hero)
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero)
+    id = requestAnimationFrame(loop)
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.to(hero.querySelector('.hx-figure'), {
+        yPercent: 12, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+      })
+    })
+    document.addEventListener('astro:before-swap', () => { cancelAnimationFrame(id); mm.revert() }, { once: true })
+  }
+
+  initHero()
+  document.addEventListener('astro:page-load', initHero)
+</script>
