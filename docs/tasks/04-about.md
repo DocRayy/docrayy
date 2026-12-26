@@ -1,9 +1,12 @@
-# 04: About Me
-Gerak dan pattern wajib mengikuti `docs/references/motion-spec.md` (menang atas uraian di bawah).
-Desain dari nol. Isi dan urutan tetap, layout lama dibuang.
+# 04: About Me (REVISI)
 
-- Bukan teks rata tengah biasa. Paragraf sebagai manifesto raksasa selebar layar, kata kunci italic serif, terisi per kata mengikuti scroll.
-- 4 sampai 6 foto Rayyan tersebar asimetris di sekitar teks, parallax beda kecepatan. Kalau foto belum ada, minta.
-- Statistik menyatu dengan komposisi (angka raksasa), bukan bar kotak. HTML berisi angka akhir.
+Belum di-approve. Versi manifesto dengan kartu dibuang, begitu juga uraian About di `motion-spec.md`.
+Acuan: banner "World Drivers' Champion" (screenshot di `docs/references/lando/`).
 
-Bandingkan dengan gambar `docs/references/lando/04-about.png`. Kirim screenshot 1440px dan 390px, lalu tunggu approve.
+Komponen sudah disediakan: `src/components/AboutSection.astro`. **Pakai, jangan tulis ulang.**
+- Di `index.astro`, ganti hanya blok About dengan `<AboutSection />`. Jangan tulis ulang file itu. Perlu `TopoPattern.astro`.
+- `photo`, `cards` (3 gambar): pakai foto asli jika ada di repo, kalau tidak biarkan placeholder. Jangan memakai gambar ilustrasi hero.
+- `cvHref`: path CV yang sudah ada di repo.
+- Jangan sentuh hero, menu, atau section lain.
+
+Kirim screenshot 1366px dan 390px, lalu tunggu approve.

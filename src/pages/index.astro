@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import { Image } from 'astro:assets'
 import HeroInteractive from '../components/HeroInteractive.astro'
+import AboutSection from '../components/AboutSection.astro'
 import siluet from '../../public/images/siluet.jpg'
 import { Icon } from 'astro-icon/components'
 import ProjectCard from '../components/ProjectCard.astro'
@@ -160,75 +161,7 @@ const schema = {
     <HeroInteractive />
 
     <!-- ===== ABOUT ===== -->
-    <section id="about">
-      <div
-        class="flex flex-col py-16 sm:py-26 items-center justify-center text-body bg-background"
-      >
-        <div
-          class="gap-5 flex flex-col items-center justify-center px-6 opacity-0"
-          data-animate="fade-up"
-        >
-          <h2 class="uppercase text-xl sm:text-2xl font-bold">About Me</h2>
-          <div class="h-0.5 w-full max-w-200 bg-heading"></div>
-        </div>
-        <div
-          class="gap-7 mt-10 sm:mt-16 flex flex-col items-center justify-center px-6"
-        >
-          <h2
-            class="font-bold opacity-0 text-xl sm:text-2xl md:text-4xl text-center"
-            data-animate="fade-up"
-          >
-            Software Engineering Technology Graduate
-          </h2>
-          <p
-            class="text-base sm:text-lg md:text-xl w-full text-center opacity-0"
-            data-animate="fade-up"
-            data-delay="500"
-          >
-            A highly motivated Software Engineering Technology graduate
-            (2022–2026) from Politeknik Negeri Batam, actively seeking
-            opportunities to build a career in web system development. I am a
-            detail-oriented and responsible professional who strongly values
-            integrity and discipline in every project. Highly adaptable and
-            capable of working effectively both as an independent developer and
-            as a collaborative team member to deliver reliable web solutions.
-          </p>
-        </div>
-      </div>
-      
-        <!-- Stats bar -->
-        <div
-          class="flex flex-col sm:flex-row w-full items-stretch opacity-0"
-          data-animate="fade-up"
-          data-stat
-          data-delay="300"
-        >
-          <div
-            class="grid flex-1 grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 bg-heading text-background px-6 py-10"
-          >
-            <div
-              class="flex flex-col items-center justify-center gap-2 sm:gap-4 text-center"
-            >
-              <p class="font-display text-4xl sm:text-6xl font-extrabold">
-                <span data-count="10">10</span>+
-              </p>
-              <p class="text-base sm:text-xl uppercase">Completed Projects</p>
-            </div>
-            <div
-              class="flex flex-col items-center justify-center gap-2 sm:gap-4 text-center"
-            >
-              <p class="font-display text-4xl sm:text-6xl font-extrabold"><span data-count="4">4</span>+</p>
-              <p class="text-base sm:text-xl uppercase">Work Experience</p>
-            </div>
-            <div
-              class="flex flex-col items-center justify-center gap-2 sm:gap-4 text-center"
-            >
-              <p class="font-display text-4xl sm:text-6xl font-extrabold"><span data-count="2">2</span>+</p>
-              <p class="text-base sm:text-xl uppercase">Certifications</p>
-            </div>
-          </div>
-        </div>
-    </section>
+    <AboutSection cvHref="/cv/CV_RayyanKheisar_EN.pdf" />
 
     <!-- ===== PORTFOLIO ===== -->
     <section id="portofolio">
