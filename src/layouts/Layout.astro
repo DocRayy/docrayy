@@ -2,7 +2,7 @@
 import '../styles/global.css'
 import Header from '../components/header.astro'
 import HeaderMobile from '../components/headerMobile.astro'
-import Footer from '../components/footer.astro'
+import FooterSection from '../components/FooterSection.astro'
 import Analytics from '../components/Analytics.astro'
 import NavLogoTheme from '../components/NavLogoTheme.astro'
 import MenuOverlay from '../components/MenuOverlay.astro'
@@ -27,6 +27,13 @@ const {
 const siteName = 'Rayyan Kheisar Syaifullah'
 const siteUrl = 'https://docrayy.my.id'
 const absoluteImage = image.startsWith('http') ? image : `${siteUrl}${image}`
+
+const socials = [
+  { label: 'Tiktok', href: 'https://tiktok.com/@rayyan.ksy' },
+  { label: 'Instagram', href: 'https://instagram.com/@rayyan.ksy' },
+  { label: 'Youtube', href: 'https://youtube.com/@docrayy' },
+  { label: 'GitHub', href: 'https://github.com/docrayy' },
+]
 ---
 
 <html lang="id">
@@ -138,7 +145,7 @@ const absoluteImage = image.startsWith('http') ? image : `${siteUrl}${image}`
     <main class="mx-auto">
       <slot />
     </main>
-    <Footer />
+    <FooterSection socials={socials} />
     <ButtonHover />
     <Analytics />
     <script>

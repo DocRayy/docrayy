@@ -12,7 +12,7 @@ Kerjakan berurutan, satu per sesi.
 | 05-projects-home.md | Preview project di home | [ ] |
 | 06-journey.md | Education dan Experience | [x] |
 | 07-services.md | Services dan proses kerja | [x] |
-| 08-contact.md | Let's talk | [ ] |
+| 08-contact.md | Let's talk | [x] |
 | 09-projects-pages.md | /projects dan detail project | [ ] |
 | 10-halaman-lain.md | /blogs, /journals, /tools | [ ] |
 | 11-analytics.md | Google Analytics (GA4) | [ ] |
