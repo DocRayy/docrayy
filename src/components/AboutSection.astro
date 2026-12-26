@@ -1,0 +1,129 @@
+---
+import TopoPattern from './TopoPattern.astro'
+// photo = foto besar tengah. cards = [kanan atas, (tidak dipakai), tengah bawah]
+const {
+  photo = '/images/about/aboutmain.jpg',
+  cards = ['/images/about/about1.jpg', '', '/images/about/about3.jpg'],
+  cvHref = '',
+} = Astro.props
+const stats = [['10', 'Completed Projects'], ['4', 'Work Experience'], ['2', 'Certifications']]
+---
+<section id="about" class="ab">
+  <TopoPattern />
+  <div class="ab-stage">
+    <div class="ab-text">
+      <h2 class="ab-kicker">About Me</h2>
+      <h2 class="ab-title">Software<br />Engineering<br />Technology <em>Graduate</em></h2>
+      <p>A highly motivated Software Engineering Technology graduate (2022–2026) from Politeknik Negeri Batam, actively seeking opportunities to build a career in web system development. I am a detail-oriented and responsible professional who strongly values integrity and discipline in every project. Highly adaptable and capable of working effectively both as an independent developer and as a collaborative team member to deliver reliable web solutions.</p>
+      {cvHref && <a class="ab-cta" href={cvHref} download>Download CV</a>}
+    </div>
+    <figure class="ab-photo">
+      {photo ? <img src={photo} alt="Rayyan Kheisar Syaifullah" loading="lazy" /> : <span>FOTO UTAMA</span>}
+    </figure>
+    <div class="ab-dots" aria-hidden="true"></div>
+    {[0, 2].map((i) => (
+      <div class={`ab-card ab-card${i}`} data-speed={[-90, -160, -220][i]} aria-hidden="true">
+        {cards[i] ? <img src={cards[i]} alt="" loading="lazy" /> : <span>FOTO {i + 1}</span>}
+      </div>
+    ))}
+  </div>
+  <dl class="ab-stats">
+    {stats.map(([n, label]) => (<div>
+        <dt>{label}</dt>
+        <dd>
+          <span class="sr-only">{n}+</span>
+          <span class="ab-roll" aria-hidden="true">
+            {[...n].map((d) => (
+              <span class="ab-digit">
+                <span class="ab-strip" data-to={10 + Number(d)} style={`--to:${10 + Number(d)}`}>
+                  {Array.from({ length: 11 + Number(d) }, (_, i) => <span>{i % 10}</span>)}
+                </span>
+              </span>
+            ))}
+            <span>+</span>
+          </span>
+        </dd>
+      </div>))}
+  </dl>
+</section>
+
+<style>
+  .ab { position: relative; isolation: isolate; overflow: hidden; background: #f4f4ed; color: #282c20; }
+  .ab-stage { position: relative; min-height: 100svh; display: grid; grid-template-columns: 50% 36.5% 1fr; }
+  .ab-text { position: relative; z-index: 2; align-self: center; padding: 5rem 1rem 3rem 10vw; }
+  .ab-kicker { margin: 0 0 1.25rem; font: 700 .8rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .ab-title { margin: 0; font: 700 clamp(2.4rem, min(5.4vw, 10vh), 6.5rem)/.9 'Space Grotesk', Arial, sans-serif; letter-spacing: -.03em; text-transform: uppercase; }
+  .ab-title em { display: block; font: 400 1.08em/.95 'Instrument Serif', Georgia, serif; letter-spacing: 0; }
+  .ab-text p { max-width: 34rem; margin: 1.25rem 0 0; font-size: clamp(.85rem, 1.1vw, 1.05rem); line-height: 1.45; }
+  .ab-cta { display: inline-block; margin-top: 1.25rem; padding: .8rem 1rem; border-radius: .4rem; background: #d2ff00; color: #282c20; font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
+  .ab-photo { position: relative; overflow: hidden; margin: 0; min-height: 100%; }
+  .ab-photo img, .ab-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ab-photo img { position: absolute; inset: 0; object-position: 50% 100%; }
+  .ab-photo span, .ab-card span { display: grid; place-items: center; width: 100%; height: 100%; font: 700 .75rem Arial, sans-serif; color: #fff; }
+  .ab-photo { background: #8d9083; }
+  .ab-photo span { position: absolute; inset: 0; }
+  .ab-card { position: absolute; z-index: 3; background: #b9bbae; }
+  .ab-card0 { right: 0; top: 16%; width: 20%; aspect-ratio: 3 / 2; background: #c2a64a; }
+  .ab-dots { position: absolute; left: 0; bottom: 0; width: 14rem; height: 14rem; pointer-events: none;
+    background: radial-gradient(#8d9083 2px, transparent 2.5px) 0 100% / 18px 18px;
+    -webkit-mask-image: radial-gradient(circle at 0 100%, #000 30%, transparent 70%);
+    mask-image: radial-gradient(circle at 0 100%, #000 30%, transparent 70%); }
+  .ab-card2 { left: 50%; bottom: -12%; width: 13%; aspect-ratio: 4 / 3; }
+  .ab-stats { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 5rem 10vw; text-align: center; }
+  .ab-stats div { display: flex; flex-direction: column-reverse; }
+  .ab-stats dd { margin: 0; font: 700 clamp(2.5rem, 8vw, 7rem)/1 'Space Grotesk', Arial, sans-serif; }
+  .ab-stats dt { font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .ab-roll { display: inline-flex; height: 1em; overflow: hidden; font-variant-numeric: tabular-nums; }
+  .ab-digit { display: block; height: 1em; }
+  .ab-strip { display: block; transform: translateY(calc(var(--to) * -1em)); }
+  .ab-strip span { display: block; height: 1em; }
+  @media (max-width: 767px) {
+    .ab-stage { display: block; min-height: 0; }
+    .ab-text { padding: 6rem 1.25rem 2rem; }
+    .ab-photo { width: 78%; margin: 0 auto; aspect-ratio: 3 / 4; min-height: 0; }
+    .ab-card0 { width: 34%; top: auto; bottom: 24%; }
+    .ab-dots { width: 9rem; height: 9rem; }
+    .ab-card2 { display: none; }
+    .ab-stats { padding: 4rem 1rem; }
+    .ab-stats dt { font-size: .6rem; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  function initAbout() {
+    const root = document.querySelector<HTMLElement>('.ab:not([data-ready])')
+    if (!root) return
+    root.dataset.ready = '1'
+    const stage = root.querySelector('.ab-stage')
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const scrub = { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true }
+      // tiap kartu bergerak dengan kecepatan berbeda
+      root.querySelectorAll<HTMLElement>('[data-speed]').forEach((el) => {
+        const d = Number(el.dataset.speed)
+        gsap.fromTo(el, { y: -d / 2 }, { y: d / 2, ease: 'none', scrollTrigger: scrub })
+      })
+      const img = root.querySelector('.ab-photo img')
+      if (img) gsap.fromTo(img, { scale: 1.15, yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: scrub })
+      gsap.from(root.querySelectorAll('.ab-kicker, .ab-title, .ab-text p, .ab-cta'), {
+        y: 60, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: stage, start: 'top 65%', once: true },
+      })
+      // angka bergulir saat statistik masuk layar
+      const strips = root.querySelectorAll<HTMLElement>('.ab-strip')
+      gsap.fromTo(strips, { y: 0, yPercent: 0 }, {
+        y: 0,
+        yPercent: (_, el) => (-100 * Number(el.dataset.to)) / (Number(el.dataset.to) + 1),
+        duration: 2, stagger: 0.12, ease: 'power3.inOut',
+        scrollTrigger: { trigger: root.querySelector('.ab-stats'), start: 'top 85%', once: true },
+      })
+    })
+    document.addEventListener('astro:before-swap', () => mm.revert(), { once: true })
+  }
+  initAbout()
+  document.addEventListener('astro:page-load', initAbout)
+</script>

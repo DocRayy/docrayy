@@ -1,0 +1,41 @@
+---
+import TopoPattern from './TopoPattern.astro'
+const { waHref = '', mailHref = '', email = '', cvHref = '' } = Astro.props
+---
+<section id="contact" class="ct">
+  <TopoPattern tone="dark" />
+  <h2><span><em>Ready</em> for</span> <span><em>changes?</em></span> <span>Let's <em>talk.</em></span></h2>
+  <p class="ct-links">
+    <a class="btn-l" href={mailHref}>{email}</a>
+    <a class="btn-l" href={waHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="btn-l" href={cvHref} download>Download CV</a>
+  </p>
+</section>
+<style>
+  .ct { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 6rem 1rem; background: #282c20; color: #e0e3d3; text-align: center; }
+  .ct h2 { margin: 0; font: 700 clamp(3rem, min(10vw, 17vh), 10rem)/.92 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; letter-spacing: -.02em; }
+  .ct h2 span { display: block; }
+  .ct em { font: 400 1.08em 'Instrument Serif', Georgia, serif; color: #b8cc3c; }
+  .ct-links { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin: 3rem 0 0; }
+  .btn-l { display: inline-block; padding: .85rem 1.1rem; border-radius: .4rem; background: #d2ff00; color: #282c20; font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.ct:not([data-ready])')
+    if (!root) return
+    root.dataset.ready = '1'
+    const q = gsap.utils.selector(root)
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(q('h2 span'), { yPercent: 60, opacity: 0.1, stagger: 0.2, ease: 'none', scrollTrigger: { trigger: root, start: 'top 80%', end: 'top 10%', scrub: true } })
+    })
+    document.addEventListener('astro:before-swap', () => mm.revert(), { once: true })
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>

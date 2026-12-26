@@ -1,0 +1,21 @@
+---
+import ProjectGrid from './ProjectGrid.astro'
+import projectsData from '../data/project.json'
+
+const gridProjects = projectsData.map((p) => ({
+  name: p.title,
+  label: p.category,
+  href: `/projects/${p.id}`,
+  cover: p.cover,
+  photos: p.gallery || [],
+}))
+---
+
+<section id="portofolio" class="bg-[#111] text-[#f4f4ed] py-20 overflow-hidden">
+  <div class="px-6 sm:px-10 md:px-15 py-4 sm:py-12">
+    <h2 class="uppercase text-2xl sm:text-4xl font-bold sm:w-150 text-[#f4f4ed]">
+      Where I've grown and what I've built.
+    </h2>
+  </div>
+  <ProjectGrid projects={gridProjects} />
+</section>

@@ -1,0 +1,172 @@
+---
+// Pasang sekali di dalam <head> Layout.astro: <ProjectTransition />
+---
+
+<style is:inline>
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.4s;
+  }
+
+  /* Cover: bergerak dan berubah ukuran dari kartu ke hero (dan sebaliknya) */
+  ::view-transition-group(.project-cover) {
+    z-index: 1;
+    overflow: clip;
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  /* Potong gambar, jangan diregangkan, saat rasio kartu dan hero berbeda */
+  ::view-transition-old(.project-cover),
+  ::view-transition-new(.project-cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 0.7s;
+  }
+
+  /* Pola dan teks hero berada di atas cover, teks menyusul setelahnya */
+  ::view-transition-group(project-pattern) {
+    z-index: 2;
+  }
+
+  ::view-transition-group(project-copy) {
+    z-index: 3;
+  }
+
+  ::view-transition-new(project-copy):only-child {
+    animation: project-copy-in 0.5s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  ::view-transition-old(project-copy):only-child {
+    animation: 0.2s ease both project-copy-out;
+  }
+
+  @keyframes project-copy-in {
+    from { opacity: 0; transform: translateY(2rem); }
+  }
+
+  @keyframes project-copy-out {
+    to { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  ;(() => {
+    if (window.__projectTransition) return
+    window.__projectTransition = true
+    console.info('[transition] terpasang di', location.pathname)
+
+    let clicked = null
+
+    const idFrom = (url) => {
+      const match = new URL(url, location.href).pathname.match(/^\/projects\/([^/]+)\/?$/)
+      return match ? match[1] : null
+    }
+
+    const inView = (el) => {
+      const r = el.getBoundingClientRect()
+      return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth
+    }
+
+    const mediaOf = (link) =>
+      link.querySelector('[data-vt-media]') || link.querySelector('figure') || link.querySelector('img')
+
+    const clear = () => {
+      document.querySelectorAll('[data-vt-active]').forEach((el) => {
+        el.style.viewTransitionName = ''
+        el.style.viewTransitionClass = ''
+        el.removeAttribute('data-vt-active')
+      })
+    }
+
+    // Beri nama transisi hanya pada SATU kartu: yang diklik / yang terlihat
+    const tag = (id) => {
+      clear()
+      if (!id || document.querySelector('[data-vt-hero="' + id + '"]')) return
+
+      const links = [...document.querySelectorAll('a[href]')].filter((a) => idFrom(a.href) === id && mediaOf(a))
+      const link = links.includes(clicked) ? clicked : links.find((a) => inView(mediaOf(a)))
+      if (!link) return
+
+      const media = mediaOf(link)
+      if (!inView(media)) return
+      media.style.viewTransitionName = 'project-cover-' + id
+      media.style.viewTransitionClass = 'project-cover'
+      media.setAttribute('data-vt-active', '')
+    }
+
+    // Hero yang sudah ter-scroll keluar layar tidak perlu "terbang" kembali
+    const releaseHiddenHero = () => {
+      const hero = document.querySelector('[data-vt-hero]')
+      if (hero && !inView(hero)) {
+        document.querySelectorAll('.pd-cover, .pd-pattern, .pd-hero-inner').forEach((el) => {
+          el.style.viewTransitionName = 'none'
+        })
+      }
+    }
+
+    const leave = (to) => {
+      releaseHiddenHero()
+      tag(idFrom(to))
+    }
+
+    const arrive = (from) => {
+      const id = idFrom(from)
+      if (id) tag(id)
+    }
+
+    document.addEventListener('click', (e) => {
+      clicked = e.target.closest('a[href]')
+    }, true)
+
+    // Muat cover lebih awal supaya hero tidak kosong saat transisi
+    const preload = (e) => {
+      const link = e.target.closest && e.target.closest('a[href]')
+      if (!link || !idFrom(link.href)) return
+      const img = link.querySelector('img')
+      if (img) new Image().src = img.getAttribute('src')
+    }
+    document.addEventListener('pointerover', preload, { passive: true })
+    document.addEventListener('touchstart', preload, { passive: true })
+
+    // A. Jika Layout memakai <ClientRouter />
+    let previous = null
+    document.addEventListener('astro:before-preparation', (e) => {
+      previous = e.from.href
+      leave(e.to.href)
+    })
+    document.addEventListener('astro:after-swap', () => {
+      if (previous) arrive(previous)
+    })
+
+    // B. Jika tidak (navigasi antar halaman biasa)
+    const isClientRouter = () => document.querySelector('meta[name="astro-view-transitions-enabled"]')
+
+    window.addEventListener('pageswap', (e) => {
+      if (!e.viewTransition || !e.activation || isClientRouter()) return
+      leave(e.activation.entry.url)
+      e.viewTransition.finished.finally(clear)
+    })
+
+    window.addEventListener('pagereveal', (e) => {
+      const from = window.navigation?.activation?.from?.url
+      if (!e.viewTransition || !from || isClientRouter()) return
+      arrive(from)
+      e.viewTransition.finished.finally(clear)
+    })
+  })()
+</script>

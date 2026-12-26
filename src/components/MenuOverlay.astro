@@ -1,0 +1,148 @@
+---
+// Pasang sekali di layout utama, gantikan tombol menu lama.
+const {
+  socials = [],  // [{ label, href }] ambil dari data footer
+} = Astro.props
+const links = [['Home', '/'], ['Blogs', '/blogs'], ['Journals', '/journals'], ['Projects', '/projects'], ['Tools', '/tools']]
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+
+// pattern kontur untuk sisi kiri, dihitung saat build (tanpa JavaScript di browser)
+const G = 14
+const field = (x, y) => Math.sin(x * 0.009) + Math.sin(y * 0.011) + Math.sin((x + y) * 0.006) + Math.sin(Math.hypot(x - 420, y - 380) * 0.015)
+let contour = ''
+for (let x = 0; x < 800; x += G)
+  for (let y = 0; y < 1000; y += G) {
+    const p = [[x, y], [x + G, y], [x + G, y + G], [x, y + G]]
+    const v = p.map(([a, b]) => field(a, b))
+    for (const level of [-2.4, -1.6, -0.8, 0, 0.8, 1.6, 2.4]) {
+      const cut = []
+      for (let i = 0; i < 4; i++) {
+        const j = (i + 1) % 4
+        if (v[i] > level !== v[j] > level) {
+          const k = (level - v[i]) / (v[j] - v[i])
+          cut.push(`${(p[i][0] + (p[j][0] - p[i][0]) * k).toFixed(0)} ${(p[i][1] + (p[j][1] - p[i][1]) * k).toFixed(0)}`)
+        }
+      }
+      for (let i = 0; i + 1 < cut.length; i += 2) contour += `M${cut[i]}L${cut[i + 1]}`
+    }
+  }
+---
+<button type="button" class="mo-btn mo-open" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+
+<dialog class="mo" aria-label="Menu" data-lenis-prevent data-nav="dark">
+  <svg class="mo-curtain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100V0Q50 0 0 0Z" /></svg>
+  <button type="button" class="mo-btn mo-close" aria-label="Close menu"><i></i><i></i></button>
+  <div class="mo-photos" aria-hidden="true">
+    <div class="mo-photo">
+      <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><path d={contour} /></svg>
+    </div>
+  </div>
+  <nav class="mo-nav">
+    <ul>
+      {links.map(([label, href]) => (
+        <li><a class="mo-link" href={href} aria-current={path === href ? 'page' : undefined}><span>{label}</span></a></li>
+      ))}
+    </ul>
+    <p class="mo-social">{socials.map((s) => <a class="mo-wipe" href={s.href}>{s.label}</a>)}</p>
+  </nav>
+</dialog>
+
+<style>
+  .mo-btn { position: fixed; z-index: 50; top: max(1rem, env(safe-area-inset-top)); right: 1rem; width: 3rem; height: 3rem; border: 0; border-radius: .5rem; background: #d2ff00; cursor: pointer; }
+  .mo-btn i { position: absolute; left: .85rem; right: .85rem; height: 2px; background: #282c20; transition: transform .3s; }
+  .mo-btn i:first-child { top: 1.2rem; }
+  .mo-btn i:last-child { bottom: 1.2rem; }
+  .mo-open:hover i:last-child { transform: scaleX(.6); }
+  .mo-close i:first-child { transform: translateY(.21rem) rotate(45deg); }
+  .mo-close i:last-child { transform: translateY(-.21rem) rotate(-45deg); }
+  .mo { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #f4f4ed; overflow: hidden; }
+  .mo::backdrop { background: transparent; }
+  .mo[open] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100%; }
+  .mo-curtain { position: absolute; inset: 0; width: 100%; height: 100%; fill: #282c20; }
+  .mo-photos { position: relative; min-height: 0; overflow: hidden; }
+  .mo-photo { position: absolute; inset: 0; overflow: hidden; }
+  .mo-photo svg { position: absolute; inset: -6%; width: 112%; height: 112%; fill: none; stroke: #f4f4ed26; stroke-width: 1.2; stroke-linecap: round; }
+  .mo[open] .mo-photo svg { animation: mo-drift 14s ease-in-out infinite alternate; }
+  @keyframes mo-drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.05); } }
+  @media (prefers-reduced-motion: reduce) { .mo[open] .mo-photo svg { animation: none; } }
+  .mo-nav { position: relative; place-self: center; text-align: center; }
+  .mo-nav ul { list-style: none; margin: 0; padding: 0; }
+  .mo-link { display: block; overflow: hidden; color: inherit; text-decoration: none; font: 700 clamp(2.2rem, min(6vw, 9vh), 5rem)/1 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .mo-link span { display: inline-block; position: relative; padding: .02em .1em; }
+  .mo-link span::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: .09em; background: #d2ff00; scale: 0 1; transition: scale .3s; }
+  .mo-link:hover span::after, .mo-link:focus-visible span::after, .mo-link[aria-current] span::after { scale: 1 1; }
+  .mo-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2rem 0 0; }
+  .mo-wipe { position: relative; overflow: hidden; color: inherit; font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
+  .mo-wipe::after { content: ''; position: absolute; inset: 0; background: #d2ff00; transform: translateX(var(--wipe, 101%)); }
+  @media (max-width: 767px) {
+    .mo[open] { grid-template-columns: 1fr; }
+    .mo-photos { display: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+
+  function initMenu() {
+    const dialog = document.querySelector<HTMLDialogElement>('.mo')
+    if (!dialog || dialog.dataset.ready) return
+    dialog.dataset.ready = '1'
+    const open = document.querySelector<HTMLButtonElement>('.mo-open')!
+    const close = dialog.querySelector<HTMLButtonElement>('.mo-close')!
+    const curve = dialog.querySelector('path')!
+    const q = gsap.utils.selector(dialog)
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const c = { y: 0, bend: 0 }
+    const draw = () => curve.setAttribute('d', `M0 0H100V${c.y}Q50 ${c.y + c.bend} 0 ${c.y}Z`)
+
+    const tl = gsap
+      .timeline({ paused: true, onReverseComplete: done })
+      .to(c, { y: 100, duration: 0.7, ease: 'power3.inOut', onUpdate: draw }, 0)
+      .to(c, { keyframes: { bend: [0, 22, 0] }, duration: 0.7, ease: 'none', onUpdate: draw }, 0)
+      .fromTo(q('.mo-photo'), { clipPath: 'inset(0 0 100% 0 round 0 0 50% 50%)' },
+        { clipPath: 'inset(0 0 0% 0 round 0 0 0% 0%)', duration: 0.7, stagger: 0.08, ease: 'power3.out' }, 0.45)
+      .fromTo(q('.mo-link span'), { yPercent: 110 }, { yPercent: 0, duration: 0.6, stagger: 0.07, ease: 'power4.out' }, 0.5)
+      .fromTo(q('.mo-wipe'), { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.06 }, 0.95)
+      .fromTo(q('.mo-wipe'), { '--wipe': '0%' }, { '--wipe': '101%', duration: 0.4, stagger: 0.06, ease: 'power2.in' }, 0.95)
+
+    function done() {
+      dialog!.close()
+      ;(window as any).__lenis?.start()
+      open.focus()
+    }
+    function show() {
+      dialog!.showModal()
+      ;(window as any).__lenis?.stop()
+      if (still) tl.progress(1)
+      else tl.timeScale(1).play()
+    }
+    function hide() {
+      if (still) {
+        tl.progress(0).pause()
+        done()
+      } else tl.timeScale(1.5).reverse()
+    }
+
+    open.addEventListener('click', show)
+    close.addEventListener('click', hide)
+    dialog.addEventListener('cancel', (e) => (e.preventDefault(), hide()))
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !dialog!.open) return
+      const items = [...dialog!.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]')].filter((el) => el.getClientRects().length > 0)
+      if (!items.length) return
+      const first = items[0], last = items[items.length - 1]
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || !dialog!.contains(active))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !dialog!.contains(active))) {
+        e.preventDefault()
+        first.focus()
+      }
+    })
+    q('a').forEach((a) => a.addEventListener('click', () => a.getAttribute('aria-current') && hide()))
+  }
+
+  initMenu()
+  document.addEventListener('astro:page-load', initMenu)
+</script>

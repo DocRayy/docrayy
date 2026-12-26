@@ -1,0 +1,83 @@
+---
+// data yang sudah ada di index.astro
+const { services = [], steps = [], waHref = '', mailHref = '', schema } = Astro.props
+---
+<section id="hire-me" class="sv" aria-labelledby="hire-me-title">
+  {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  <div class="sv-head">
+    <p class="sv-script" aria-hidden="true">Services</p>
+    <h2 id="hire-me-title">Have an idea<br /><em>worth building?</em></h2>
+    <p>I take on freelance projects from small businesses, startups, and teams abroad. You talk to me directly, no middlemen, from the first discussion to the final handover.</p>
+  </div>
+  <div class="sv-marquee" aria-hidden="true"><p>{[0, 1, 2, 3].map(() => services.map((s) => <span>{s.kind}</span>))}</p></div>
+  <ul class="sv-cards" aria-label="Services">
+    {services.map((s) => (<li><p class="sv-kind">{s.kind}</p><h3>{s.title}</h3><p>{s.description}</p></li>))}
+  </ul>
+  <h3 class="sv-sub">From first chat <em>to go-live.</em></h3>
+  <ol class="sv-steps">
+    {steps.map((s, i) => (<li><b aria-hidden="true">{i + 1}</b><h4>{s.title}</h4><p>{s.description}</p></li>))}
+  </ol>
+  <div class="sv-cta">
+    <p>Got a project in mind? Send me a message and I'll reply within a day.</p>
+    <a class="btn-l" href={waHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+    <a class="sv-alt" href={mailHref}>Send a brief</a>
+  </div>
+</section>
+<style>
+  .sv { overflow-x: clip; color: #282c20; padding: 0 1rem 6rem; }
+  .sv-head { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; min-height: 50svh; padding: 1rem 0; }
+  .sv-head h2, .sv-head > p:last-child { position: relative; margin: 0; }
+  .sv-head h2 { font: 700 clamp(2.4rem, 5.5vw, 5.5rem)/.95 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  em { font: 400 1.08em 'Instrument Serif', Georgia, serif; }
+  .sv-head > p:last-child { max-width: 24rem; line-height: 1.45; }
+  .sv-script { position: absolute; left: -2vw; top: 50%; translate: 0 -50%; rotate: -10deg; margin: 0; white-space: nowrap; font: 400 clamp(9rem, 27vw, 26rem)/1.3 'Northwell', cursive; color: #d2ff00; }
+  .sv-marquee { overflow: hidden; margin: 0 -1rem 5rem; }
+  .sv-marquee p { display: flex; gap: 6rem; width: max-content; margin: 0; font: 700 1.4rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .sv-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 70rem; margin: 0 auto; padding: 0; list-style: none; }
+  .sv-cards li { padding: 2rem 1.5rem; min-height: 24rem; border-radius: 1.5rem; background: #282c20; color: #f4f4ed; transform-origin: 50% 120%; }
+  .sv-cards li:nth-child(2) { background: #d2ff00; color: #282c20; }
+  .sv h3 { font: 700 1.8rem/1.05 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .sv-kind { font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .sv h3.sv-sub { margin: 8rem 0 3rem; text-align: center; font-size: clamp(2rem, 5vw, 4.5rem); }
+  .sv-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sv-steps li { border-top: 2px solid #282c20; padding-top: 1rem; }
+  .sv-steps b { display: block; font: 400 clamp(5rem, 10vw, 10rem)/1 'Instrument Serif', Georgia, serif; }
+  .sv-steps h4 { margin: .5rem 0; font: 700 1.15rem/1.2 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .sv-cta { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; margin-top: 6rem; }
+  .sv-cta p { width: 100%; text-align: center; font: 400 2rem/1.15 'Instrument Serif', Georgia, serif; margin: 0; }
+  .sv-alt { color: inherit; font-weight: 700; }
+  .btn-l { display: inline-block; padding: .85rem 1.1rem; border-radius: .4rem; background: #d2ff00; color: #282c20; font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
+  @media (max-width: 767px) {
+    .sv { padding-bottom: 4rem; }
+    .sv-head, .sv-cards { grid-template-columns: 1fr; }
+    .sv-head { min-height: 0; gap: 1.5rem; padding: 2.5rem 0 2rem; }
+    .sv-cards li { min-height: 0; }
+    .sv-steps { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.sv:not([data-ready])')
+    if (!root) return
+    root.dataset.ready = '1'
+    const q = gsap.utils.selector(root)
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const s = (trigger: Element, start: string, end: string) => ({ trigger, start, end, scrub: true })
+      gsap.fromTo(q('.sv-script'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: s(q('.sv-head')[0], 'top 80%', 'center center') })
+      gsap.fromTo(q('.sv-marquee p'), { xPercent: 0 }, { xPercent: -40, ease: 'none', scrollTrigger: s(q('.sv-marquee')[0], 'top bottom', 'bottom top') })
+      // kartu menyebar seperti kipas
+      const cards = q('.sv-cards')[0]
+      gsap.from(q('.sv-cards li'), { x: (i) => (innerWidth < 768 ? 0 : (1 - i) * cards.clientWidth * 0.3), rotate: (i) => (i - 1) * 14, y: 120, ease: 'none', scrollTrigger: s(cards, 'top bottom', 'top 30%') })
+      q('.sv-steps li').forEach((li) => gsap.from(li, { y: 80, opacity: 0, duration: 0.7, scrollTrigger: { trigger: li, start: 'top 88%', once: true } }))
+    })
+    document.addEventListener('astro:before-swap', () => mm.revert(), { once: true })
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>

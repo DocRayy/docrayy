@@ -1,0 +1,126 @@
+---
+// Data dari index.astro asli tertanam, jadi tetap tampil walau props tidak dikirim.
+const defaultEducation = [
+  {
+    degree: 'Diploma IV — Software Engineering',
+    institution: 'Politeknik Negeri Batam (Polibatam)',
+    period: '2022 – 2026',
+    detail: 'GPA 3.89',
+  },
+  {
+    degree: 'Software Engineering',
+    institution: 'SMKN 4 Tanjungpinang',
+    period: '2018 – 2022',
+    detail: '',
+  },
+]
+
+const defaultExperiences = [
+  {
+    company: 'PT. Sat Nusapersada Tbk.',
+    role: 'Frontend Developer Intern',
+    start: 'Feb 2026',
+    end: 'Aug 2026',
+    image: '/images/experience/satnusa.jpg',
+    description:
+      'I develop, maintain, and optimize in-house manufacturing applications using React, Tailwind CSS, and backend API integrations through team collaboration to efficiently support business and production processes.',
+  },
+  {
+    company: 'Folxcode',
+    role: 'Frontend Developer Intern',
+    start: 'Aug 2025',
+    end: 'Jan 2026',
+    image: '/images/experience/folxcode.png',
+    description:
+      'I develop, maintain, and optimize responsive user interfaces for both client and internal projects using Angular 20 and Tailwind CSS, and integrate them with backend APIs to support data management workflows.',
+  },
+  {
+    company: 'IFATIVE',
+    role: 'Web Programmer Intern',
+    start: 'Sep 2024',
+    end: 'Apr 2025',
+    image: '/images/experience/ifative.webp',
+    description:
+      'I develop and maintain responsive web applications for both client and internal projects using Laravel, Next.js, Strapi, Tailwind CSS, and MySQL through team collaboration at every stage of development.',
+  },
+  {
+    company: 'Radio Republik Indonesia Tanjungpinang',
+    role: 'Office Engineer Intern',
+    start: 'Oct 2021',
+    end: 'Dec 2021',
+    image: '/images/experience/rri.webp',
+    description:
+      'I support radio production by recording and editing audio content using Adobe Audition, while also developing and maintaining a web-based employee attendance application to improve internal administrative efficiency.',
+  },
+]
+
+const { education = defaultEducation, experiences = defaultExperiences } = Astro.props
+---
+<section id="experience" class="jr">
+  <div class="jr-stage">
+    <h2 class="jr-kicker">My Journey So Far</h2>
+    <p class="jr-duo" aria-hidden="true">
+      <span>Education</span>
+      <span>Experience</span>
+      <i>Journey</i>
+    </p>
+  </div>
+  <div class="jr-cols">
+    <div>
+      <h3>Education</h3>
+      {education.map((e: { period: string; institution: string; degree: string; detail: string }) => (
+        <article><p class="jr-date">{e.period}</p><h4>{e.institution}</h4><p>{e.degree}{e.detail ? ` · ${e.detail}` : ''}</p></article>
+      ))}
+    </div>
+    <div>
+      <h3>Experience</h3>
+      {experiences.map((e: { company: string; role: string; start: string; end: string; description: string }) => (
+        <article><p class="jr-date">{e.start} — {e.end}</p><h4>{e.company}</h4><p>{e.role}</p><p>{e.description}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .jr { position: relative; overflow: hidden; color: #282c20; }
+  .jr-stage { position: relative; height: 50svh; display: grid; place-content: center; text-align: center; }
+  .jr-kicker { position: relative; margin: 0 0 1.5rem; font: 700 .8rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .jr-duo { position: relative; display: flex; gap: 3vw; margin: 0; justify-content: center; font: 700 clamp(2.4rem, 4.2vw, 5.5rem)/1 'Space Grotesk', Arial, sans-serif; letter-spacing: -.03em; text-transform: uppercase; }
+  .jr-duo i { position: absolute; left: 0; right: 0; top: -20%; rotate: -8deg; pointer-events: none; font: 400 2em 'Northwell', cursive; color: #b5dc00; text-transform: none; }
+  .jr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding: 6rem 8vw 3rem; }
+  .jr h3 { margin: 0 0 2rem; font: 400 clamp(2.5rem, 5vw, 5rem)/1 'Instrument Serif', Georgia, serif; text-transform: uppercase; }
+  .jr article { padding: 1.5rem 0; border-top: 1px solid #282c2040; }
+  .jr h4 { margin: .25rem 0; font: 700 1.4rem/1.15 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .jr article p { margin: .35rem 0 0; font-size: .95rem; line-height: 1.5; }
+  .jr-date { font-weight: 700; }
+  @media (max-width: 767px) {
+    .jr-stage { height: auto; min-height: 0; place-content: start center; padding: 6.5rem 1.25rem 1.5rem; }
+    .jr-duo { flex-direction: column; gap: 0; }
+    .jr-cols { grid-template-columns: 1fr; padding: 2rem 1.25rem 3.5rem; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.jr:not([data-ready])')
+    if (!root) return
+    root.dataset.ready = '1'
+    const q = gsap.utils.selector(root)
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const scrub = (trigger: Element, start: string, end: string) => ({ trigger, start, end, scrub: true })
+      const stage = q('.jr-stage')[0]
+      gsap.from(q('.jr-duo span'), { yPercent: 70, stagger: 0.15, ease: 'none', scrollTrigger: scrub(stage, 'top 80%', 'top top') })
+      q('article').forEach((a) =>
+        gsap.from(a, { y: 60, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: a, start: 'top 88%', once: true } }),
+      )
+    })
+    document.addEventListener('astro:before-swap', () => mm.revert(), { once: true })
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>

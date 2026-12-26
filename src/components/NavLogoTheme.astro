@@ -1,0 +1,66 @@
+---
+// Taruh sekali di layout utama. Mengatur wordmark "DOCRAYY": warna ikut latar, tersembunyi di hero.
+---
+<style is:global>
+  [data-nav-logo], [data-nav-logo] * { transition: color .3s, opacity .35s, visibility .35s; }
+  [data-nav-logo][data-on='dark'], [data-nav-logo][data-on='dark'] * { color: #f4f4ed !important; }
+  [data-nav-logo][data-on='light'], [data-nav-logo][data-on='light'] * { color: #282c20 !important; }
+  [data-nav-logo][data-hide] { opacity: 0; visibility: hidden; }
+  body:has(#hero) [data-nav-logo]:not([data-on]) { visibility: hidden; }
+</style>
+
+<script>
+  const px = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+
+  // gelap atau terang? dibaca lewat canvas supaya oklch/rgb sama-sama bisa
+  function tone(color: string) {
+    px.clearRect(0, 0, 1, 1)
+    px.fillStyle = color
+    px.fillRect(0, 0, 1, 1)
+    const [r, g, b, a] = px.getImageData(0, 0, 1, 1).data
+    if (a < 128) return null
+    return 0.299 * r + 0.587 * g + 0.114 * b < 128 ? 'dark' : 'light'
+  }
+
+  function findLogo() {
+    return (
+      document.querySelector<HTMLElement>('[data-nav-logo]') ??
+      [...document.querySelectorAll<HTMLElement>('header a, nav a')].find(
+        (a) => a.textContent?.trim().toUpperCase() === 'DOCRAYY',
+      )
+    )
+  }
+
+  function update() {
+    const logo = findLogo()
+    if (!logo) return
+    logo.setAttribute('data-nav-logo', '')
+    const box = logo.getBoundingClientRect()
+    const x = box.left + box.width / 2,
+      y = box.top + box.height / 2
+    let found: string | null = null
+    // elemen di bawah logo, mengabaikan nav itu sendiri
+    let el: Element | null | undefined = document
+      .elementsFromPoint(x, y)
+      .find((e) => !logo.contains(e) && !e.closest('nav, header'))
+    while (el && !found) {
+      found = el.getAttribute('data-nav') ?? tone(getComputedStyle(el).backgroundColor)
+      el = el.parentElement
+    }
+    logo.dataset.on = found ?? 'light'
+    const hero = document.getElementById('hero')
+    logo.toggleAttribute('data-hide', !!hero && hero.getBoundingClientRect().bottom > innerHeight * 0.4)
+  }
+
+  let queued = false
+  const queue = () => {
+    if (queued) return
+    queued = true
+    requestAnimationFrame(() => ((queued = false), update()))
+  }
+  addEventListener('scroll', queue, { passive: true })
+  addEventListener('resize', queue)
+  addEventListener('load', queue)
+  document.addEventListener('astro:page-load', queue)
+  queue()
+</script>

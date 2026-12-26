@@ -1,0 +1,119 @@
+---
+// Efek hover "staggered text roll" untuk semua tombol berteks di seluruh halaman.
+// Label asli tetap satu-satunya teks yang dibaca screen reader; lapisan glitch
+// animasinya memakai span aria-hidden sehingga nama aksesibel tidak berubah.
+---
+<script>
+  const TARGETS = 'a.btn-l, a.ab-cta, a.sv-alt, a.btn, button.btn, button.hx-lock'
+  let mo: MutationObserver | undefined
+
+  function wrap(el: HTMLElement) {
+    // Jangan ganggu tombol yang punya elemen lain (mis. ikon SVG).
+    if ([...el.children].some((c) => !c.classList.contains('bh-label'))) return false
+    const text = el.textContent?.trim()
+    if (!text) return false
+    const label = document.createElement('span')
+    label.className = 'bh-label'
+    const real = document.createElement('span')
+    real.className = 'bh-sr'
+    real.textContent = text
+    const roll = document.createElement('span')
+    roll.className = 'bh-roll'
+    roll.setAttribute('aria-hidden', 'true')
+    const chars = Array.from(text.replace(/\s+/g, ' '))
+    // Total jeda dibatasi supaya label panjang tidak terasa lambat.
+    const step = Math.min(20, 240 / chars.length)
+    chars.forEach((ch, i) => {
+      const span = document.createElement('span')
+      span.className = 'bh-char'
+      span.dataset.ch = ch
+      span.style.transitionDelay = `${Math.round(i * step)}ms`
+      roll.append(span)
+    })
+    label.append(real, roll)
+    el.replaceChildren(label)
+    return true
+  }
+
+  function initButtonHover() {
+    mo?.disconnect()
+    mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        const el = m.target as HTMLElement
+        if (!el.dataset?.bh) continue
+        if (!el.querySelector(':scope > .bh-label')) wrap(el)
+      }
+    })
+
+    for (const el of document.querySelectorAll<HTMLElement>(TARGETS)) {
+      if (!el.dataset.bh) {
+        if (!wrap(el)) continue
+        el.dataset.bh = '1'
+      }
+      mo.observe(el, { childList: true })
+    }
+  }
+
+  initButtonHover()
+  document.addEventListener('astro:page-load', initButtonHover)
+  document.addEventListener('astro:before-swap', () => mo?.disconnect())
+</script>
+
+<style is:global>
+  [data-bh] .bh-label {
+    position: relative;
+    display: inline-block;
+  }
+
+  [data-bh] .bh-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-bh] .bh-roll {
+    display: inline-block;
+    line-height: 1.2;
+    white-space: nowrap;
+    clip-path: inset(0 -0.15em);
+  }
+
+  [data-bh] .bh-char {
+    position: relative;
+    display: inline-block;
+    white-space: pre;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  [data-bh] .bh-char::before,
+  [data-bh] .bh-char::after {
+    content: attr(data-ch);
+  }
+
+  /* Salinan huruf yang menunggu di bawah */
+  [data-bh] .bh-char::after {
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+
+  @media (hover: hover) {
+    [data-bh]:hover .bh-char {
+      transform: translateY(-100%);
+    }
+  }
+
+  [data-bh]:focus-visible .bh-char {
+    transform: translateY(-100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-bh] .bh-char {
+      transition: none;
+      transform: none !important;
+    }
+  }
+</style>

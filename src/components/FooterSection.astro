@@ -1,0 +1,50 @@
+---
+import TopoPattern from './TopoPattern.astro'
+// socials = [{ label, href }] dari data footer lama
+const { socials = [] } = Astro.props
+const pages = [['Home', '/'], ['Blogs', '/blogs'], ['Journals', '/journals'], ['Projects', '/projects'], ['Tools', '/tools']]
+---
+<footer class="ft" data-nav="dark">
+  <div class="ft-panel">
+    <TopoPattern tone="dark" />
+    <p class="ft-word">DOCRAYY</p>
+    <div class="ft-cols">
+      <nav aria-label="Pages"><h2>Pages</h2>{pages.map(([l, h]) => <a href={h}><span>{l}</span></a>)}</nav>
+      <div><h2>Follow me</h2>{socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer"><span>{s.label}</span></a>)}</div>
+    </div>
+    <p class="ft-copy">© {new Date().getFullYear()} Rayyan Kheisar Syaifullah. All Rights Reserved.</p>
+  </div>
+</footer>
+<style>
+  .ft { overflow: hidden; background: #d2ff00; padding: .6rem .6rem 0; }
+  .ft-panel { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: 4rem 1rem 1.5rem; border-radius: 1.5rem 1.5rem 0 0; background: #282c20; color: #f4f4ed; text-align: center; }
+  .ft-word { margin: 1rem 0; font: 700 clamp(3.5rem, 17vw, 17rem)/.9 'Space Grotesk', Arial, sans-serif; }
+  .ft-cols { display: flex; justify-content: space-around; width: 100%; max-width: 60rem; margin: auto 0; }
+  .ft h2 { font: 700 .7rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; opacity: .6; }
+  .ft a { display: block; width: max-content; margin: .2rem auto; color: inherit; font: 700 1.3rem/1.2 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
+  .ft a span { display: inline-block; padding: 0 .2em; background: linear-gradient(#d2ff00, #d2ff00) no-repeat left / 0% 100%; transition: background-size .3s, color .3s; }
+  .ft a:hover span, .ft a:focus-visible span { background-size: 100% 100%; color: #282c20; }
+  .ft-copy { margin: 2rem 0 0; font-size: .75rem; }
+  @media (max-width: 767px) { .ft-panel { padding-bottom: 6rem; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.ft:not([data-ready])')
+    if (!root) return
+    root.dataset.ready = '1'
+    const q = gsap.utils.selector(root)
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(q('.ft-panel'), { yPercent: 35, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: true } })
+      gsap.from(q('.ft-word'), { yPercent: 80, ease: 'none', scrollTrigger: { trigger: root, start: 'top 70%', end: 'bottom bottom', scrub: true } })
+    })
+    document.addEventListener('astro:before-swap', () => mm.revert(), { once: true })
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>

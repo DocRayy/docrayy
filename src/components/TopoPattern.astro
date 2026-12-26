@@ -1,0 +1,79 @@
+---
+// Pattern kontur untuk section. Taruh sebagai anak pertama section yang `position: relative; isolation: isolate`.
+const { tone = 'light' } = Astro.props
+---
+<canvas class="topo" data-tone={tone} aria-hidden="true"></canvas>
+
+<style>
+  .topo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+</style>
+
+<script>
+  // hanya bagian yang terlihat yang digambar, jadi bisa setiap frame (halus)
+  function draw(c: HTMLCanvasElement, s: number) {
+    const l = c.getContext('2d')!, w = c.width, g = 22
+    const top = c.getBoundingClientRect().top
+    const y0 = Math.max(0, Math.floor((-top - 100) / g) * g)
+    const y1 = Math.min(c.height, Math.ceil((innerHeight - top + 100) / g) * g)
+    if (y1 <= y0) return
+    const cols = Math.ceil(w / g) + 1, rows = Math.ceil((y1 - y0) / g) + 1
+    const f = new Float32Array(cols * rows)
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const x = i * g, y = y0 + j * g
+        f[j * cols + i] = Math.sin(x * 0.006 + s) + Math.sin(y * 0.008 - s * 0.7) +
+          Math.sin((x + y) * 0.004 + s * 0.5) + Math.sin(Math.hypot(x - 500, y - 300) * 0.01 - s)
+      }
+    l.clearRect(0, y0, w, (rows - 1) * g)
+    l.strokeStyle = c.dataset.tone === 'dark' ? 'rgba(244,244,237,.09)' : 'rgba(40,44,32,.12)'
+    l.beginPath()
+    for (let j = 0; j < rows - 1; j++)
+      for (let i = 0; i < cols - 1; i++) {
+        const x = i * g, y = y0 + j * g
+        const v = [f[j * cols + i], f[j * cols + i + 1], f[(j + 1) * cols + i + 1], f[(j + 1) * cols + i]]
+        const p = [[x, y], [x + g, y], [x + g, y + g], [x, y + g]]
+        for (const level of [-2, -1, 0, 1, 2]) {
+          const cut: number[][] = []
+          for (let a = 0; a < 4; a++) {
+            const b = (a + 1) % 4
+            if (v[a] > level !== v[b] > level) {
+              const k = (level - v[a]) / (v[b] - v[a])
+              cut.push([p[a][0] + (p[b][0] - p[a][0]) * k, p[a][1] + (p[b][1] - p[a][1]) * k])
+            }
+          }
+          for (let a = 0; a + 1 < cut.length; a += 2) {
+            l.moveTo(cut[a][0], cut[a][1])
+            l.lineTo(cut[a + 1][0], cut[a + 1][1])
+          }
+        }
+      }
+    l.stroke()
+  }
+
+  function init() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.querySelectorAll<HTMLCanvasElement>('.topo:not([data-ready])').forEach((c) => {
+      c.dataset.ready = '1'
+      let visible = false, last = 0
+      const topRef = c.getBoundingClientRect().top // simpan referensi awal
+      const loop = (time: number) => {
+        if (!visible || !c.isConnected) return
+        draw(c, (last = time) / 6000)
+        requestAnimationFrame(loop)
+      }
+      new ResizeObserver(() => {
+        c.width = c.clientWidth
+        c.height = c.clientHeight
+        // perbarui referensi hanya saat ukuran berubah
+        draw(c, last / 6000)
+      }).observe(c)
+      new IntersectionObserver(([e]) => {
+        const was = visible
+        visible = e.isIntersecting
+        if (visible && !was && !still) requestAnimationFrame(loop)
+      }).observe(c)
+    })
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>

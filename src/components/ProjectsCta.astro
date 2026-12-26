@@ -1,0 +1,13 @@
+---
+const { href = '/projects' } = Astro.props
+---
+<div class="pc">
+  <p>See more of what<br />I've built</p>
+  <a class="btn-l" href={href}>Browse All Projects</a>
+</div>
+<style>
+  .pc { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 0rem 1rem 10rem; background: #111; color: #f4f4ed; text-align: center; border-radius: 0 0 50% 50% / 0 0 3rem 3rem; }
+  .pc p { margin: 0; font: 400 clamp(1.8rem, 3vw, 2.6rem)/1.05 'Instrument Serif', Georgia, serif; }
+  .btn-l { display: inline-block; padding: .85rem 1.1rem; border-radius: .4rem; background: #d2ff00; color: #282c20; font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
+</style>
+
