@@ -1,26 +1,28 @@
 ---
-// Google Analytics (GA4) — only active in production
-const MEASUREMENT_ID = 'G-N0ZVD6YN6R'
+// Google Analytics (GA4) — only active in production.
+// Measurement ID lives here only; docs/tasks/11-analytics.md is the source.
+const MEASUREMENT_ID = 'G-5EEXQB6V4J'
+
+// Plain inline tag: no external request before `load`, so LCP is untouched.
+const gaTag = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${MEASUREMENT_ID}');
+(function () {
+  var loaded = false;
+  function loadGtag() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}';
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') loadGtag();
+  else window.addEventListener('load', loadGtag, { once: true });
+})();
+`
 ---
 
-{import.meta.env.PROD && (
-  <>
-    {/* dataLayer for GA4 */}
-    <script is:inline>
-      window.dataLayer = window.dataLayer || []
-      function gtag() { window.dataLayer.push(arguments) }
-      gtag('js', new Date())
-      gtag('config', 'G-N0ZVD6YN6R', { page_path: window.location.pathname })
-    </script>
-    
-    {/* Load gtag.js after window load to not block LCP */}
-    <script is:inline>
-      window.addEventListener('load', function() {
-        var script = document.createElement('script')
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-N0ZVD6YN6R'
-        script.async = true
-        document.head.appendChild(script)
-      })
-    </script>
-  </>
-)}
+{import.meta.env.PROD && <script is:inline set:html={gaTag} />}

@@ -1,8 +1,8 @@
 # 11: Google Analytics (GA4)
 
-**Measurement ID:** `G-N0ZVD6YN6R`  <- diisi Rayyan. Hanya di sini tempatnya.
+**Measurement ID:** `G-5EEXQB6V4J`  <- diisi Rayyan. Hanya di sini tempatnya.
 
-Kalau ID di atas masih `G-N0ZVD6YN6R`, berhenti dan minta ID-nya. Jangan mengarang ID.
+Kalau ID di atas masih `G-5EEXQB6V4J`, berhenti dan minta ID-nya. Jangan mengarang ID.
 
 ## Langkah
 - Cek dulu apakah repo sudah punya gtag atau GTM. Jangan sampai terpasang dua kali.

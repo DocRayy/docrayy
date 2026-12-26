@@ -15,5 +15,5 @@ Kerjakan berurutan, satu per sesi.
 | 08-contact.md | Let's talk | [x] |
 | 09-projects-pages.md | /projects dan detail project | [x] |
 | 10-halaman-lain.md | /blogs, /journals, /tools | [x] |
-| 11-analytics.md | Google Analytics (GA4) | [ ] |
+| 11-analytics.md | Google Analytics (GA4) | [x] |
 | 12-qa.md | QA akhir | [ ] |
