@@ -55,6 +55,7 @@ const { tone = 'light' } = Astro.props
     document.querySelectorAll<HTMLCanvasElement>('.topo:not([data-ready])').forEach((c) => {
       c.dataset.ready = '1'
       let visible = false, last = 0
+      const topRef = c.getBoundingClientRect().top // simpan referensi awal
       const loop = (time: number) => {
         if (!visible || !c.isConnected) return
         draw(c, (last = time) / 6000)
@@ -63,6 +64,7 @@ const { tone = 'light' } = Astro.props
       new ResizeObserver(() => {
         c.width = c.clientWidth
         c.height = c.clientHeight
+        // perbarui referensi hanya saat ukuran berubah
         draw(c, last / 6000)
       }).observe(c)
       new IntersectionObserver(([e]) => {

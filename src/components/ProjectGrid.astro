@@ -16,7 +16,7 @@ const thumb = (src: string) => src.replace(/\.webp$/, '-800.webp')
         <div class="pg-media">
           <img class="pg-cover" src={thumb(p.cover)} alt={p.name} loading="lazy" decoding="async" width="800" height="450" />
           <div class="pg-photos" aria-hidden="true">
-            {(p.photos ?? []).map((src, i) => <img data-src={thumb(src)} alt="" class={i === 0 ? 'on' : ''} loading="lazy" decoding="async" />)}
+            {(p.photos ?? []).map((src, i) => <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src={thumb(src)} alt="" class={i === 0 ? 'on' : ''} loading="lazy" decoding="async" />)}
           </div>
         </div>
         <svg class="pg-frame" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
@@ -67,7 +67,10 @@ const thumb = (src: string) => src.replace(/\.webp$/, '-800.webp')
         if (!imgs.length) return
         let timer = 0, i = 0
         const load = (img: HTMLImageElement) => {
-          if (!img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src // foto baru diunduh saat dibutuhkan
+          if (img.dataset.src) {
+            img.src = img.dataset.src
+            img.removeAttribute('data-src')
+          }
         }
         const start = () => {
           load(imgs[i])
