@@ -1,8 +1,9 @@
 {
   "src/components/AboutSection.astro": "928d132542bac09495e4293474273a1cd4ed2dad996ad4705abe3cf4308dd312",
-  "src/components/ProjectsHomeSection.astro": "466928fd13446ce10127e1d6a3fdd2f042429863c7b8041c1e02fa66863e73e5",
   "src/components/ServicesSection.astro": "c003bc9aa412ec9911fc752b79559b630119a57911d36da9a4c0f4ea16e656cf",
   "src/components/JourneySection.astro": "cd338301b48ae6a282f8aee2d0cbf558869bfaaceb941acdfa4afbfa6fcd3677",
   "src/components/HeroInteractive.astro": "edf756261c8f6fd5b3cd1c9986dc960274b33bdb47ac078fc3485b732d3bb017",
-  "src/components/HeroTransition.astro": "f06e92089e103dd8c20dd44d017f2e04a9e8e907abac9a2d7719c9d00551941f"
+  "src/components/HeroTransition.astro": "f06e92089e103dd8c20dd44d017f2e04a9e8e907abac9a2d7719c9d00551941f",
+  "src/components/ProjectsHomeSection.astro": "90ade7505df8bac0f7e0cf34a03a893cd3830c1d45feabcdc733c2608ffe7dd2",
+  "src/components/ProjectsCta.astro": "77c8cba1422ed31dc8dc5af6d16604a74b72cbba50fdd2d6f9814c665f1d47a2"
 }
