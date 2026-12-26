@@ -9,6 +9,7 @@ import ProjectsCta from '../components/ProjectsCta.astro'
 import JourneySection from '../components/JourneySection.astro'
 import TopoPattern from '../components/TopoPattern.astro'
 import ServicesSection from '../components/ServicesSection.astro'
+import ContactSection from '../components/ContactSection.astro'
 import siluet from '../../public/images/siluet.jpg'
 import ProjectCard from '../components/ProjectCard.astro'
 import AccordionItem from '../components/AccordionItem.astro'
@@ -174,6 +175,9 @@ const schema = {
       <!-- ===== HIRE ME ===== -->
       <ServicesSection {...{ services, steps, waHref, mailHref, schema }} />
     </div>
+
+    <!-- ===== CONTACT ===== -->
+    <ContactSection {...{ waHref, mailHref, email: EMAIL, cvHref: '/cv/CV_RayyanKheisar_EN.pdf' }} />
 
     <script>
       import type Lenis from 'lenis'

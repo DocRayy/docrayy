@@ -6,6 +6,7 @@ import Footer from '../components/footer.astro'
 import Analytics from '../components/Analytics.astro'
 import NavLogoTheme from '../components/NavLogoTheme.astro'
 import MenuOverlay from '../components/MenuOverlay.astro'
+import ButtonHover from '../components/ButtonHover.astro'
 
 interface Props {
   title?: string
@@ -138,6 +139,7 @@ const absoluteImage = image.startsWith('http') ? image : `${siteUrl}${image}`
       <slot />
     </main>
     <Footer />
+    <ButtonHover />
     <Analytics />
     <script>
       import { initMotion } from '../scripts/motion'

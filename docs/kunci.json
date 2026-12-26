@@ -5,5 +5,7 @@
   "src/components/HeroInteractive.astro": "edf756261c8f6fd5b3cd1c9986dc960274b33bdb47ac078fc3485b732d3bb017",
   "src/components/HeroTransition.astro": "f06e92089e103dd8c20dd44d017f2e04a9e8e907abac9a2d7719c9d00551941f",
   "src/components/ProjectsHomeSection.astro": "90ade7505df8bac0f7e0cf34a03a893cd3830c1d45feabcdc733c2608ffe7dd2",
-  "src/components/ProjectsCta.astro": "77c8cba1422ed31dc8dc5af6d16604a74b72cbba50fdd2d6f9814c665f1d47a2"
+  "src/components/ProjectsCta.astro": "77c8cba1422ed31dc8dc5af6d16604a74b72cbba50fdd2d6f9814c665f1d47a2",
+  "src/components/ContactSection.astro": "54eacd6710ffa19f764b2d57ff0beaba9229266dbf5d0b9f4c7d8a19453ed921",
+  "src/components/ButtonHover.astro": "6bac9350f85ddf3a4c30301d21306d0b315cbe470853be791372957f67f5f389"
 }
