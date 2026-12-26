@@ -1,56 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import ComingSoon from '../components/ComingSoon.astro'
 ---
 
 <Layout
   title="Blogs - Rayyan Kheisar Syaifullah"
   description="Thoughts, tutorials, and insights on web development — coming soon."
 >
-  <main class="relative min-h-screen bg-[#F4F4ED] text-[#282C20] overflow-hidden">
-    {/* Background contour lines with parallax */}
-    <div class="absolute inset-0 pointer-events-none opacity-20" aria-hidden="true">
-      <div class="parallax-layer" data-speed="0.05">
-        <svg class="w-full h-full" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,150 Q360,100 720,150 T1440,150" stroke="#282C20" stroke-width="0.8" fill="none"/>
-          <path d="M0,300 Q480,200 960,300 T1440,300" stroke="#282C20" stroke-width="0.8" fill="none"/>
-          <path d="M0,450 Q400,350 800,450 T1440,450" stroke="#282C20" stroke-width="0.8" fill="none"/>
-          <path d="M0,600 Q520,500 1040,600 T1440,600" stroke="#282C20" stroke-width="0.8" fill="none"/>
-          <path d="M0,750 Q440,650 880,750 T1440,750" stroke="#282C20" stroke-width="0.8" fill="none"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="relative z-10 container mx-auto px-6 sm:px-10 lg:px-20 pt-32 sm:pt-40 pb-24 flex flex-col items-center justify-center min-h-screen">
-      {/* Giant heading */}
-      <h1 class="font-display text-6xl sm:text-8xl md:text-9xl font-bold uppercase text-center leading-none mb-8 tracking-tight">
-        Blogs
-      </h1>
-      
-      {/* Coming soon text */}
-      <p class="text-2xl sm:text-3xl md:text-4xl text-[#282C20]/60 text-center font-medium uppercase tracking-wider">
-        Soon Will Be Added
-      </p>
-
-      {/* Decorative accent */}
-      <div class="mt-12 w-24 h-1 bg-[#D2FF00]"></div>
-    </div>
-
-    <script>
-      const layers = document.querySelectorAll<HTMLElement>('.parallax-layer')
-      
-      const handleScroll = () => {
-        const scrollY = window.scrollY
-        layers.forEach((layer) => {
-          const speed = parseFloat(layer.dataset.speed || '0.05')
-          layer.style.transform = `translateY(${scrollY * speed}px)`
-        })
-      }
-
-      const mediaQuery = window.matchMedia('(prefers-reduced-motion: no-preference)')
-      if (mediaQuery.matches) {
-        window.addEventListener('scroll', handleScroll, { passive: true })
-        handleScroll()
-      }
-    </script>
-  </main>
+  <ComingSoon title="Blogs" />
 </Layout>

@@ -1,0 +1,193 @@
+---
+import TopoPattern from './TopoPattern.astro'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+const isLong = title.length >= 7
+---
+
+<section class="cs" data-cs>
+  <TopoPattern tone="light" />
+
+  <div class="cs-stage">
+    <h1 class:list={['cs-title', { 'is-long': isLong }]}>{title}</h1>
+
+    <div class="cs-foot">
+      <p class="cs-soon">Soon Will Be <em>Added</em></p>
+      <svg class="cs-scribble" viewBox="0 0 220 36" fill="none" aria-hidden="true">
+        <path d="M4 26C42 8 82 32 120 16C150 4 182 26 216 10" pathLength="1" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 100svh;
+    overflow: clip;
+    background: #f4f4ed;
+    color: #282c20;
+    padding: clamp(7.5rem, 16vh, 10.5rem) clamp(1.25rem, 4.5vw, 5rem) clamp(3rem, 8vh, 5rem);
+  }
+
+  .cs-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2.5rem, 8vh, 6rem);
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .cs-title {
+    position: relative;
+    align-self: flex-start;
+    margin: 0;
+    font: 700 clamp(4.5rem, 24vw, 24rem) / 0.78 'Space Grotesk', Arial, sans-serif;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .cs-title.is-long {
+    font-size: clamp(3rem, 16vw, 15rem);
+  }
+
+  .cs-title::after {
+    content: '';
+    display: inline-block;
+    width: 0.14em;
+    height: 0.14em;
+    margin-left: 0.02em;
+    border-radius: 50%;
+    background: #d2ff00;
+    box-shadow: 0 0 0 0.012em #282c20;
+  }
+
+  .cs-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    align-self: stretch;
+  }
+
+  .cs-soon {
+    margin: 0;
+    max-width: 11ch;
+    font: 700 clamp(2.6rem, 8.6vw, 8.6rem) / 0.85 'Space Grotesk', Arial, sans-serif;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .cs-soon em {
+    display: inline-block;
+    font: 400 italic 1.08em / 0.8 'Instrument Serif', Georgia, serif;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+
+  .cs-scribble {
+    width: clamp(7rem, 15vw, 14rem);
+    height: auto;
+    overflow: visible;
+  }
+
+  .cs-scribble path {
+    stroke: #b3dd00;
+    stroke-width: 5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (max-width: 1023px) {
+    .cs-foot {
+      align-items: flex-start;
+    }
+
+    .cs-soon {
+      max-width: 9ch;
+      font-size: clamp(2.4rem, 11vw, 5rem);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cs {
+      padding-top: 7rem;
+    }
+
+    .cs-title {
+      font-size: clamp(4rem, 23vw, 7rem);
+    }
+
+    .cs-title.is-long {
+      font-size: clamp(3rem, 16vw, 5rem);
+    }
+
+    .cs-soon {
+      font-size: clamp(2.4rem, 12vw, 3.4rem);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.cs:not([data-ready])')
+    if (!root) return
+    root.dataset.ready = '1'
+    const q = gsap.utils.selector(root)
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const path = root.querySelector<SVGPathElement>('.cs-scribble path')
+      if (path) {
+        gsap.fromTo(
+          path,
+          { strokeDasharray: '1', strokeDashoffset: '1' },
+          {
+            strokeDashoffset: '0',
+            ease: 'none',
+            scrollTrigger: { trigger: root, start: 'top 75%', end: 'bottom 45%', scrub: true },
+          },
+        )
+      }
+
+      gsap.fromTo(
+        q('.cs-title'),
+        { yPercent: 0 },
+        {
+          yPercent: -12,
+          ease: 'none',
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
+        },
+      )
+
+      gsap.fromTo(
+        q('.cs-soon'),
+        { y: 24 },
+        {
+          y: -28,
+          ease: 'none',
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
+        },
+      )
+    })
+
+    document.addEventListener('astro:before-swap', () => mm.revert(), { once: true })
+  }
+
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>

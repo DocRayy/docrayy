@@ -14,6 +14,6 @@ Kerjakan berurutan, satu per sesi.
 | 07-services.md | Services dan proses kerja | [x] |
 | 08-contact.md | Let's talk | [x] |
 | 09-projects-pages.md | /projects dan detail project | [x] |
-| 10-halaman-lain.md | /blogs, /journals, /tools | [ ] |
+| 10-halaman-lain.md | /blogs, /journals, /tools | [x] |
 | 11-analytics.md | Google Analytics (GA4) | [ ] |
 | 12-qa.md | QA akhir | [ ] |
