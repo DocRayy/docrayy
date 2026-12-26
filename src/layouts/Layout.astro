@@ -8,6 +8,7 @@ import NavLogoTheme from '../components/NavLogoTheme.astro'
 import MenuOverlay from '../components/MenuOverlay.astro'
 import ButtonHover from '../components/ButtonHover.astro'
 import ProjectTransition from '../components/ProjectTransition.astro'
+import IntroLoader from '../components/IntroLoader.astro'
 
 interface Props {
   title?: string
@@ -117,6 +118,7 @@ const socials = [
     <Analytics />
   </head>
   <body class="min-h-screen bg-background-secondary">
+    <IntroLoader />
     <div
       class="scroll-progress pointer-events-none fixed top-0 left-0 z-9998 h-0.75 w-full origin-left scale-x-0 bg-accent will-change-transform"
       aria-hidden="true"

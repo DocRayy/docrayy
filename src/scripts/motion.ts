@@ -56,13 +56,16 @@ export function initMotion() {
     window.dispatchEvent(new CustomEvent('smooth-scroll:ready'))
   }
 
-  const preloader = document.getElementById('preloader')
-  if (preloader) {
+  if (document.documentElement.classList.contains('intro')) {
     lenis.stop()
-    window.addEventListener('preloader:done', () => {
-      lenis.start()
-      markReady()
-    }, { once: true })
+    window.addEventListener(
+      'smooth-scroll:ready',
+      () => {
+        lenis.start()
+        document.documentElement.dataset.smoothReady = 'true'
+      },
+      { once: true },
+    )
   } else {
     markReady()
   }

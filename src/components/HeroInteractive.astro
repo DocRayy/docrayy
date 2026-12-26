@@ -60,7 +60,8 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
     const img = new Image()
     img.src = top.dataset.src!
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let trail: { x: number; y: number; life: number }[] = []
+    let trail: { x: number; y: number; life: number; s: number }[] = []
+    let autoStart = 0, lastFrame = 0
     const mouse = { x: -999, y: -999 }
     let lastUser = -9999
     let locked = false, visible = true, frame = 0, id = 0
@@ -103,7 +104,7 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
       c.beginPath()
       for (const p of trail) {
         for (let a = 0; a < 6.3; a += 0.3) {
-          const r = size * p.life * (1 + 0.22 * Math.sin(a * 3 + time / 260 + p.x / 90))
+          const r = size * p.life * p.s * (1 + 0.22 * Math.sin(a * 3 + time / 260 + p.x / 90))
           const x = p.x - ox + Math.cos(a) * r, y = p.y - oy + Math.sin(a) * r
           if (a === 0) c.moveTo(x, y)
           else c.lineTo(x, y)
@@ -130,7 +131,10 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
       if (!hero!.isConnected) return
       id = requestAnimationFrame(loop)
       if (!visible) return
-      if (!still && time - lastUser > 1800) autoSlide(time)
+      // jam sapuan dimulai dari nol setiap kali kursor diam atau hero baru terlihat lagi
+      if (time - lastUser <= 1800 || time - lastFrame > 200) autoStart = time + 600
+      lastFrame = time
+      if (!still && time - lastUser > 1800 && time >= autoStart) autoSlide(time - autoStart)
       paint(time)
       if (!still && frame++ % 2 === 0) {
         contours(time / 6000)
@@ -148,12 +152,12 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
     }
 
     // tambah titik, isi celahnya supaya jejak tetap menyambung saat bergerak cepat
-    function push(x: number, y: number) {
+    function push(x: number, y: number, s = 1) {
       const last = trail[trail.length - 1]
       const steps = last ? Math.min(6, Math.ceil(Math.hypot(x - last.x, y - last.y) / 25)) : 1
       for (let i = 1; i <= steps; i++) {
         const k = i / steps
-        trail.push(last ? { x: last.x + (x - last.x) * k, y: last.y + (y - last.y) * k, life: 1 } : { x, y, life: 1 })
+        trail.push(last ? { x: last.x + (x - last.x) * k, y: last.y + (y - last.y) * k, life: 1, s: last.s + (s - last.s) * k } : { x, y, life: 1, s })
       }
       if (trail.length > 90) trail.splice(0, trail.length - 90)
       mouse.x = x
@@ -163,16 +167,16 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
     // sapuan otomatis saat kursor diam: bergantian kiri/kanan, lalu jeda
     function autoSlide(time: number) {
       const n = Math.floor(time / 3600)
-      const u = (time % 3600) / 2300
+      const u = (time % 3600) / 2500
       if (u > 1) {
         mouse.x = mouse.y = -999
         return
       }
       const w = lines.width, h = lines.height
       const ease = u * u * (3 - 2 * u)
-      const x = w * (0.5 + (n % 2 ? -1 : 1) * (ease - 0.5) * 0.9)
+      const x = w * (0.5 + (n % 2 ? -1 : 1) * (ease - 0.5) * 1.4) // mulai dan berakhir di luar layar
       const y = h * (0.38 + 0.28 * ((n * 0.37) % 1)) + Math.sin(u * 7 + n) * h * 0.1
-      push(x, y)
+      push(x, y, Math.min(1, 0.08 + u / 0.45)) // dari kecil lalu membesar
     }
 
     function move(e: PointerEvent) {
