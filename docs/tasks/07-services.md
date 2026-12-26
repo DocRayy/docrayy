@@ -1,9 +1,9 @@
-# 07: Services dan proses
-Gerak dan pattern wajib mengikuti `docs/references/motion-spec.md` (menang atas uraian di bawah).
-Desain dari nol. Isi dan urutan tetap, layout lama dibuang.
+# 07 + 08 + footer: sisa section home
 
-- 3 layanan sebagai panel besar yang bertumpuk (sticky) saat scroll.
-- 4 langkah: angka raksasa, satu langkah per fase scroll, **judul dan deskripsi** keduanya terlihat.
-- Link WhatsApp dan mailto tidak berubah.
+Komponen sudah disediakan, **pakai, jangan tulis ulang**: `ServicesSection`, `ProjectsCta`, `ContactSection`, `FooterSection`.
+Kerjakan satu per satu, tiap bagian menunggu approve.
 
-Bandingkan dengan gambar `docs/references/lando/07-services.png`. Kirim screenshot 1440px dan 390px, lalu tunggu approve.
+1. **Services:** ganti blok `#hire-me` di `index.astro` (beserta script dan style miliknya) dengan `<ServicesSection {...{ services, steps, waHref, mailHref, schema }} />`. JSON-LD harus tetap ada di HTML hasil build.
+2. **ProjectsCta:** taruh setelah grid project, gantikan link browse lama. Jangan ubah grid.
+3. **Contact:** cari blok "Ready for changes?" (layout atau komponen), ganti dengan `<ContactSection />` berisi email, WhatsApp, dan CV yang ada.
+4. **Footer:** ganti footer lama di layout dengan `<FooterSection socials={...} />`. Tidak boleh ada footer atau copyright ganda.

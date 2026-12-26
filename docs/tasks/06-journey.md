@@ -1,9 +1,10 @@
-# 06: My Journey So Far
-Gerak dan pattern wajib mengikuti `docs/references/motion-spec.md` (menang atas uraian di bawah).
-Desain dari nol. Isi dan urutan tetap, layout lama dibuang.
+# 06: Journey + transisi hero ke About
 
-- Gaya On Track / Off Track: dua blok besar EDUCATION dan EXPERIENCE dengan judul raksasa bertumpuk.
-- Foto siluet jadi elemen parallax besar, bukan kolom kiri. Accordion lama dibuang, semua deskripsi terlihat.
-- Scroll kustom lama di `index.astro` (`data-journey-pin`) dihapus, ganti ScrollTrigger.
+Komponen sudah disediakan: `HeroTransition.astro` dan `JourneySection.astro`. **Pakai, jangan tulis ulang.**
 
-Bandingkan dengan gambar `docs/references/lando/06-on-off-track.png`. Kirim screenshot 1440px dan 390px, lalu tunggu approve.
+1. Di `index.astro`, bungkus hero: `<HeroTransition><HeroInteractive /></HeroTransition>`. File hero tidak diubah. Hapus transisi hero lama jika ada.
+2. Ganti hanya blok Journey lama (termasuk script `data-journey-pin`) dengan `<JourneySection education={education} experiences={experiences} />`.
+3. About, menu, dan Projects terkunci. Jangan disentuh.
+
+Terima: urutan gerak hero → kartu mengecil → teks berjalan → tanda tangan → About. Tidak ada jarak kosong atau scrollbar horizontal.
+Kirim screenshot beberapa progres scroll (1366px dan 390px), lalu tunggu approve.

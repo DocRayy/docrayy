@@ -10,8 +10,8 @@ Kerjakan berurutan, satu per sesi.
 | 03-hero.md | Hero | [x] |
 | 04-about.md | About Me | [x] |
 | 05-projects-home.md | Preview project di home | [ ] |
-| 06-journey.md | Education dan Experience | [ ] |
-| 07-services.md | Services dan proses kerja | [ ] |
+| 06-journey.md | Education dan Experience | [x] |
+| 07-services.md | Services dan proses kerja | [x] |
 | 08-contact.md | Let's talk | [ ] |
 | 09-projects-pages.md | /projects dan detail project | [ ] |
 | 10-halaman-lain.md | /blogs, /journals, /tools | [ ] |
