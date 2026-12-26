@@ -5,7 +5,7 @@ const { projects = [] } = Astro.props
 ---
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <clipPath id="pg-shape" clipPathUnits="objectBoundingBox">
-    <path d="M.035 0H.965Q1 0 1 .03V.86Q1 .89 .965 .89H.68C.6 .89 .58 1 .5 1H.035Q0 1 0 .97V.03Q0 0 .035 0Z" />
+    <path d="M.035 0H.965Q1 0 1 .025V.83Q1 .855 .965 .855H.54C.46 .855 .44 1 .36 1H.035Q0 1 0 .975V.025Q0 0 .035 0Z" />
   </clipPath>
 </svg>
 <ul class="pg">
@@ -19,32 +19,36 @@ const { projects = [] } = Astro.props
           </div>
         </div>
         <svg class="pg-frame" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M.035 0H.965Q1 0 1 .03V.86Q1 .89 .965 .89H.68C.6 .89 .58 1 .5 1H.035Q0 1 0 .97V.03Q0 0 .035 0Z" vector-effect="non-scaling-stroke" />
+          <path d="M.035 0H.965Q1 0 1 .025V.83Q1 .855 .965 .855H.54C.46 .855 .44 1 .36 1H.035Q0 1 0 .975V.025Q0 0 .035 0Z" vector-effect="non-scaling-stroke" />
         </svg>
-        <p class="pg-label"><span>{p.name}</span> <b>{p.label}</b></p>
+        <div class="pg-info">
+          <h3 class="pg-name">{p.name}</h3>
+          <p class="pg-label">{p.label}</p>
+        </div>
       </a>
     </li>
   ))}
 </ul>
 
 <style>
-  .pg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 5rem 1rem; list-style: none; }
+  .pg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 1.5rem 1rem calc(11vw + 1.5rem); list-style: none; }
+  .pg-item:nth-child(even) { position: relative; top: 11vw; } /* kolom genap turun */
   .pg-card { display: block; position: relative; aspect-ratio: 5 / 6; color: #f4f4ed; text-decoration: none; }
   .pg-media { position: absolute; inset: 0; clip-path: url(#pg-shape); background: #111; }
-  .pg-cover { position: absolute; left: 8%; top: 10%; width: 84%; height: 68%; object-fit: contain; }
+  .pg-cover { position: absolute; left: 6%; top: 8%; width: 88%; height: 68%; object-fit: contain; }
   .pg-photos { position: absolute; inset: 0; clip-path: ellipse(90% 0% at 50% 0%); transition: clip-path .6s cubic-bezier(.65, 0, .35, 1); }
   .pg-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
   .pg-photos img.on { opacity: 1; }
   .pg-card.live .pg-photos, .pg-card:focus-visible .pg-photos { clip-path: ellipse(160% 150% at 50% 0%); }
   .pg-frame { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #f4f4ed40; stroke-width: 1.5px; overflow: visible; transition: stroke .3s; }
   .pg-card.live .pg-frame, .pg-card:focus-visible .pg-frame { stroke: #d2ff00; }
-  .pg-label { position: absolute; right: 0; bottom: 0; width: 42%; height: 9%; margin: 0; display: flex; gap: .5rem; justify-content: flex-end; align-items: center; white-space: nowrap; font: 700 .8rem 'Space Grotesk', Arial, sans-serif; }
-  .pg-label span { overflow: hidden; text-overflow: ellipsis; }
-  .pg-label b { color: #d2ff00; }
+  .pg-info { position: absolute; right: 0; bottom: 0; width: 57%; min-height: 13%; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; font: 700 .8rem/1.2 'Space Grotesk', Arial, sans-serif; }
+  .pg-name { margin: 0; font: inherit; color: #f4f4ed; overflow-wrap: anywhere; }
+  .pg-label { margin: 0; color: #d2ff00; }
   @media (max-width: 1023px) {
-    .pg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding: 4rem .75rem; }
-    .pg-label { font-size: .65rem; width: 46%; }
-    .pg-label b { display: none; }
+    .pg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; padding: 1rem .6rem calc(16vw + 1rem); }
+    .pg-item:nth-child(even) { top: 16vw; }
+    .pg-info { font-size: .6rem; }
   }
   @media (prefers-reduced-motion: reduce) { .pg-photos { transition: none; } }
 </style>
@@ -83,8 +87,8 @@ const { projects = [] } = Astro.props
       })
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(grid.querySelectorAll('.pg-item:nth-child(even)'), { y: 70 }, {
-          y: -50, ease: 'none',
+        gsap.fromTo(grid.querySelectorAll('.pg-item:nth-child(even)'), { y: 30 }, {
+          y: -30, ease: 'none',
           scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: true },
         })
       })

@@ -1,3 +1,4 @@
 {
-  "src/components/AboutSection.astro": "928d132542bac09495e4293474273a1cd4ed2dad996ad4705abe3cf4308dd312"
+  "src/components/AboutSection.astro": "928d132542bac09495e4293474273a1cd4ed2dad996ad4705abe3cf4308dd312",
+  "src/components/ProjectsHomeSection.astro": "466928fd13446ce10127e1d6a3fdd2f042429863c7b8041c1e02fa66863e73e5"
 }
