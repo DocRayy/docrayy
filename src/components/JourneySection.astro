@@ -68,13 +68,13 @@ const { education = defaultEducation, experiences = defaultExperiences } = Astro
   <div class="jr-cols">
     <div>
       <h3>Education</h3>
-      {education.map((e) => (
+      {education.map((e: { period: string; institution: string; degree: string; detail: string }) => (
         <article><p class="jr-date">{e.period}</p><h4>{e.institution}</h4><p>{e.degree}{e.detail ? ` · ${e.detail}` : ''}</p></article>
       ))}
     </div>
     <div>
       <h3>Experience</h3>
-      {experiences.map((e) => (
+      {experiences.map((e: { company: string; role: string; start: string; end: string; description: string }) => (
         <article><p class="jr-date">{e.start} — {e.end}</p><h4>{e.company}</h4><p>{e.role}</p><p>{e.description}</p></article>
       ))}
     </div>
@@ -83,7 +83,7 @@ const { education = defaultEducation, experiences = defaultExperiences } = Astro
 
 <style>
   .jr { position: relative; overflow: hidden; color: #282c20; }
-  .jr-stage { position: relative; height: 100svh; display: grid; place-content: center; text-align: center; }
+  .jr-stage { position: relative; height: 50svh; display: grid; place-content: center; text-align: center; }
   .jr-kicker { position: relative; margin: 0 0 1.5rem; font: 700 .8rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
   .jr-duo { position: relative; display: flex; gap: 3vw; margin: 0; justify-content: center; font: 700 clamp(2.4rem, 4.2vw, 5.5rem)/1 'Space Grotesk', Arial, sans-serif; letter-spacing: -.03em; text-transform: uppercase; }
   .jr-duo i { position: absolute; left: 0; right: 0; top: -20%; rotate: -8deg; pointer-events: none; font: 400 2em 'Northwell', cursive; color: #b5dc00; text-transform: none; }

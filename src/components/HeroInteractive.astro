@@ -1,10 +1,6 @@
 ---
-// Ganti placeholder: dua PNG transparan 800x1000 dengan posisi kepala yang sama.
-// Placeholder tertanam, jadi tidak butuh file. Nanti isi dengan '/hero/base.png' dan '/hero/reveal.png'.
-const {
-  base = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%201000%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Cpath%20d%3D%22M90%201000C110%20790%20230%20730%20320%20690V600H480V690C570%20730%20690%20790%20710%201000Z%22%20fill%3D%22%238d9083%22/%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22420%22%20rx%3D%22185%22%20ry%3D%22240%22%20fill%3D%22%23b9bbae%22/%3E%3Ctext%20x%3D%22400%22%20y%3D%22880%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3EFOTO%3C/text%3E%3C/svg%3E",
-  reveal = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%201000%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Cpath%20d%3D%22M90%201000C110%20790%20230%20730%20320%20690V600H480V690C570%20730%20690%20790%20710%201000Z%22%20fill%3D%22%238d9083%22/%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22420%22%20rx%3D%22185%22%20ry%3D%22240%22%20fill%3D%22%23282c20%22/%3E%3Cpath%20d%3D%22M190%20400C180%20120%20620%20120%20610%20400L590%20470C470%20420%20330%20420%20210%20470Z%22%20fill%3D%22%23d2ff00%22/%3E%3Cpath%20d%3D%22M215%20360C330%20320%20470%20320%20585%20360L575%20430C460%20395%20340%20395%20225%20430Z%22%20fill%3D%22%23111%22/%3E%3C/svg%3E",
-} = Astro.props
+// base = foto tanpa latar, reveal = versi anime (ukuran dan posisi sama, 4:5).
+const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
 ---
 <section id="hero" class="hx">
   <canvas class="hx-lines" aria-hidden="true"></canvas>
@@ -44,7 +40,7 @@ const {
     .hx-name em, .hx-name strong { display: inline; font-size: 1em; }
     .hx-name strong { max-width: none; }
     .hx-role { left: 0; right: 0; top: 7.5rem; bottom: auto; max-width: none; text-align: center; }
-    .hx-figure { height: 76%; }
+    .hx-figure { height: min(76%, 121vw); }
   }
 </style>
 

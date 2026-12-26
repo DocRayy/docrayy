@@ -2,6 +2,7 @@
 // projects: [{ name, label, href, cover, photos: [] }]
 // cover = tampilan diam, photos = semua foto project (muncul saat hover). label = tahun jika ada, kalau tidak kategori.
 const { projects = [] } = Astro.props
+const thumb = (src: string) => src.replace(/\.webp$/, '-800.webp')
 ---
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <clipPath id="pg-shape" clipPathUnits="objectBoundingBox">
@@ -13,9 +14,9 @@ const { projects = [] } = Astro.props
     <li class="pg-item">
       <a class="pg-card" href={p.href}>
         <div class="pg-media">
-          <img class="pg-cover" src={p.cover} alt={p.name} loading="lazy" />
+          <img class="pg-cover" src={thumb(p.cover)} alt={p.name} loading="lazy" decoding="async" width="800" height="450" />
           <div class="pg-photos" aria-hidden="true">
-            {(p.photos ?? []).map((src, i) => <img data-src={src} alt="" class={i === 0 ? 'on' : ''} />)}
+            {(p.photos ?? []).map((src, i) => <img data-src={thumb(src)} alt="" class={i === 0 ? 'on' : ''} loading="lazy" decoding="async" />)}
           </div>
         </div>
         <svg class="pg-frame" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
@@ -65,14 +66,18 @@ const { projects = [] } = Astro.props
         const imgs = [...card.querySelectorAll<HTMLImageElement>('.pg-photos img')]
         if (!imgs.length) return
         let timer = 0, i = 0
+        const load = (img: HTMLImageElement) => {
+          if (!img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src // foto baru diunduh saat dibutuhkan
+        }
         const start = () => {
-          imgs.forEach((img) => (img.src ||= img.dataset.src!)) // foto baru diunduh saat dibutuhkan
+          load(imgs[i])
           card.classList.add('live')
           clearInterval(timer)
           if (imgs.length > 1)
             timer = window.setInterval(() => {
               imgs[i].classList.remove('on')
               i = (i + 1) % imgs.length
+              load(imgs[i])
               imgs[i].classList.add('on')
             }, 1100)
         }

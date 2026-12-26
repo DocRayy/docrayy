@@ -14,7 +14,6 @@ import siluet from '../../public/images/siluet.jpg'
 import ProjectCard from '../components/ProjectCard.astro'
 import AccordionItem from '../components/AccordionItem.astro'
 import { Badge } from '../components/ui/badge'
-import Preloader from '../components/preloader.astro'
 import projectsData from '../data/project.json'
 
 const featuredProjects = projectsData.slice(0, 6)
@@ -155,7 +154,7 @@ const schema = {
 ---
 
 <Layout>
-  <Preloader text="DOCRAYY" duration={4} />
+  <h1 class="sr-only">Rayyan Kheisar Syaifullah - Web Developer</h1>
   <div class="bg-background-secondary overflow-x-clip">
     <!-- ===== HERO (APPROVED, TERKUNCI) ===== -->
     <HeroTransition><HeroInteractive /></HeroTransition>

@@ -1,8 +1,12 @@
 ---
 import TopoPattern from './TopoPattern.astro'
-// photo = foto besar tengah. cards = 3 gambar kecil: [kanan atas, kiri bawah, tengah bawah]
-const { photo = '', cards = [], cvHref = '' } = Astro.props
-const stats = [['10+', 'Completed Projects'], ['4+', 'Work Experience'], ['2+', 'Certifications']]
+// photo = foto besar tengah. cards = [kanan atas, (tidak dipakai), tengah bawah]
+const {
+  photo = '/images/about/aboutmain.jpg',
+  cards = ['/images/about/about1.jpg', '', '/images/about/about3.jpg'],
+  cvHref = '',
+} = Astro.props
+const stats = [['10', 'Completed Projects'], ['4', 'Work Experience'], ['2', 'Certifications']]
 ---
 <section id="about" class="ab">
   <TopoPattern />
@@ -16,14 +20,30 @@ const stats = [['10+', 'Completed Projects'], ['4+', 'Work Experience'], ['2+', 
     <figure class="ab-photo">
       {photo ? <img src={photo} alt="Rayyan Kheisar Syaifullah" loading="lazy" /> : <span>FOTO UTAMA</span>}
     </figure>
-    {[0, 1, 2].map((i) => (
+    <div class="ab-dots" aria-hidden="true"></div>
+    {[0, 2].map((i) => (
       <div class={`ab-card ab-card${i}`} data-speed={[-90, -160, -220][i]} aria-hidden="true">
         {cards[i] ? <img src={cards[i]} alt="" loading="lazy" /> : <span>FOTO {i + 1}</span>}
       </div>
     ))}
   </div>
   <dl class="ab-stats">
-    {stats.map(([n, label]) => (<div><dt>{label}</dt><dd>{n}</dd></div>))}
+    {stats.map(([n, label]) => (<div>
+        <dt>{label}</dt>
+        <dd>
+          <span class="sr-only">{n}+</span>
+          <span class="ab-roll" aria-hidden="true">
+            {[...n].map((d) => (
+              <span class="ab-digit">
+                <span class="ab-strip" data-to={10 + Number(d)} style={`--to:${10 + Number(d)}`}>
+                  {Array.from({ length: 11 + Number(d) }, (_, i) => <span>{i % 10}</span>)}
+                </span>
+              </span>
+            ))}
+            <span>+</span>
+          </span>
+        </dd>
+      </div>))}
   </dl>
 </section>
 
@@ -38,24 +58,31 @@ const stats = [['10+', 'Completed Projects'], ['4+', 'Work Experience'], ['2+', 
   .ab-cta { display: inline-block; margin-top: 1.25rem; padding: .8rem 1rem; border-radius: .4rem; background: #d2ff00; color: #282c20; font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
   .ab-photo { position: relative; overflow: hidden; margin: 0; min-height: 100%; }
   .ab-photo img, .ab-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .ab-photo img { position: absolute; inset: 0; }
+  .ab-photo img { position: absolute; inset: 0; object-position: 50% 100%; }
   .ab-photo span, .ab-card span { display: grid; place-items: center; width: 100%; height: 100%; font: 700 .75rem Arial, sans-serif; color: #fff; }
   .ab-photo { background: #8d9083; }
   .ab-photo span { position: absolute; inset: 0; }
   .ab-card { position: absolute; z-index: 3; background: #b9bbae; }
-  .ab-card0 { right: 0; top: 16%; width: 20%; aspect-ratio: 6 / 5; background: #c2a64a; }
-  .ab-card1 { left: 0; bottom: -7%; width: 9%; aspect-ratio: 4 / 5; }
-  .ab-card2 { left: 40%; bottom: -12%; width: 13%; aspect-ratio: 1; }
+  .ab-card0 { right: 0; top: 16%; width: 20%; aspect-ratio: 3 / 2; background: #c2a64a; }
+  .ab-dots { position: absolute; left: 0; bottom: 0; width: 14rem; height: 14rem; pointer-events: none;
+    background: radial-gradient(#8d9083 2px, transparent 2.5px) 0 100% / 18px 18px;
+    -webkit-mask-image: radial-gradient(circle at 0 100%, #000 30%, transparent 70%);
+    mask-image: radial-gradient(circle at 0 100%, #000 30%, transparent 70%); }
+  .ab-card2 { left: 50%; bottom: -12%; width: 13%; aspect-ratio: 4 / 3; }
   .ab-stats { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 5rem 10vw; text-align: center; }
   .ab-stats div { display: flex; flex-direction: column-reverse; }
   .ab-stats dd { margin: 0; font: 700 clamp(2.5rem, 8vw, 7rem)/1 'Space Grotesk', Arial, sans-serif; }
   .ab-stats dt { font: 700 .75rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .ab-roll { display: inline-flex; height: 1em; overflow: hidden; font-variant-numeric: tabular-nums; }
+  .ab-digit { display: block; height: 1em; }
+  .ab-strip { display: block; transform: translateY(calc(var(--to) * -1em)); }
+  .ab-strip span { display: block; height: 1em; }
   @media (max-width: 767px) {
     .ab-stage { display: block; min-height: 0; }
     .ab-text { padding: 6rem 1.25rem 2rem; }
     .ab-photo { width: 78%; margin: 0 auto; aspect-ratio: 3 / 4; min-height: 0; }
     .ab-card0 { width: 34%; top: auto; bottom: 24%; }
-    .ab-card1 { width: 26%; bottom: 0; }
+    .ab-dots { width: 9rem; height: 9rem; }
     .ab-card2 { display: none; }
     .ab-stats { padding: 4rem 1rem; }
     .ab-stats dt { font-size: .6rem; }
@@ -85,6 +112,14 @@ const stats = [['10+', 'Completed Projects'], ['4+', 'Work Experience'], ['2+', 
       gsap.from(root.querySelectorAll('.ab-kicker, .ab-title, .ab-text p, .ab-cta'), {
         y: 60, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out',
         scrollTrigger: { trigger: stage, start: 'top 65%', once: true },
+      })
+      // angka bergulir saat statistik masuk layar
+      const strips = root.querySelectorAll<HTMLElement>('.ab-strip')
+      gsap.fromTo(strips, { y: 0, yPercent: 0 }, {
+        y: 0,
+        yPercent: (_, el) => (-100 * Number(el.dataset.to)) / (Number(el.dataset.to) + 1),
+        duration: 2, stagger: 0.12, ease: 'power3.inOut',
+        scrollTrigger: { trigger: root.querySelector('.ab-stats'), start: 'top 85%', once: true },
       })
     })
     document.addEventListener('astro:before-swap', () => mm.revert(), { once: true })

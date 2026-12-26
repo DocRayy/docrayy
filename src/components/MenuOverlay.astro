@@ -102,6 +102,20 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/'
     open.addEventListener('click', show)
     close.addEventListener('click', hide)
     dialog.addEventListener('cancel', (e) => (e.preventDefault(), hide()))
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !dialog!.open) return
+      const items = [...dialog!.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]')].filter((el) => el.getClientRects().length > 0)
+      if (!items.length) return
+      const first = items[0], last = items[items.length - 1]
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || !dialog!.contains(active))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !dialog!.contains(active))) {
+        e.preventDefault()
+        first.focus()
+      }
+    })
     q('a').forEach((a) => a.addEventListener('click', () => a.getAttribute('aria-current') && hide()))
   }
 

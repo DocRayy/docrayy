@@ -7,7 +7,6 @@ const pages = [['Home', '/'], ['Blogs', '/blogs'], ['Journals', '/journals'], ['
 <footer class="ft" data-nav="dark">
   <div class="ft-panel">
     <TopoPattern tone="dark" />
-    <img class="ft-sign" src="/signature.svg" alt="" width="120" height="107" loading="lazy" />
     <p class="ft-word">DOCRAYY</p>
     <div class="ft-cols">
       <nav aria-label="Pages"><h2>Pages</h2>{pages.map(([l, h]) => <a href={h}><span>{l}</span></a>)}</nav>
