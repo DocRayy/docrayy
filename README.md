@@ -80,7 +80,7 @@ Currently **open to work** with 2+ years of experience, 10+ projects, and a GPA 
     <img src="https://github-readme-stats-eight-theta.vercel.app/api?username=docrayy&show_icons=true&theme=dark&hide_border=true&count_private=true" alt="GitHub Stats" height="160" />
   </a>
   <a href="https://github.com/docrayy">
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=docrayy&theme=dark&hide_border=true" alt="Streak Stats" height="160" />
+    <img src="https://streak-stats.demolab.com?user=docrayy&theme=dark&hide_border=true&locale=id" alt="GitHub Streak" height="160" />
   </a>
 </div>
 
