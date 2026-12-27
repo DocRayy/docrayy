@@ -27,7 +27,7 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
   .hx-figure { position: absolute; bottom: 0; left: 0; right: 0; height: 92%; display: flex; justify-content: center; }
   .hx-figure-inner { position: relative; height: 100%; aspect-ratio: 4 / 5; }
   .hx-figure-inner img, .hx-reveal { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hx-card { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; margin: 0; padding: 3rem 1rem 1rem; border: 1px solid #282c2055; border-radius: .6rem; }
+  .hx-card { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; margin: 0; padding: 1rem; border: 1px solid #282c2055; border-radius: .6rem; }
   .hx-card b { display: block; max-width: 8em; font-size: .85rem; }
   .hx-lock { display: none; position: absolute; z-index: 2; right: 1rem; bottom: 1rem; padding: .8rem 1rem; border: 0; border-radius: .5rem; background: #d2ff00; color: #282c20; font: 700 .7rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
   @media (max-width: 767px), (hover: none) {
@@ -53,10 +53,12 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
     const hero = document.querySelector<HTMLElement>('.hx')
     if (!hero || hero.dataset.ready) return
     hero.dataset.ready = '1'
-    const lines = hero.querySelector<HTMLCanvasElement>('.hx-lines')!
-    const top = hero.querySelector<HTMLCanvasElement>('.hx-reveal')!
-    const lock = hero.querySelector<HTMLButtonElement>('.hx-lock')!
-    const l = lines.getContext('2d')!, t = top.getContext('2d')!
+    const lines = hero.querySelector<HTMLCanvasElement>('.hx-lines')
+    const top = hero.querySelector<HTMLCanvasElement>('.hx-reveal')
+    const lock = hero.querySelector<HTMLButtonElement>('.hx-lock')
+    if (!lines || !top) return
+    const l = lines.getContext('2d'), t = top.getContext('2d')
+    if (!l || !t) return
     const img = new Image()
     img.src = top.dataset.src!
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -121,14 +123,14 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
       t.clearRect(0, 0, w, h)
       trail = trail.filter((p) => (p.life -= 0.016) > 0)
       if (locked) t.fillRect(0, 0, w, h)
-      blobs(t, time, w * 0.17, top.getBoundingClientRect().left - hero!.getBoundingClientRect().left,
-        top.getBoundingClientRect().top - hero!.getBoundingClientRect().top)
+      blobs(t, time, w * 0.17, top.getBoundingClientRect().left - hero.getBoundingClientRect().left,
+        top.getBoundingClientRect().top - hero.getBoundingClientRect().top)
       t.globalCompositeOperation = 'source-in'
       if (img.naturalWidth) t.drawImage(img, 0, 0, w, h)
     }
 
     function loop(time: number) {
-      if (!hero!.isConnected) return
+      if (!hero.isConnected) return
       id = requestAnimationFrame(loop)
       if (!visible) return
       // jam sapuan dimulai dari nol setiap kali kursor diam atau hero baru terlihat lagi
@@ -144,8 +146,8 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
     }
 
     function resize() {
-      lines.width = hero!.clientWidth
-      lines.height = hero!.clientHeight
+      lines.width = hero.clientWidth
+      lines.height = hero.clientHeight
       top.width = top.clientWidth
       top.height = top.clientHeight
       contours(0)
@@ -181,18 +183,20 @@ const { base = '/hero/base.webp', reveal = '/hero/reveal.webp' } = Astro.props
 
     function move(e: PointerEvent) {
       lastUser = performance.now()
-      const r = hero!.getBoundingClientRect()
+      const r = hero.getBoundingClientRect()
       push(e.clientX - r.left, e.clientY - r.top)
     }
 
     hero.addEventListener('pointermove', move)
     hero.addEventListener('pointerdown', move)
     hero.addEventListener('pointerleave', () => (mouse.x = mouse.y = -999))
-    lock.addEventListener('click', () => {
-      locked = !locked
-      lock.setAttribute('aria-pressed', String(locked))
-      lock.textContent = locked ? 'Tap to unlock' : 'Tap to lock'
-    })
+    if (lock) {
+      lock.addEventListener('click', () => {
+        locked = !locked
+        lock.setAttribute('aria-pressed', String(locked))
+        lock.textContent = locked ? 'Tap to unlock' : 'Tap to lock'
+      })
+    }
     new ResizeObserver(resize).observe(hero)
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero)
     id = requestAnimationFrame(loop)

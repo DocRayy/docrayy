@@ -23,7 +23,9 @@
   html.intro .il { display: block; }
   html.intro, html.intro body { overflow: hidden; }
   html.intro .il:not([data-ready]) { background: #282c20; }
-  /* setelah terbuka: teks hero muncul dengan sapuan blok gelap */
+  /* sebelum terbuka: elemen teks tertutup oleh background gelap, lalu disapu terbuka */
+  html.intro :is(.hx-name, .hx-role, .hx-card) { opacity: 0; }
+  html.intro-done :is(.hx-name, .hx-role, .hx-card) { opacity: 1; }
   html.intro-done :is(.hx-name, .hx-role, .hx-card)::after { content: ''; position: absolute; inset: 0; background: #282c20; pointer-events: none; transform-origin: right; animation: il-wipe .7s .1s cubic-bezier(.7, 0, .2, 1) both; }
   @keyframes il-wipe { 0% { transform-origin: left; transform: scaleX(0); } 45% { transform-origin: left; transform: scaleX(1); } 55% { transform-origin: right; transform: scaleX(1); } 100% { transform-origin: right; transform: scaleX(0); } }
 </style>
