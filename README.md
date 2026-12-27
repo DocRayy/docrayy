@@ -73,21 +73,6 @@ Currently **open to work** with 2+ years of experience, 10+ projects, and a GPA 
 - 💬 [WhatsApp](https://wa.me/6289654377569)
 - ✉️ [rayyan.syaifullah11@gmail.com](mailto:rayyan.syaifullah11@gmail.com)
 
-## 📁 Portfolio Projects
-
-| Project                  | Category      | Tech Stack                                       |
-| :----------------------- | :------------ | :----------------------------------------------- |
-| **Ondary**               | Web App       | Angular · Nest.js · Electron · MySQL · Socket.io |
-| **Liszthoven Web**       | Website       | Angular · Tailwind CSS                           |
-| **Leazone**              | Web App       | Next.js · Strapi · MySQL · Midtrans · PWA        |
-| **CV Kilat**             | Web App       | Next.js · Strapi · MySQL · Midtrans              |
-| **SITKDN**               | Web App       | Laravel · MySQL                                  |
-| **AmalShare**            | UI/UX Design  | Figma                                            |
-| **CariCelah**            | IoT + Website | Arduino · C++ · React · ESP32                    |
-| **Sportscamp**           | UI/UX Design  | Figma · Pixellab                                 |
-| **Sentra HKI Polibatam** | Web App       | Laravel · Bootstrap · MySQL                      |
-| **SIPERU**               | Web App       | HTML · CSS · Bootstrap · MySQL                   |
-
 ## 📊 GitHub stats
 
 <div style="display: flex; flex-direction: row; align-items: center;">
