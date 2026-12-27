@@ -88,20 +88,6 @@ Currently **open to work** with 2+ years of experience, 10+ projects, and a GPA 
 | **Sentra HKI Polibatam** | Web App       | Laravel · Bootstrap · MySQL                      |
 | **SIPERU**               | Web App       | HTML · CSS · Bootstrap · MySQL                   |
 
-## 💼 Work Experience
-
-| Company                 | Role               | Period              |
-| :---------------------- | :----------------- | :------------------ |
-| PT. Sat Nusapersada Tbk | Frontend Developer | Feb 2026 – Aug 2026 |
-| Folxcode                | Frontend Developer | Aug 2025 – Jan 2026 |
-| IFATIVE                 | Web Programmer     | Sep 2024 – Apr 2025 |
-| RRI Tanjungpinang       | Office Engineer    | Oct 2021 – Dec 2021 |
-
-## 🎓 Education
-
-- **Politeknik Negeri Batam**: Diploma IV, Software Engineering Technology (2022–2026) · **GPA 3.89**
-- **SMKN 4 Tanjungpinang**: (2018–2022)
-
 ## 📊 GitHub stats
 
 <div style="display: flex; flex-direction: row; align-items: center;">
