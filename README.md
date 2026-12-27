@@ -2,7 +2,7 @@
 
 <div style="display: flex; flex-direction: row; align-items: center;">
   <a href="https://github.com/docrayy" style="margin-right: 20px;">
-    <img src="https://streak-stats.demolab.com?user=docrayy&theme=dark&hide_border=true" alt="GitHub Streak" height="160" />
+    <img src="https://streak-stats.demolab.com?user=docrayy&theme=dark&hide_border=true&locale=id" alt="GitHub Streak" height="160" />
   </a>
   <a href="https://github.com/docrayy">
     <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=docrayy&theme=dark&hide_border=true&layout=compact" alt="Top Languages" height="160" />
