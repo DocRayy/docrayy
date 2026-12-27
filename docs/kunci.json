@@ -13,5 +13,6 @@
   "src/components/ProjectDetail.astro": "60fe7c04d3e2ea85cacbc0cf1ded1df943e1f2fc45c87e97cd8b8db097a12a1c",
   "src/components/ComingSoon.astro": "ebf6c99ee7fadbe447b702360a9bf092261e8f85e3e49bb77ae1bfe0b132c412",
   "src/components/Analytics.astro": "4ddd6f8114b904a03b16b852c5adc5e2f92927bd096353841436805d4bc6e234",
-  "src/components/ProjectGrid.astro": "687400ea8115a34bdce4ce516767be0ca04f767d69ec535fad42aa1769f27f7b"
+  "src/components/ProjectGrid.astro": "687400ea8115a34bdce4ce516767be0ca04f767d69ec535fad42aa1769f27f7b",
+  "src/components/IntroLoader.astro": "e34080da77ff2b481b840aceeb4ea6270684248bedc0c1cf87d05100c171a3e2"
 }
