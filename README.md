@@ -129,8 +129,3 @@ Currently **open to work** with 2+ years of experience, 10+ projects, and a GPA 
 </div>
 <br />
 <br />
-
-<p align="center">
-  Made with ❤️ by <b>Rayyan Kheisar Syaifullah</b> · Built with <a href="https://astro.build">Astro</a><br/>
-  <sub>© 2026 · All Rights Reserved</sub>
-</p>
