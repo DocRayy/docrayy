@@ -88,9 +88,6 @@ const thumb = (src: string) => src.replace(/\.webp$/, '-800.webp')
         if (matchMedia('(hover: hover)').matches) {
           card.addEventListener('pointerenter', start)
           card.addEventListener('pointerleave', stop)
-        } else {
-          // layar sentuh: hidup saat kartu ada di tengah layar
-          new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '-40% 0px' }).observe(card)
         }
       })
       const mm = gsap.matchMedia()

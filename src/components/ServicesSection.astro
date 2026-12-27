@@ -32,7 +32,11 @@ const { services = [], steps = [], waHref = '', mailHref = '', schema } = Astro.
   .sv-head > p:last-child { max-width: 24rem; line-height: 1.45; }
   .sv-script { position: absolute; left: -2vw; top: 50%; translate: 0 -50%; rotate: -10deg; margin: 0; white-space: nowrap; font: 400 clamp(9rem, 27vw, 26rem)/1.3 'Northwell', cursive; color: #d2ff00; }
   .sv-marquee { overflow: hidden; margin: 0 -1rem 5rem; }
-  .sv-marquee p { display: flex; gap: 6rem; width: max-content; margin: 0; font: 700 1.4rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; }
+  .sv-marquee p { display: flex; gap: 6rem; width: max-content; margin: 0; font: 700 1.4rem 'Space Grotesk', Arial, sans-serif; text-transform: uppercase; will-change: transform; animation: sv-marquee-auto 25s linear infinite; }
+  @keyframes sv-marquee-auto {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
   .sv-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 70rem; margin: 0 auto; padding: 0; list-style: none; }
   .sv-cards li { padding: 2rem 1.5rem; min-height: 24rem; border-radius: 1.5rem; background: #282c20; color: #f4f4ed; transform-origin: 50% 120%; }
   .sv-cards li:nth-child(2) { background: #d2ff00; color: #282c20; }
@@ -70,7 +74,7 @@ const { services = [], steps = [], waHref = '', mailHref = '', schema } = Astro.
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const s = (trigger: Element, start: string, end: string) => ({ trigger, start, end, scrub: true })
       gsap.fromTo(q('.sv-script'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: s(q('.sv-head')[0], 'top 80%', 'center center') })
-      gsap.fromTo(q('.sv-marquee p'), { xPercent: 0 }, { xPercent: -40, ease: 'none', scrollTrigger: s(q('.sv-marquee')[0], 'top bottom', 'bottom top') })
+      gsap.fromTo(q('.sv-marquee p'), { xPercent: 0 }, { xPercent: -20, ease: 'none', scrollTrigger: s(q('.sv-marquee')[0], 'top bottom', 'bottom top') })
       // kartu menyebar seperti kipas
       const cards = q('.sv-cards')[0]
       gsap.from(q('.sv-cards li'), { x: (i) => (innerWidth < 768 ? 0 : (1 - i) * cards.clientWidth * 0.3), rotate: (i) => (i - 1) * 14, y: 120, ease: 'none', scrollTrigger: s(cards, 'top bottom', 'top 30%') })
